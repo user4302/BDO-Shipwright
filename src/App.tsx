@@ -6,7 +6,8 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.7.8';
+const APP_VERSION = '0.7.9';
+const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -404,9 +405,9 @@ function App() {
                                             </ul>
                                         </div>
                                     )}
-                                    {req.bdocodex_url && (
+                                    {req.bdo_item_id && (
                                         <a
-                                            href={req.bdocodex_url}
+                                            href={BDOCODEX_URL_PREFIX + req.bdo_item_id}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="bdocodex-link"

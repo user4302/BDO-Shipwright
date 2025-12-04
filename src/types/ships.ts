@@ -4,7 +4,6 @@ export interface MaterialRequirement {
     collected?: number;
     methods: string[];
     bdo_item_id: number;
-    bdocodex_url: string;
 }
 
 export interface Ship {

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.9] - 2025-12-04
+
+### Added
+- Added Panokseon ship with all required materials and acquisition methods
+- Added centralized BDO Codex URL handling in App.tsx
+
+### Changed
+- Renamed data.json to ships.json for better clarity
+- Updated data structure to remove redundant bdocodex_url in favor of dynamic URL generation
+- Improved BDO Codex link generation to use item IDs
+
 ## [0.7.8] - 2025-12-04
 
 ### Fixed
