@@ -37,9 +37,9 @@ const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComp
     const hasChildren = ship.children && ship.children.length > 0;
     const completion = ship.requirements.length === 0 ? 0 : Math.min(
         100,
-        Math.round(
-            (ship.requirements.reduce((sum, req) => sum + (req.collected || 0), 0) /
-                ship.requirements.reduce((sum, req) => sum + req.quantity, 0)) * 100
+        Number(
+            ((ship.requirements.reduce((sum, req) => sum + (req.collected || 0), 0) /
+                ship.requirements.reduce((sum, req) => sum + req.quantity, 0)) * 100).toFixed(3)
         )
     );
 
@@ -65,7 +65,7 @@ const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComp
                         style={{ width: `${completion}%` }}
                     />
                     <span className={styles.progressText}>
-                        {completion}%
+                        {completion.toFixed(3)}%
                     </span>
                 </div>
                 {ship.isCompleted && (

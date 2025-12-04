@@ -6,7 +6,7 @@ import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.7.7';
+const APP_VERSION = '0.7.8';
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -386,7 +386,7 @@ function App() {
                                         <div
                                             className="progress-fill"
                                             style={{
-                                                width: `${Math.min(100, ((req.collected || 0) / req.quantity) * 100)}%`,
+                                                width: `${(Math.min(100, ((req.collected || 0) / req.quantity) * 100)).toFixed(3)}%`,
                                                 backgroundColor: (req.collected || 0) >= req.quantity ? '#2ecc71' : '#3498db'
                                             }}
                                         />

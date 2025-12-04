@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.8] - 2025-12-04
+
+### Fixed
+- Improved progress percentage display to show 3 decimal places for more accurate tracking
+- Fixed issue where progress bars showed 100% when items were not fully completed
+- Ensured consistent decimal precision across all progress displays
+
 ## [0.7.7] - 2025-12-04
 
 ### Fixed
