@@ -1,116 +1,87 @@
 /* src/components/ShipList/ShipList.module.css */
 
+/* Main container for the tree */
+.treeContainer {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Base node styling */
 .shipNode {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
-    padding-top: 1.5rem;
+    margin: 0 1.5rem;
+    padding-top: 2rem;
+    z-index: 2;
 }
 
-/* Vertical line from parent to children */
-.shipNode:not(:only-child)::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 1.5rem;
-    background: linear-gradient(to bottom,
-            rgba(52, 152, 219, 0) 0%,
-            rgba(52, 152, 219, 0.8) 50%,
-            rgba(46, 204, 113, 0.8) 100%);
-    z-index: 1;
-}
-
-/* Horizontal connector for multiple children */
+/* Container for child nodes */
 .childrenContainer {
     position: relative;
     display: flex;
     justify-content: center;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    padding-top: 0.5rem;
+    gap: 1rem;
+    z-index: 1;
 }
 
-.childrenContainer::before {
-    content: '';
+/* Ensure the leader-line is behind the cards */
+.leader-line {
+    z-index: 1 !important;
+    pointer-events: none;
+}
+
+/* Make sure the line is behind the cards */
+.leader-line>svg {
     position: absolute;
-    top: 0;
     left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(to right,
-            rgba(52, 152, 219, 0) 0%,
-            rgba(52, 152, 219, 0.8) 20%,
-            rgba(52, 152, 219, 0.8) 80%,
-            rgba(52, 152, 219, 0) 100%);
-    z-index: 1;
+    top: 0;
+    overflow: visible !important;
 }
 
-/* Vertical lines to children */
-.childrenContainer>.shipNode::after {
-    content: '';
-    position: absolute;
-    top: -1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 1.5rem;
-    background: linear-gradient(to bottom,
-            rgba(46, 204, 113, 0.8) 0%,
-            rgba(52, 152, 219, 0.8) 50%,
-            rgba(52, 152, 219, 0) 100%);
-    z-index: 1;
-}
-
-/* Remove extra lines for single child */
-.childrenContainer>.shipNode:first-child:last-child::after {
-    display: none;
-}
-
-/* Adjust for the first and last child */
-.childrenContainer>.shipNode:first-child::after {
-    left: 50%;
-    right: auto;
-    width: 50%;
-    transform: none;
-    background: linear-gradient(to right,
-            rgba(52, 152, 219, 0.8) 0%,
-            rgba(46, 204, 113, 0.8) 100%);
-}
-
-.childrenContainer>.shipNode:last-child:not(:first-child)::after {
-    left: auto;
-    right: 50%;
-    width: 50%;
-    transform: none;
-    background: linear-gradient(to left,
-            rgba(52, 152, 219, 0.8) 0%,
-            rgba(46, 204, 113, 0.8) 100%);
-}
-
-.shipNode>.shipCard {
+/* Ship card styling */
+.shipCard {
     position: relative;
-    z-index: 2;
+    z-index: 10;
+    background: rgba(30, 35, 42, 0.95);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    min-width: 220px;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
 }
 
-.shipNode>.childrenContainer {
-    display: flex;
-    position: relative;
-    justify-content: center;
-    align-items: flex-start;
-    margin: 0;
-    padding: 1.5rem 0 0;
-    gap: 2rem;
-    min-width: 100%;
-    flex-wrap: nowrap;
+.shipCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    border-color: rgba(52, 152, 219, 0.3);
 }
 
-.shipNode[style*="--level:1"],
-.shipNode[style*="--level:2"],
-.shipNode[style*="--level:3"] {
-    margin: 0;
+/* Different styling for different levels */
+.shipNode[style*="--level:0"] .shipCard {
+    background: rgba(41, 128, 185, 0.1);
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.shipNode[style*="--level:1"] .shipCard {
+    background: rgba(39, 174, 96, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.shipNode[style*="--level:2"] .shipCard {
+    background: rgba(211, 84, 0, 0.1);
+    border: 1px solid rgba(230, 126, 34, 0.3);
 }
 
 .shipCard {

@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0] - 2025-12-04
+
+### Added
+- Implemented LeaderLine for dynamic SVG connections between ship cards
+- Added responsive line drawing that updates on window resize
+- New connection visualization with animated dashed lines
+
+### Changed
+- Updated ship card styling for better visual hierarchy
+- Improved performance with memoization and optimized rendering
+- Enhanced type safety with TypeScript interfaces for LeaderLine
+
 ## [0.5.0] - 2025-04-12
 
 ### Added
