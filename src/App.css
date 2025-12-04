@@ -29,12 +29,24 @@ body {
 }
 
 .header-content {
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 1rem;
+  min-height: 60px;
+  /* Ensure consistent height */
+  padding-right: 60px;
+  /* Add padding to prevent title from going behind menu */
+}
+
+.hamburger-menu {
+  position: fixed;
+  right: 1.5rem;
+  top: 1.5rem;
+  z-index: 1000;
 }
 
 .app-header h1 {
@@ -88,11 +100,6 @@ body {
 }
 
 /* Hamburger Menu */
-.hamburger-menu {
-  position: relative;
-  z-index: 1000;
-}
-
 .hamburger {
   background: none;
   border: none;

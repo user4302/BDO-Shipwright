@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.4] - 2025-12-04
+
+### Changed
+- Improved hamburger menu positioning in the top-right corner
+- Enhanced header layout with centered title
+- Removed background from hamburger button for cleaner look
+
+### Fixed
+- Fixed hamburger menu animation to show proper X when open
+- Adjusted spacing between menu lines for better visual balance
+- Ensured proper alignment of menu items in dropdown
+
 ## [0.7.3] - 2025-12-04
 
 ### Added
