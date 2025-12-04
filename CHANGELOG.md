@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.0] - 2025-12-04
+
+### Added
+- Optimized data storage to only save user-tracked progress
+- New data structure for tracking user progress separately from static data
+- Added input validation for quantity controls
+
+### Changed
+- Improved data handling to preserve user progress across updates
+- Enhanced quantity input with increment/decrement buttons
+- Updated progress bar styling for better visibility
+- Refactored component structure for better maintainability
+
 ## [0.6.1] - 2025-12-04
 
 ### Changed

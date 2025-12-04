@@ -226,7 +226,7 @@ body {
 }
 
 .quantity-input {
-  width: 80px;
+  width: 100px;
   padding: 0.4rem;
   text-align: center;
   background: rgba(0, 0, 0, 0.3);

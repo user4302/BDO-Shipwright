@@ -14,6 +14,23 @@ export interface Ship {
     requirements: MaterialRequirement[];
 }
 
+export interface TrackedRequirement {
+    item: string;
+    collected: number;
+}
+
+export interface TrackedShip {
+    id: number;
+    isCompleted: boolean;
+    requirements: TrackedRequirement[];
+}
+
+export interface TrackedData {
+    version: string;
+    lastUpdated: string;
+    ships: TrackedShip[];
+}
+
 export interface ShipListProps {
     ships: Ship[];
     onShipSelect: (ship: Ship) => void;
