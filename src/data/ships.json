@@ -29,7 +29,7 @@
                 "item": "Ship Upgrade Permit: Epheria Sailboat",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, then enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Black Stones."
                 ],
                 "bdo_item_id": 49950
             },
@@ -37,7 +37,7 @@
                 "item": "+10 Bartali Sailboat: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49758
             },
@@ -45,7 +45,7 @@
                 "item": "+10 Bartali Sailboat: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49759
             },
@@ -53,7 +53,7 @@
                 "item": "+10 Bartali Sailboat: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49760
             },
@@ -61,7 +61,7 @@
                 "item": "+10 Bartali Sailboat: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49761
             },
@@ -69,7 +69,7 @@
                 "item": "Standardized Timber Square",
                 "quantity": 350,
                 "methods": [
-                    "Made through Gathering and Processing; also purchased from the Central Market."
+                    "Processing (L) - Manufacture OR buy from Central Market."
                 ],
                 "bdo_item_id": 4685
             },
@@ -77,7 +77,7 @@
                 "item": "Steel",
                 "quantity": 250,
                 "methods": [
-                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                    "Processing (L) - Heating: Melted Iron Shard x5 + Coal x5."
                 ],
                 "bdo_item_id": 4077
             },
@@ -85,7 +85,7 @@
                 "item": "Pine Plywood",
                 "quantity": 700,
                 "methods": [
-                    "Chopping (Pine Plank x10)"
+                    "Processing (L) - Chopping: Pine Plank x10."
                 ],
                 "bdo_item_id": 4658
             },
@@ -93,7 +93,7 @@
                 "item": "Flax Fabric",
                 "quantity": 100,
                 "methods": [
-                    "Grinding (Flax Thread x10, made from Flax)"
+                    "Processing (L) - Grinding: Flax Thread x10."
                 ],
                 "bdo_item_id": 5856
             },
@@ -101,7 +101,7 @@
                 "item": "Gold Bar 1,000G",
                 "quantity": 5,
                 "methods": [
-                    "Purchase from Storage Keeper."
+                    "Purchase from any Storage Keeper."
                 ],
                 "bdo_item_id": 5
             }
@@ -115,7 +115,7 @@
                 "item": "Ship Upgrade Permit: Epheria Frigate",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, then enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Black Stones."
                 ],
                 "bdo_item_id": 49951
             },
@@ -123,7 +123,7 @@
                 "item": "+10 Bartali Sailboat: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49758
             },
@@ -131,7 +131,7 @@
                 "item": "+10 Bartali Sailboat: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49759
             },
@@ -139,7 +139,7 @@
                 "item": "+10 Bartali Sailboat: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49760
             },
@@ -147,7 +147,7 @@
                 "item": "+10 Bartali Sailboat: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance to +10 with Black Stones."
                 ],
                 "bdo_item_id": 49761
             },
@@ -155,7 +155,7 @@
                 "item": "Standardized Timber Square",
                 "quantity": 450,
                 "methods": [
-                    "Made through Gathering and Processing; also purchased from the Central Market."
+                    "Processing (L) - Manufacture OR buy from Central Market."
                 ],
                 "bdo_item_id": 4685
             },
@@ -163,7 +163,7 @@
                 "item": "Jade Coral Ingot",
                 "quantity": 350,
                 "methods": [
-                    "Processing (L) - Heating Prairie Green Coral x5 or Coral of the same grade x5 Melted Titanium Shard x25"
+                    "Processing (L) - Heating: 5x same-grade coral + Melted Titanium Shard x25."
                 ],
                 "bdo_item_id": 4269
             },
@@ -171,7 +171,7 @@
                 "item": "Pine Coated Plywood",
                 "quantity": 750,
                 "methods": [
-                    "Heating (Coconut x50 and Pine Plywood x5)"
+                    "Processing (L) - Heating: Coconut x50 + Pine Plywood x5."
                 ],
                 "bdo_item_id": 4691
             },
@@ -179,7 +179,7 @@
                 "item": "Enhanced Flax Fabric",
                 "quantity": 200,
                 "methods": [
-                    "Grinding (Shining Powder x5 and Flax Fabric x5)"
+                    "Processing (L) - Grinding: Flax Fabric x5 + Shining Powder x5."
                 ],
                 "bdo_item_id": 5860
             },
@@ -187,7 +187,7 @@
                 "item": "Gold Bar 1,000G",
                 "quantity": 5,
                 "methods": [
-                    "Purchase from Storage Keeper."
+                    "Purchase from any Storage Keeper."
                 ],
                 "bdo_item_id": 5
             }
@@ -201,7 +201,7 @@
                 "item": "Epheria: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49754
             },
@@ -209,7 +209,7 @@
                 "item": "Epheria: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49755
             },
@@ -217,7 +217,7 @@
                 "item": "Epheria: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49756
             },
@@ -225,7 +225,7 @@
                 "item": "Epheria: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49757
             },
@@ -233,7 +233,7 @@
                 "item": "Standardized Timber Square",
                 "quantity": 250,
                 "methods": [
-                    "Made through Gathering and Processing; also purchased from the Central Market."
+                    "Processing (L) - Manufacture OR buy from Central Market."
                 ],
                 "bdo_item_id": 4685
             },
@@ -241,7 +241,7 @@
                 "item": "Steel",
                 "quantity": 200,
                 "methods": [
-                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                    "Processing (L) - Heating: Melted Iron Shard x5 + Coal x5."
                 ],
                 "bdo_item_id": 4077
             },
@@ -249,7 +249,7 @@
                 "item": "Pine Plywood",
                 "quantity": 500,
                 "methods": [
-                    "Chopping (Pine Plank x10)"
+                    "Processing (L) - Chopping: Pine Plank x10."
                 ],
                 "bdo_item_id": 4658
             },
@@ -257,7 +257,7 @@
                 "item": "Flax Fabric",
                 "quantity": 100,
                 "methods": [
-                    "Grinding (Flax Thread x10, made from Flax)"
+                    "Processing (L) - Grinding: Flax Thread x10."
                 ],
                 "bdo_item_id": 5856
             },
@@ -265,7 +265,7 @@
                 "item": "Hard Pillar",
                 "quantity": 30,
                 "methods": [
-                    "From sea monsters."
+                    "Drops from sea monsters (Young Nineshark, Young Candidum, etc.)."
                 ],
                 "bdo_item_id": 4687
             },
@@ -273,7 +273,7 @@
                 "item": "Ultimate Armor Reform Stone",
                 "quantity": 10,
                 "methods": [
-                    "From sea monsters."
+                    "Drops from sea monsters."
                 ],
                 "bdo_item_id": 4913
             }
@@ -287,7 +287,7 @@
                 "item": "Epheria: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49754
             },
@@ -295,7 +295,7 @@
                 "item": "Epheria: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49755
             },
@@ -303,7 +303,7 @@
                 "item": "Epheria: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49756
             },
@@ -311,7 +311,7 @@
                 "item": "Epheria: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance with Tidal Black Stones."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49757
             },
@@ -319,7 +319,7 @@
                 "item": "Standardized Timber Square",
                 "quantity": 250,
                 "methods": [
-                    "Made through Gathering and Processing; also purchased from the Central Market."
+                    "Processing (L) - Manufacture OR buy from Central Market."
                 ],
                 "bdo_item_id": 4685
             },
@@ -327,7 +327,7 @@
                 "item": "Steel",
                 "quantity": 200,
                 "methods": [
-                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                    "Processing (L) - Heating: Melted Iron Shard x5 + Coal x5."
                 ],
                 "bdo_item_id": 4077
             },
@@ -335,7 +335,7 @@
                 "item": "Pine Plywood",
                 "quantity": 500,
                 "methods": [
-                    "Chopping (Pine Plank x10)"
+                    "Processing (L) - Chopping: Pine Plank x10."
                 ],
                 "bdo_item_id": 4658
             },
@@ -343,7 +343,7 @@
                 "item": "Flax Fabric",
                 "quantity": 100,
                 "methods": [
-                    "Grinding (Flax Thread x10, made from Flax)"
+                    "Processing (L) - Grinding: Flax Thread x10."
                 ],
                 "bdo_item_id": 5856
             },
@@ -351,7 +351,7 @@
                 "item": "Hard Pillar",
                 "quantity": 30,
                 "methods": [
-                    "From sea monsters."
+                    "Drops from sea monsters."
                 ],
                 "bdo_item_id": 4687
             },
@@ -359,7 +359,7 @@
                 "item": "Ultimate Armor Reform Stone",
                 "quantity": 10,
                 "methods": [
-                    "From sea monsters."
+                    "Drops from sea monsters."
                 ],
                 "bdo_item_id": 4913
             }
@@ -373,7 +373,7 @@
                 "item": "Ship Upgrade Permit: Epheria Caravel",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance using Tidal Black Stone."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Frosted Black Stone."
                 ],
                 "bdo_item_id": 50316
             },
@@ -381,7 +381,7 @@
                 "item": "+10 Epheria: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance Epheria: Old Figurehead to +10 using Tidal Black Stone (obtained via sea monster hunting, bartering, dailies/weeklies)."
                 ],
                 "bdo_item_id": 49754
             },
@@ -389,7 +389,7 @@
                 "item": "+10 Epheria: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance Epheria: Old Plating to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49755
             },
@@ -397,7 +397,7 @@
                 "item": "+10 Epheria: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance Epheria: Old Cannon to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49756
             },
@@ -405,7 +405,7 @@
                 "item": "+10 Epheria: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance Epheria: Old Wind Sail to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49757
             },
@@ -413,9 +413,8 @@
                 "item": "Graphite Ingot for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (via heating processing option) from Sea Monster Hunting",
-                    "Zinc Ingot x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Heating: Sea Monster’s Ooze x1 + Zinc Ingot x100",
+                    "Ravinia’s Ship Upgrade Log (Crow’s Nest questline)"
                 ],
                 "bdo_item_id": 45508
             },
@@ -423,10 +422,8 @@
                 "item": "Timber for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (via chopping processing option) from Sea Monster Hunting",
-                    "Red Tree Lump x100 (Chopping) from Gathering / Node Production / Central Market",
-                    "Old Tree Bark x100 (Chopping) from Gathering / Node Production / Central Market",
-                    "Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Chopping: Sea Monster’s Ooze x1 + Red Tree Lump x100 + Old Tree Bark x100",
+                    "Ravinia’s Ship Upgrade Log (Crow’s Nest questline)"
                 ],
                 "bdo_item_id": 45509
             },
@@ -434,23 +431,16 @@
                 "item": "Adhesive for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (Heating) from Sea Monster Hunting",
-                    "White Cedar Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Acacia Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Elder Tree Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "White Cedar Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log",
-                    "Acacia Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log",
-                    "Elder Tree Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Heating: Sea Monster’s Ooze x1 + White Cedar Sap x100 + Acacia Sap x100 + Elder Tree Sap x100 (any combination accepted)",
+                    "Ravinia’s Ship Upgrade Log (300 of each sap type)"
                 ],
-                "bdo_item_id": 2091
+                "bdo_item_id": 45510
             },
             {
                 "item": "Island Tree Coated Plywood",
                 "quantity": 100,
                 "methods": [
-                    "Barter [Level 2] Filtered Drinking Water x1 (Get 50 for 1)",
-                    "Barter [Level 2] Pirate Gold Coin x1 (Get 50 for 1)",
-                    "Barter [Level 2] Narvo Sea Cucumber x1 (Get 50 for 1)"
+                    "Barter 50x any Level 2 sea barter item: Filtered Drinking Water / Pirate Gold Coin / Narvo Sea Cucumber"
                 ],
                 "bdo_item_id": 5805
             },
@@ -458,9 +448,7 @@
                 "item": "Rock Salt Ingot",
                 "quantity": 100,
                 "methods": [
-                    "Barter [Level 2] Conch Shell Ornament x1 (Get 50 for 1)",
-                    "Barter [Level 2] Balanced Stone Pagoda x1 (Get 50 for 1)",
-                    "Barter [Level 2] Urchin Spine x1 (Get 50 for 1)"
+                    "Barter 50x any Level 2 sea barter item: Conch Shell Ornament / Balanced Stone Pagoda / Urchin Spine"
                 ],
                 "bdo_item_id": 5806
             },
@@ -468,15 +456,11 @@
                 "item": "Deep Sea Memory Filled Glue",
                 "quantity": 4,
                 "methods": [
-                    "Barter [Level 3] Torn Pirate Treasure Map x1 (Get 4 for 1)",
-                    "Barter [Level 3] Gooey Monster Blood x1 (Get 4 for 1)",
-                    "Barter [Level 3] Rare Herb Pile x1 (Get 4 for 1)",
-                    "Barter [Level 3] Blue Candle Bundle x1 (Get 4 for 1)",
-                    "Crow Coin Shop (140 Crow Coins)",
-                    "Oquilla’s Eye - [Daily] Lively Iliya Island I (Get 8 per day)",
-                    "Seaweed Stalk x4 from Crow Coin Shop (600 Crow Coins)",
-                    "Gather Iridescent Coral Pieces around Oquilla’s Eye and exchange with Otter merchants",
-                    "Oquilla’s Eye - [Daily] Precious Coral Piece (Get 4 per day)"
+                    "Barter 1x any Level 3 barter item → 4 glue",
+                    "Crow Coin Shop – 140 Crow Coins each",
+                    "[Daily] Lively Iliya Island I (8 per day)",
+                    "[Daily] Precious Coral Piece (4 per day)",
+                    "Gather Iridescent Coral Pieces around Oquilla’s Eye → exchange with Otter Merchants"
                 ],
                 "bdo_item_id": 5825
             }
@@ -490,7 +474,7 @@
                 "item": "Ship Upgrade Permit: Epheria Galleass",
                 "quantity": 1,
                 "methods": [
-                    "Purchase from Philaberto Falasi in Port Epheria, enhance using Tidal Black Stone."
+                    "Purchase from Philaberto Falasi in Port Epheria → enhance with Frosted Black Stone."
                 ],
                 "bdo_item_id": 50317
             },
@@ -498,7 +482,7 @@
                 "item": "+10 Epheria: Old Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49754
             },
@@ -506,7 +490,7 @@
                 "item": "+10 Epheria: Old Plating",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49755
             },
@@ -514,7 +498,7 @@
                 "item": "+10 Epheria: Old Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49756
             },
@@ -522,7 +506,7 @@
                 "item": "+10 Epheria: Old Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Obtain Tidal Black Stones by Defeating Sea monsters, Bartering, and Daily/Weekly quests."
+                    "Enhance to +10 using Tidal Black Stone."
                 ],
                 "bdo_item_id": 49757
             },
@@ -530,9 +514,8 @@
                 "item": "Graphite Ingot for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (Heating) from Sea Monster Hunting",
-                    "Zinc Ingot x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Heating: Sea Monster’s Ooze x1 + Zinc Ingot x100",
+                    "Ravinia’s Ship Upgrade Log"
                 ],
                 "bdo_item_id": 45508
             },
@@ -540,10 +523,8 @@
                 "item": "Timber for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (Chopping) from Sea Monster Hunting",
-                    "Red Tree Lump x100 (Chopping) from Gathering / Node Production / Central Market",
-                    "Old Tree Bark x100 (Chopping) from Gathering / Node Production / Central Market",
-                    "Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Chopping: Sea Monster’s Ooze x1 + Red Tree Lump x100 + Old Tree Bark x100",
+                    "Ravinia’s Ship Upgrade Log"
                 ],
                 "bdo_item_id": 45509
             },
@@ -551,23 +532,16 @@
                 "item": "Adhesive for Upgrade",
                 "quantity": 100,
                 "methods": [
-                    "Sea Monster’s Ooze x1 (Heating) from Sea Monster Hunting",
-                    "White Cedar Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Elder Tree Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "Acacia Sap x100 (Heating) from Gathering / Node Production / Central Market",
-                    "White Cedar Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log",
-                    "Elder Tree Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log",
-                    "Acacia Sap x300 (Heating) from Crow’s Nest - Ravinia’s Ship Upgrade Log"
+                    "Processing (L) - Heating: Sea Monster’s Ooze x1 + any combination of White Cedar/Acacia/Elder Tree Sap",
+                    "Ravinia’s Ship Upgrade Log"
                 ],
-                "bdo_item_id": 2091
+                "bdo_item_id": 45510
             },
             {
                 "item": "Island Tree Coated Plywood",
                 "quantity": 100,
                 "methods": [
-                    "Barter [Level 2] Filtered Drinking Water x1",
-                    "Barter [Level 2] Pirate Gold Coin x1",
-                    "Barter [Level 2] Narvo Sea Cucumber x1"
+                    "Barter 50x any Level 2 sea barter item (same as Caravel)"
                 ],
                 "bdo_item_id": 5805
             },
@@ -575,8 +549,8 @@
                 "item": "Tide-Dyed Standardized Timber Square",
                 "quantity": 3,
                 "methods": [
-                    "Wrecked Phantom Ship’s Debris x1 (Chopping) from Defeat Cox Pirates’ Ghost",
-                    "Oquilla’s Eye - [Daily] Our Guild is not a Charity Group (Get 3 per day)"
+                    "Processing (L) - Chopping: Wrecked Phantom Ship’s Debris x1 (from Cox Pirates’ Ghost)",
+                    "[Daily] Our Guild is not a Charity Group (3 per day)"
                 ],
                 "bdo_item_id": 5810
             },
@@ -584,10 +558,8 @@
                 "item": "Cobalt Ingot",
                 "quantity": 2,
                 "methods": [
-                    "Barter [Level 2] Pirate Ship Mast x1",
-                    "Barter [Level 2] Supreme Oyster Box x1",
-                    "Barter [Level 2] Sea Survival Kit x1",
-                    "Crow Coin Shop (150 Crow Coins)"
+                    "Barter 1x any Level 2 item: Pirate Ship Mast / Supreme Oyster Box / Sea Survival Kit",
+                    "Crow Coin Shop – 150 Crow Coins each"
                 ],
                 "bdo_item_id": 5819
             },
@@ -595,9 +567,9 @@
                 "item": "Moon Scale Plywood",
                 "quantity": 10,
                 "methods": [
-                    "Khan’s Scale x1 (via drying processing option)",
-                    "Crow Coin Shop (160 Crow Coins)",
-                    "Oquilla’s Eye - [Daily] Old Moon Guild’s Young Candidum Hunter (Get 10 per day)"
+                    "Processing (L) - Drying: Khan’s Scale x1",
+                    "Crow Coin Shop – 160 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Candidum Hunter (10 per day)"
                 ],
                 "bdo_item_id": 5827
             },
@@ -605,9 +577,9 @@
                 "item": "Seaweed Stalk",
                 "quantity": 4,
                 "methods": [
-                    "Crow Coin Shop (600 Crow Coins)",
-                    "Gather Iridescent Coral Pieces within Oquilla’s Eye and exchange via Otter Merchants",
-                    "Oquilla’s Eye - [Daily] Precious Coral Piece (Get 4 per day)"
+                    "Crow Coin Shop – 600 Crow Coins each",
+                    "Gather Iridescent Coral Pieces → exchange with Otter Merchants",
+                    "[Daily] Precious Coral Piece (4 per day)"
                 ],
                 "bdo_item_id": 5829
             }
@@ -621,7 +593,7 @@
                 "item": "+10 Epheria Caravel: Black Dragon Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone (use Memory Fragment on fail to restore durability)."
                 ],
                 "bdo_item_id": 49655
             },
@@ -629,7 +601,7 @@
                 "item": "+10 Epheria Caravel: Upgraded Plating",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49656
             },
@@ -637,7 +609,7 @@
                 "item": "+10 Epheria Caravel: Mayna Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49657
             },
@@ -645,7 +617,7 @@
                 "item": "+10 Epheria Caravel: Stratus Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49658
             },
@@ -653,10 +625,10 @@
                 "item": "Moon Vein Flax Fabric",
                 "quantity": 180,
                 "methods": [
-                    "Khan’s Tendon x1 (Drying) → Moon Vein Flax Fabric x10 from Defeat Khan, the Eye of the Great Ocean (Guild Boss)",
-                    "Crow Coin Shop (600 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Moon Vein Flax Fabric x10-15"
+                    "Processing (L) - Drying: Khan’s Tendon x1 → 10 fabrics (Khan guild boss)",
+                    "Crow Coin Shop – 600 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (3 per day)",
+                    "Barter Level 5 trade good → 10-15 fabrics"
                 ],
                 "bdo_item_id": 5809
             },
@@ -664,10 +636,10 @@
                 "item": "Deep Tide-Dyed Standardized Timber Square",
                 "quantity": 144,
                 "methods": [
-                    "Usable Pirate Ship’s Remains x1 (Chopping) from Defeat the Cox Pirate Ship",
-                    "Crow Coin Shop (1,000 Crow Coins)",
-                    "[Daily] Win-win Situation (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Deep Tide-Dyed Standardized Timber Square x1-2"
+                    "Processing (L) - Chopping: Usable Pirate Ship’s Remains x1 (Cox Pirate raid)",
+                    "Crow Coin Shop – 1,000 Crow Coins each",
+                    "[Daily] Win-win Situation (3 per day)",
+                    "Barter Level 5 trade good → 1-2 squares"
                 ],
                 "bdo_item_id": 5812
             },
@@ -675,8 +647,8 @@
                 "item": "Brilliant Rock Salt Ingot",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Rock Salt Ingot x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 ingot",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5815
             },
@@ -684,8 +656,8 @@
                 "item": "Brilliant Pearl Shard",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Pearl Shard x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 shard",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5831
             },
@@ -693,9 +665,9 @@
                 "item": "Tear of the Ocean",
                 "quantity": 50,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Tear of the Ocean x1 from Margoria’s Star / Wandering Merchant ship",
-                    "Crow Coin Shop (3,900 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (Get 1 per day)"
+                    "Barter Level 5 trade good → 1 tear (Margoria’s Star / Wandering Merchant ship)",
+                    "Crow Coin Shop – 3,900 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (1 per day)"
                 ],
                 "bdo_item_id": 5821
             },
@@ -703,8 +675,8 @@
                 "item": "Abyssal Gem",
                 "quantity": 2,
                 "methods": [
-                    "Simple Alchemy from [Daily] Old Moon Guild’s Young Black Rust Hunter",
-                    "Fish at Wave’s Rest on Papua Crinea"
+                    "Simple Alchemy using rewards from [Daily] Old Moon Guild’s Young Black Rust Hunter",
+                    "Fishing at Wave’s Rest (Papua Crinea)"
                 ],
                 "bdo_item_id": 5833
             }
@@ -718,7 +690,7 @@
                 "item": "+10 Epheria Galleass: Black Dragon Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49667
             },
@@ -726,7 +698,7 @@
                 "item": "+10 Epheria Galleass: Upgraded Plating",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49668
             },
@@ -734,7 +706,7 @@
                 "item": "+10 Epheria Galleass: Mayna Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49669
             },
@@ -742,7 +714,7 @@
                 "item": "+10 Epheria Galleass: Stratus Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49670
             },
@@ -750,10 +722,10 @@
                 "item": "Moon Vein Flax Fabric",
                 "quantity": 210,
                 "methods": [
-                    "Khan’s Tendon x1 (Drying) → Moon Vein Flax Fabric x10 from Defeat Khan, the Eye of the Great Ocean (Guild Boss)",
-                    "Crow Coin Shop (600 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Moon Vein Flax Fabric x10-15"
+                    "Processing (L) - Drying: Khan’s Tendon x1 → 10 fabrics",
+                    "Crow Coin Shop – 600 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (3 per day)",
+                    "Barter Level 5 trade good → 10-15 fabrics"
                 ],
                 "bdo_item_id": 5809
             },
@@ -761,10 +733,10 @@
                 "item": "Deep Tide-Dyed Standardized Timber Square",
                 "quantity": 144,
                 "methods": [
-                    "Usable Pirate Ship’s Remains x1 (Chopping) from Defeat the Cox Pirate Ship",
-                    "Crow Coin Shop (1,000 Crow Coins)",
-                    "[Daily] Win-win Situation (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Deep Tide-Dyed Standardized Timber Square x1-2"
+                    "Processing (L) - Chopping: Usable Pirate Ship’s Remains x1",
+                    "Crow Coin Shop – 1,000 Crow Coins each",
+                    "[Daily] Win-win Situation (3 per day)",
+                    "Barter Level 5 trade good → 1-2 squares"
                 ],
                 "bdo_item_id": 5812
             },
@@ -772,8 +744,8 @@
                 "item": "Brilliant Rock Salt Ingot",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Rock Salt Ingot x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 ingot",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5815
             },
@@ -781,8 +753,8 @@
                 "item": "Brilliant Pearl Shard",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Pearl Shard x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 shard",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5831
             },
@@ -790,9 +762,9 @@
                 "item": "Tear of the Ocean",
                 "quantity": 42,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Tear of the Ocean x1 from Margoria’s Star / Wandering Merchant ship",
-                    "Crow Coin Shop (3,900 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (Get 1 per day)"
+                    "Barter Level 5 trade good → 1 tear",
+                    "Crow Coin Shop – 3,900 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (1 per day)"
                 ],
                 "bdo_item_id": 5821
             },
@@ -800,8 +772,8 @@
                 "item": "Abyssal Gem",
                 "quantity": 2,
                 "methods": [
-                    "Simple Alchemy from [Daily] Old Moon Guild’s Young Black Rust Hunter",
-                    "Fish at Wave’s Rest on Papua Crinea"
+                    "Simple Alchemy using rewards from [Daily] Old Moon Guild’s Young Black Rust Hunter",
+                    "Fishing at Wave’s Rest (Papua Crinea)"
                 ],
                 "bdo_item_id": 5833
             }
@@ -815,7 +787,7 @@
                 "item": "+10 Epheria Galleass: Black Dragon Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49667
             },
@@ -823,7 +795,7 @@
                 "item": "+10 Epheria Galleass: Upgraded Plating",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49668
             },
@@ -831,7 +803,7 @@
                 "item": "+10 Epheria Galleass: Mayna Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49669
             },
@@ -839,7 +811,7 @@
                 "item": "+10 Epheria Galleass: Stratus Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49670
             },
@@ -847,10 +819,10 @@
                 "item": "Moon Vein Flax Fabric",
                 "quantity": 180,
                 "methods": [
-                    "Khan’s Tendon x1 (Drying) → Moon Vein Flax Fabric x10 from Defeat Khan, the Eye of the Great Ocean (Guild Boss)",
-                    "Crow Coin Shop (600 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Moon Vein Flax Fabric x10-15"
+                    "Processing (L) - Drying: Khan’s Tendon x1 → 10 fabrics",
+                    "Crow Coin Shop – 600 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (3 per day)",
+                    "Barter Level 5 trade good → 10-15 fabrics"
                 ],
                 "bdo_item_id": 5809
             },
@@ -858,10 +830,10 @@
                 "item": "Deep Tide-Dyed Standardized Timber Square",
                 "quantity": 170,
                 "methods": [
-                    "Usable Pirate Ship’s Remains x1 (Chopping) from Defeat the Cox Pirate Ship",
-                    "Crow Coin Shop (1,000 Crow Coins)",
-                    "[Daily] Win-win Situation (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Deep Tide-Dyed Standardized Timber Square x1-2"
+                    "Processing (L) - Chopping: Usable Pirate Ship’s Remains x1",
+                    "Crow Coin Shop – 1,000 Crow Coins each",
+                    "[Daily] Win-win Situation (3 per day)",
+                    "Barter Level 5 trade good → 1-2 squares"
                 ],
                 "bdo_item_id": 5812
             },
@@ -869,8 +841,8 @@
                 "item": "Brilliant Rock Salt Ingot",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Rock Salt Ingot x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 ingot",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5815
             },
@@ -878,8 +850,8 @@
                 "item": "Brilliant Pearl Shard",
                 "quantity": 30,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Pearl Shard x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 shard",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5831
             },
@@ -887,9 +859,9 @@
                 "item": "Tear of the Ocean",
                 "quantity": 42,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Tear of the Ocean x1 from Margoria’s Star / Wandering Merchant ship",
-                    "Crow Coin Shop (3,900 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (Get 1 per day)"
+                    "Barter Level 5 trade good → 1 tear",
+                    "Crow Coin Shop – 3,900 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (1 per day)"
                 ],
                 "bdo_item_id": 5821
             },
@@ -897,8 +869,8 @@
                 "item": "Abyssal Gem",
                 "quantity": 2,
                 "methods": [
-                    "Simple Alchemy from [Daily] Old Moon Guild’s Young Black Rust Hunter",
-                    "Fish at Wave’s Rest on Papua Crinea"
+                    "Simple Alchemy using rewards from [Daily] Old Moon Guild’s Young Black Rust Hunter",
+                    "Fishing at Wave’s Rest (Papua Crinea)"
                 ],
                 "bdo_item_id": 5833
             }
@@ -912,7 +884,7 @@
                 "item": "+10 Epheria Caravel: Black Dragon Figurehead",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49655
             },
@@ -920,7 +892,7 @@
                 "item": "+10 Epheria Caravel: Upgraded Plating",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49656
             },
@@ -928,7 +900,7 @@
                 "item": "+10 Epheria Caravel: Mayna Cannon",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49657
             },
@@ -936,7 +908,7 @@
                 "item": "+10 Epheria Caravel: Stratus Wind Sail",
                 "quantity": 1,
                 "methods": [
-                    "Make in Ship Part Workshop, then enhance (recover max durability with Memory Fragments on failure; +1~+5: Tidal Black Stone x1 (10 Crow Coins); +6~+10: Tidal Black Stone x2 (10 Crow Coins))."
+                    "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
                 ],
                 "bdo_item_id": 49658
             },
@@ -944,10 +916,10 @@
                 "item": "Moon Vein Flax Fabric",
                 "quantity": 180,
                 "methods": [
-                    "Khan’s Tendon x1 (Drying) → Moon Vein Flax Fabric x10 from Defeat Khan, the Eye of the Great Ocean (Guild Boss)",
-                    "Crow Coin Shop (600 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Moon Vein Flax Fabric x10-15"
+                    "Processing (L) - Drying: Khan’s Tendon x1 → 10 fabrics",
+                    "Crow Coin Shop – 600 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Nineshark Hunter (3 per day)",
+                    "Barter Level 5 trade good → 10-15 fabrics"
                 ],
                 "bdo_item_id": 5809
             },
@@ -955,10 +927,10 @@
                 "item": "Deep Tide-Dyed Standardized Timber Square",
                 "quantity": 144,
                 "methods": [
-                    "Usable Pirate Ship’s Remains x1 (Chopping) from Defeat the Cox Pirate Ship",
-                    "Crow Coin Shop (1,000 Crow Coins)",
-                    "[Daily] Win-win Situation (Get 3 per day)",
-                    "Barter [Level 5] trade good x1 → Deep Tide-Dyed Standardized Timber Square x1-2"
+                    "Processing (L) - Chopping: Usable Pirate Ship’s Remains x1",
+                    "Crow Coin Shop – 1,000 Crow Coins each",
+                    "[Daily] Win-win Situation (3 per day)",
+                    "Barter Level 5 trade good → 1-2 squares"
                 ],
                 "bdo_item_id": 5812
             },
@@ -966,8 +938,8 @@
                 "item": "Brilliant Rock Salt Ingot",
                 "quantity": 35,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Rock Salt Ingot x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 ingot",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5815
             },
@@ -975,8 +947,8 @@
                 "item": "Brilliant Pearl Shard",
                 "quantity": 35,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Brilliant Pearl Shard x1",
-                    "Crow Coin Shop (1,600 Crow Coins)"
+                    "Barter Level 5 trade good → 1 shard",
+                    "Crow Coin Shop – 1,600 Crow Coins each"
                 ],
                 "bdo_item_id": 5831
             },
@@ -984,9 +956,9 @@
                 "item": "Tear of the Ocean",
                 "quantity": 42,
                 "methods": [
-                    "Barter [Level 5] trade good x1 → Tear of the Ocean x1 from Margoria’s Star / Wandering Merchant ship",
-                    "Crow Coin Shop (3,900 Crow Coins)",
-                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (Get 1 per day)"
+                    "Barter Level 5 trade good → 1 tear",
+                    "Crow Coin Shop – 3,900 Crow Coins each",
+                    "[Daily] Old Moon Guild’s Young Black Rust Hunter (1 per day)"
                 ],
                 "bdo_item_id": 5821
             },
@@ -994,8 +966,8 @@
                 "item": "Abyssal Gem",
                 "quantity": 2,
                 "methods": [
-                    "Simple Alchemy from [Daily] Old Moon Guild’s Young Black Rust Hunter",
-                    "Fish at Wave’s Rest on Papua Crinea"
+                    "Simple Alchemy using rewards from [Daily] Old Moon Guild’s Young Black Rust Hunter",
+                    "Fishing at Wave’s Rest (Papua Crinea)"
                 ],
                 "bdo_item_id": 5833
             }
@@ -1009,7 +981,7 @@
                 "item": "Blueprint: Panokseon",
                 "quantity": 30,
                 "methods": [
-                    "Quest reward: 2x per completion of [Weekly] Pirate Trouble from Yooan <Wharf Manager> at the docks of Nampo’s Moodle Village (requires defeating 3 Goldmont Pirate Ships in the Vadabin Sea southeast of Nampo and handing over 3x Goldmont Pirates’ Artifact)."
+                    "Weekly quest [Pirate Trouble] from Yooan at Nampo’s Moodle Village (defeat 3 Goldmont Large Battleships in Vadabin Sea → turn in 3 Goldmont Pirates’ Artifacts) → 2 blueprints per completion."
                 ],
                 "bdo_item_id": 820891
             },
@@ -1017,8 +989,8 @@
                 "item": "Wooden Nail Soaked in Seawater",
                 "quantity": 250,
                 "methods": [
-                    "Drop from defeating Goldmont Small Battleships (x1), Medium Battleships (x2), or Large Battleships (x3) in the Vadabin Sea fleet area southeast of Nampo.",
-                    "Rare drop from the Hollow Maretta sea monster."
+                    "Drops from Goldmont battleships in Vadabin Sea (Small x1, Medium x2, Large x3)",
+                    "Rare drop from Hollow Maretta sea monster"
                 ],
                 "bdo_item_id": 820892
             },
@@ -1026,9 +998,8 @@
                 "item": "Finely Polished Pine Plywood",
                 "quantity": 300,
                 "methods": [
-                    "Exchange 10x Sangpyeong Coins for 1x with Yooan <Wharf Manager> at the docks of Nampo’s Moodle Village (3,000 Sangpyeong Coins total required).",
-                    "Sangpyeong Coins obtained from completing 19 daily quests in Nampo’s Moodle Village.",
-                    "Rare drop from the Hollow Maretta sea monster."
+                    "Exchange 10 Sangpyeong Coin → 1 plywood at Yooan (Nampo’s Moodle Village)",
+                    "Rare drop from Hollow Maretta sea monster"
                 ],
                 "bdo_item_id": 820893
             },
@@ -1036,8 +1007,8 @@
                 "item": "Glue With Traces of Deep Waves",
                 "quantity": 200,
                 "methods": [
-                    "Exchange 500x Crow Coins for 1x at the Crow Coin Shops (Livenia in Oquilla’s Eye, Ravinia in Crow’s Nest, Rebinia in Lema Island; 100,000 Crow Coins total required).",
-                    "Rare drop from the Hollow Maretta sea monster."
+                    "Crow Coin Shop – 500 Crow Coins each (any Crow merchant)",
+                    "Rare drop from Hollow Maretta sea monster"
                 ],
                 "bdo_item_id": 820894
             }

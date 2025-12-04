@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.1] - 2025-12-04
+
+### Changed
+- Improved ship data formatting and readability
+- Standardized acquisition method descriptions
+- Added Processing (L) indicators for craftable items
+- Enhanced consistency in Crow Coin Shop entries
+- Streamlined Panokseon blueprint and material descriptions
+- Updated sea monster drop locations and quantities
+
 ## [0.8.0] - 2025-12-04
 
 ### Changed
