@@ -1,20 +1,101 @@
-/* Add these styles to your App.css file */
+/* src/App.css */
+:root {
+  --bg-color: #1a1e24;
+  --card-bg: rgba(30, 35, 42, 0.7);
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --accent-color: #3498db;
+  --success-color: #2ecc71;
+}
 
-/* Loading spinner */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+.app-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.import-export-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.action-button {
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  backdrop-filter: blur(5px);
+}
+
+.action-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+.action-button.danger {
+  background-color: rgba(231, 76, 60, 0.2);
+  border-color: #e74c3c;
+}
+
+.action-button.danger:hover {
+  background-color: rgba(231, 76, 60, 0.3);
+}
+
+/* Loading spinner styles */
 .loading {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  gap: 1rem;
+  height: 60vh;
+  gap: 1.5rem;
 }
 
 .loading-spinner {
   width: 50px;
   height: 50px;
-  border: 5px solid #f3f3f3;
-  border-top: 5px solid #3498db;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid var(--accent-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -29,120 +110,88 @@
   }
 }
 
-/* Import/Export Buttons */
-.app-actions {
-  margin-top: 1rem;
-  display: flex;
-  justify-content: center;
+/* Ship details styles */
+.ship-details {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
 }
 
-.import-export-buttons {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.action-button {
-  padding: 0.5rem 1rem;
-  background-color: #2c3e50;
-  color: white;
-  border: 1px solid #1a252f;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 0.9rem;
-}
-
-.action-button:hover {
-  background-color: #1a252f;
-  transform: translateY(-1px);
-}
-
-.action-button:active {
-  transform: translateY(0);
-}
-
-.action-button.danger {
-  background-color: #e74c3c;
-  border-color: #c0392b;
-}
-
-.action-button.danger:hover {
-  background-color: #c0392b;
-}
-
-/* Ship details header */
 .ship-details-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ship-details h2 {
+  margin: 0;
+  color: white;
+  font-size: 1.8rem;
+}
+
+.back-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .completion-badge {
-  background-color: #2ecc71;
+  background: var(--success-color);
   color: white;
-  padding: 0.25rem 0.75rem;
+  padding: 0.3rem 1rem;
   border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 500;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .import-export-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .action-button {
-    width: 100%;
-    text-align: center;
-  }
-
-  .ship-details-header {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-  }
+/* Requirements list styles */
+.requirements-list {
+  display: grid;
+  gap: 1rem;
 }
 
-/* Progress bar styles */
-.progress-bar {
-  height: 8px;
-  background-color: #f0f0f0;
-  border-radius: 4px;
-  margin: 0.5rem 0;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background-color: #3498db;
-  transition: width 0.3s ease;
-}
-
-/* Requirement item styling */
 .requirement-item {
-  background-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e9ecef;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.requirement-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .requirement-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .item-name {
-  font-weight: 500;
   font-size: 1.1rem;
+  font-weight: 500;
+  color: white;
 }
 
 .quantity-controls {
@@ -152,62 +201,120 @@
 }
 
 .quantity-btn {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #ddd;
-  background-color: rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .quantity-btn:hover {
-  background-color: #e9ecef;
-  color: rgb(0, 0, 0);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .quantity-input {
-  width: 100px;
-  padding: 0.25rem;
+  width: 80px;
+  padding: 0.4rem;
   text-align: center;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
 }
 
 .quantity-divider {
-  color: #6c757d;
-  margin: 0 0.25rem;
+  color: var(--text-secondary);
+  margin: 0 0.5rem;
 }
 
 .required-quantity {
-  color: #ffffffc2;
+  color: var(--text-secondary);
   font-weight: 500;
+  min-width: 30px;
+  text-align: center;
 }
 
+/* Progress bar styles */
+.progress-bar {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Methods section */
 .requirement-methods {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed #e9ecef;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
 .requirement-methods h4 {
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  color: #ffffffd0;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
 }
 
 .requirement-methods ul {
-  padding-left: 1.25rem;
   margin: 0;
-  color: #f5f5f59d;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
 }
 
 .requirement-methods li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.5;
   font-size: 0.9rem;
-  line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .ship-details {
+    padding: 1.25rem;
+  }
+
+  .ship-details h2 {
+    font-size: 1.5rem;
+  }
+
+  .requirement-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .quantity-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
