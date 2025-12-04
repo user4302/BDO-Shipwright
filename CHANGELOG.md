@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0] - 2025-04-12
+
+### Added
+- Complete tree visualization with connecting lines between ship nodes
+- Visual hierarchy improvements for better ship progression tracking
+- Enhanced sorting logic for ship types and names
+
+### Changed
+- Completely redesigned ship tree layout for better visual representation
+- Improved responsive design for various screen sizes
+- Updated card styling with better hover effects and transitions
+- Fixed tree structure rendering for proper parent-child relationships
+
 ## [0.2.0] - 2025-04-12
 
 ### Added

@@ -233,7 +233,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>BDO Ship Building Tracker</h1>
+        <h1>BDO Ship Building Tracker v0.3.0</h1>
         <div className="app-actions">
           <div className="import-export-buttons">
             <input
