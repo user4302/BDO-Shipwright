@@ -6,6 +6,7 @@ import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const CURRENT_VERSION = '1.0';
+const APP_VERSION = '0.6.1'
 
 function App() {
   const [ships, setShips] = useState<Ship[]>([]);
@@ -233,7 +234,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>BDO Ship Building Tracker v0.6.0</h1>
+        <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
         <div className="app-actions">
           <div className="import-export-buttons">
             <input

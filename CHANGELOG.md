@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.1] - 2025-12-04
+
+### Changed
+- Made ship cards more compact with reduced padding and margins
+- Improved spacing between cards and tree nodes
+- Optimized card layout for better space utilization
+- Reduced visual weight of progress bars and badges
+- Removed unnecessary animations and simplified hover effects
+
 ## [0.6.0] - 2025-12-04
 
 ### Added
