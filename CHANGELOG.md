@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.7] - 2025-12-04
+
+### Fixed
+- Prevented mouse wheel from changing input field values to avoid accidental changes while scrolling
+- Improved input field behavior to maintain focus after wheel events
+
 ## [0.7.6] - 2025-12-04
 
 ### Changed

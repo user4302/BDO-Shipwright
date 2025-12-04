@@ -5,8 +5,8 @@ import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
-const DATA_SCHEMA_VERSION  = '1.0';
-const APP_VERSION = '0.7.6';
+const DATA_SCHEMA_VERSION = '1.0';
+const APP_VERSION = '0.7.7';
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -19,7 +19,7 @@ function App() {
         try {
             // Only save the tracked data
             const trackedData: TrackedData = {
-                version: DATA_SCHEMA_VERSION ,
+                version: DATA_SCHEMA_VERSION,
                 lastUpdated: new Date().toISOString(),
                 ships: shipsData.map(ship => ({
                     id: ship.id,
@@ -44,7 +44,7 @@ function App() {
             const parsed = JSON.parse(data);
 
             // Handle both old and new data formats
-            if (parsed.version === DATA_SCHEMA_VERSION  && parsed.ships) {
+            if (parsed.version === DATA_SCHEMA_VERSION && parsed.ships) {
                 // New format with tracked data only
                 const trackedData = parsed as TrackedData;
 
@@ -81,7 +81,7 @@ function App() {
     const validateShipData = (data: any): data is SavedData => {
         return (
             data &&
-            data.version === DATA_SCHEMA_VERSION  &&
+            data.version === DATA_SCHEMA_VERSION &&
             Array.isArray(data.ships) &&
             data.ships.every((ship: any) =>
                 typeof ship === 'object' &&
@@ -178,6 +178,12 @@ function App() {
             handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
         }
     }, [selectedShip, handleUpdateProgress]);
+
+    const preventWheel = (e: React.WheelEvent<HTMLInputElement>) => {
+        const target = e.target as HTMLInputElement;
+        target.blur();
+        setTimeout(() => target.focus(), 0);
+    };
 
     const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
         const numValue = parseInt(value, 10);
@@ -362,6 +368,7 @@ function App() {
                                                 max={req.quantity}
                                                 value={req.collected || 0}
                                                 onChange={(e) => handleManualInput(selectedShip.id, index, e.target.value)}
+                                                onWheel={preventWheel}
                                                 className="quantity-input"
                                                 aria-label={`${req.item} quantity`}
                                             />
