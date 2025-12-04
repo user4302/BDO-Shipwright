@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
+import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.8.3';
+const APP_VERSION = '0.9.0';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -15,6 +16,18 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
+
+    const [popupData, setPopupData] = useState<{
+        isOpen: boolean;
+        itemName: string;
+        requiredQuantity: number;
+        materials: Array<{ name: string; quantity: number; totalNeeded: number }>;
+    }>({
+        isOpen: false,
+        itemName: '',
+        requiredQuantity: 0,
+        materials: []
+    });
 
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
@@ -284,6 +297,37 @@ function App() {
         );
     };
 
+    const handleProcessingClick = (itemName: string, methods: string[] | undefined, requiredQuantity: number) => {
+        if (!methods) return;
+
+        // Find the processing method that contains "Processing (L)"
+        const processingMethod = methods.find(method =>
+            method.includes('Processing (L)') && /x\d+/.test(method.toLowerCase())
+        );
+
+        if (!processingMethod) return;
+
+        // Extract materials from the processing method
+        // Example: "Processing (L) - Heating: Sea Monster's Ooze x1 + Zinc Ingot x100"
+        const materials = processingMethod
+            .split('+')
+            .map(part => {
+                const match = part.match(/([^x]+)x(\d+)/i);
+                if (!match) return null;
+                const name = match[1].trim().replace(/^[-:]\s*/, '');
+                const quantity = parseInt(match[2], 10);
+                return { name, quantity, totalNeeded: quantity * requiredQuantity };
+            })
+            .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number }>;
+
+        setPopupData({
+            isOpen: true,
+            itemName,
+            requiredQuantity,
+            materials
+        });
+    };
+
     return (
         <div className="app">
             <header className="app-header">
@@ -426,7 +470,12 @@ function App() {
                                     )}
                                     <div className="item-name-container">
                                         {hasProcessingMethod(req.methods) && (
-                                            <button type="button" className="processing-btn" title="Processing Required">
+                                            <button
+                                                type="button"
+                                                className="processing-btn"
+                                                title="Show Processing Requirements"
+                                                onClick={() => handleProcessingClick(req.item, req.methods, req.quantity)}
+                                            >
                                                 <i className="bi bi-hammer"></i>
                                             </button>
                                         )}
@@ -437,6 +486,13 @@ function App() {
                     </div>
                 )}
             </main>
+            <ProcessingPopup
+                isOpen={popupData.isOpen}
+                onClose={() => setPopupData(prev => ({ ...prev, isOpen: false }))}
+                itemName={popupData.itemName}
+                requiredQuantity={popupData.requiredQuantity}
+                materials={popupData.materials}
+            />
         </div>
     );
 }

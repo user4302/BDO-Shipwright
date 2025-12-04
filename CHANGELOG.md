@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0] - 2025-12-04
+
+### Added
+- Processing popup that shows material requirements for craftable items
+- Visual breakdown of materials needed for each processing step
+- Support for multiple material requirements in processing recipes
+- Responsive design for the processing popup on all device sizes
+
+### Changed
+- Updated version to 0.9.0 to reflect significant new feature addition
+- Improved processing indicator to show detailed requirements on click
+- Enhanced user experience with clear material quantity calculations
+
 ## [0.8.3] - 2025-12-04
 
 ### Changed
