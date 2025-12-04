@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.5] - 2025-12-04
+
+### Changed
+- Renamed `CURRENT_VERSION` to `DATA_SCHEMA_VERSION` for better clarity
+- Simplified export/import functionality to use raw localStorage data
+- Updated file naming convention for exports to include 'backup' for clarity
+
+### Fixed
+- Fixed potential issues with data import/export reliability
+- Improved error handling during file operations
+
 ## [0.7.4] - 2025-12-04
 
 ### Changed

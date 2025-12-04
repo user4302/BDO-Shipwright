@@ -5,8 +5,8 @@ import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
-const CURRENT_VERSION = '1.0';
-const APP_VERSION = '0.7.2';
+const DATA_SCHEMA_VERSION  = '1.0';
+const APP_VERSION = '0.7.5';
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -19,7 +19,7 @@ function App() {
         try {
             // Only save the tracked data
             const trackedData: TrackedData = {
-                version: CURRENT_VERSION,
+                version: DATA_SCHEMA_VERSION ,
                 lastUpdated: new Date().toISOString(),
                 ships: shipsData.map(ship => ({
                     id: ship.id,
@@ -44,7 +44,7 @@ function App() {
             const parsed = JSON.parse(data);
 
             // Handle both old and new data formats
-            if (parsed.version === CURRENT_VERSION && parsed.ships) {
+            if (parsed.version === DATA_SCHEMA_VERSION  && parsed.ships) {
                 // New format with tracked data only
                 const trackedData = parsed as TrackedData;
 
@@ -81,7 +81,7 @@ function App() {
     const validateShipData = (data: any): data is SavedData => {
         return (
             data &&
-            data.version === CURRENT_VERSION &&
+            data.version === DATA_SCHEMA_VERSION  &&
             Array.isArray(data.ships) &&
             data.ships.every((ship: any) =>
                 typeof ship === 'object' &&
@@ -185,24 +185,26 @@ function App() {
     }, [handleUpdateProgress]);
 
     const exportData = useCallback(() => {
-        const data: SavedData = {
-            version: CURRENT_VERSION,
-            lastUpdated: new Date().toISOString(),
-            ships: ships
-        };
+        // Get the raw data from localStorage
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (!data) {
+            alert('No data to export');
+            return;
+        }
 
-        const dataStr = JSON.stringify(data, null, 2);
-        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        // Create a Blob with the raw data
+        const dataBlob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(dataBlob);
 
+        // Create and trigger download
         const link = document.createElement('a');
         link.href = url;
-        link.download = `bdo-ship-tracker-${new Date().toISOString().split('T')[0]}.json`;
+        link.download = `bdo-ship-tracker-backup-${new Date().toISOString().split('T')[0]}.json`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-    }, [ships]);
+    }, []);
 
     const importData = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -211,20 +213,35 @@ function App() {
         const reader = new FileReader();
         reader.onload = (e) => {
             try {
-                const data = JSON.parse(e.target?.result as string) as SavedData;
-                if (data && data.ships) {
-                    if (window.confirm('Are you sure you want to import this data? This will overwrite your current progress.')) {
-                        setShips(data.ships);
-                        saveToLocalStorage(data.ships);
-                        alert('Data imported successfully!');
-                    }
-                } else {
+                const fileContent = e.target?.result as string;
+                if (!fileContent) throw new Error('Empty file');
+
+                // Parse the file to validate it's valid JSON
+                const parsedData = JSON.parse(fileContent);
+                if (!parsedData || !parsedData.version || !Array.isArray(parsedData.ships)) {
                     throw new Error('Invalid data format');
+                }
+
+                if (window.confirm('Are you sure you want to import this data? This will overwrite your current progress.')) {
+                    // Save the raw data to localStorage
+                    localStorage.setItem(STORAGE_KEY, fileContent);
+
+                    // Reload the data from localStorage to update the UI
+                    const updatedShips = loadFromLocalStorage();
+                    if (updatedShips) {
+                        setShips(updatedShips);
+                        alert('Data imported successfully!');
+                    } else {
+                        throw new Error('Failed to load imported data');
+                    }
                 }
             } catch (error) {
                 console.error('Error importing data:', error);
                 alert('Error importing data. Please check the file format.');
             }
+        };
+        reader.onerror = () => {
+            alert('Error reading file');
         };
         reader.readAsText(file);
         event.target.value = '';
