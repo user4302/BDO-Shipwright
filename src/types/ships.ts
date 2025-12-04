@@ -1,17 +1,17 @@
 export interface MaterialRequirement {
     item: string;
     quantity: number;
+    collected?: number;
     methods: string[];
     bdo_item_id: number;
     bdocodex_url: string;
-    collected?: number; // For tracking progress
 }
 
 export interface Ship {
     id: number;
     ship_name: string;
+    isCompleted?: boolean;
     requirements: MaterialRequirement[];
-    isCompleted?: boolean; // For tracking completion status
 }
 
 export interface ShipListProps {
@@ -20,7 +20,13 @@ export interface ShipListProps {
 }
 
 export interface ShipDetailsProps {
-    ship: Ship | null;
+    ship: Ship;
     onBack: () => void;
-    onUpdateProgress: (shipId: number, materialIndex: number, collected: number) => void;
+    onUpdateShip: (updatedShip: Ship) => void;
+}
+
+export interface SavedData {
+    version: string;
+    lastUpdated: string;
+    ships: Ship[];
 }
