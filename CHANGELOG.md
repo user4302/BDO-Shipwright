@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] - 2025-04-12
+
+### Changed
+- Simplified ship tree layout for better performance and maintainability
+- Removed complex tree visualization in favor of a cleaner card-based design
+- Improved card styling with better hover effects and transitions
+- Enhanced responsive design for mobile devices
+- Updated progress bar styling for better visibility
+
 ## [0.3.0] - 2025-04-12
 
 ### Added

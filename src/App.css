@@ -19,8 +19,6 @@ body {
 }
 
 .app {
-  max-width: 1400px;
-  margin: 0 auto;
   padding: 2rem;
   min-height: 100vh;
 }
@@ -82,6 +80,10 @@ body {
 }
 
 /* Loading spinner styles */
+.app-content {
+  margin: 0 auto;
+}
+
 .loading {
   display: flex;
   flex-direction: column;
@@ -113,11 +115,15 @@ body {
 /* Ship details styles */
 .ship-details {
   background: var(--card-bg);
-  border-radius: 10px;
-  padding: 2rem;
-  margin-top: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 2rem auto 0;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
 }
 
 .ship-details-header {

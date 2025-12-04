@@ -120,7 +120,7 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
 
                 {hasChildren && (
                     <div className={styles.childrenContainer}>
-                        {sortShips(ship.children).map((childShip, index, array) => (
+                        {sortShips(ship.children).map((childShip) => (
                             <React.Fragment key={childShip.id}>
                                 {renderShipNode(childShip, level + 1)}
                             </React.Fragment>
@@ -132,15 +132,13 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
     };
 
     return (
-        <div className={styles.shipList}>
-            <div className={styles.treeContainer}>
-                {rootShips.map((ship, index) => (
-                    <React.Fragment key={ship.id}>
-                        {renderShipNode(ship, 0)}
-                    </React.Fragment>
-                ))}
-            </div>
-        </div>
+        <>
+            {rootShips.map((ship) => (
+                <React.Fragment key={ship.id}>
+                    {renderShipNode(ship, 0)}
+                </React.Fragment>
+            ))}
+        </>
     );
 };
 
