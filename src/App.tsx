@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.9.3';
+const APP_VERSION = '0.9.4';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -25,13 +25,15 @@ function App() {
             name: string;
             quantity: number;
             totalNeeded: number;
-            processingType: string
+            processingType: string;
         }>;
+        requirementItem: string;
     }>({
         isOpen: false,
         itemName: '',
         requiredQuantity: 0,
-        materials: []
+        materials: [],
+        requirementItem: ''
     });
 
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
@@ -45,7 +47,8 @@ function App() {
                     isCompleted: ship.isCompleted || false,
                     requirements: ship.requirements.map(req => ({
                         item: req.item,
-                        collected: req.collected || 0
+                        collected: req.collected || 0,
+                        processingProgress: req.processingProgress
                     }))
                 }))
             };
@@ -79,7 +82,8 @@ function App() {
                             const trackedReq = trackedShip.requirements.find(r => r.item === req.item);
                             return {
                                 ...req,
-                                collected: trackedReq?.collected || 0
+                                collected: trackedReq?.collected || 0,
+                                processingProgress: trackedReq?.processingProgress
                             };
                         })
                     };
@@ -302,7 +306,7 @@ function App() {
         );
     };
 
-    const handleProcessingClick = (itemName: string, methods: string[] | undefined, requiredQuantity: number) => {
+    const handleProcessingClick = (itemName: string, methods: string[] | undefined, requiredQuantity: number, requirementItem: string) => {
         if (!methods) return;
 
         // Find the processing method that contains "Processing (L)"
@@ -340,7 +344,8 @@ function App() {
             isOpen: true,
             itemName,
             requiredQuantity,
-            materials
+            materials,
+            requirementItem
         });
     };
 
@@ -490,7 +495,7 @@ function App() {
                                                 type="button"
                                                 className="processing-btn"
                                                 title="Show Processing Requirements"
-                                                onClick={() => handleProcessingClick(req.item, req.methods, req.quantity)}
+                                                onClick={() => handleProcessingClick(req.item, req.methods, req.quantity, req.item)}
                                             >
                                                 <i className="bi bi-hammer"></i>
                                             </button>
@@ -508,6 +513,60 @@ function App() {
                 itemName={popupData.itemName}
                 requiredQuantity={popupData.requiredQuantity}
                 materials={popupData.materials}
+                requirementItem={popupData.requirementItem}
+                onSaveProgress={(itemName, materials) => {
+                    setShips(prevShips => {
+                        const updatedShips = [...prevShips];
+                        const shipIndex = updatedShips.findIndex(ship =>
+                            ship.requirements.some(req => req.item === popupData.requirementItem)
+                        );
+
+                        if (shipIndex !== -1) {
+                            updatedShips[shipIndex] = {
+                                ...updatedShips[shipIndex],
+                                requirements: updatedShips[shipIndex].requirements.map(req => {
+                                    if (req.item === popupData.requirementItem) {
+                                        const existingProgress = req.processingProgress || [];
+                                        const progressIndex = existingProgress.findIndex(p => p.itemName === itemName);
+
+                                        const newProgress = [...existingProgress];
+                                        if (progressIndex !== -1) {
+                                            newProgress[progressIndex] = { itemName, materials };
+                                        } else {
+                                            newProgress.push({ itemName, materials });
+                                        }
+
+                                        return {
+                                            ...req,
+                                            processingProgress: newProgress
+                                        };
+                                    }
+                                    return req;
+                                })
+                            };
+                        }
+
+                        saveToLocalStorage(updatedShips);
+                        return updatedShips;
+                    });
+                }}
+                getSavedProgress={(itemName, materialName) => {
+                    const ship = ships.find(ship =>
+                        ship.requirements.some(req => req.item === popupData.requirementItem)
+                    );
+
+                    if (ship) {
+                        const requirement = ship.requirements.find(req => req.item === popupData.requirementItem);
+                        if (requirement?.processingProgress) {
+                            const progress = requirement.processingProgress.find(p => p.itemName === itemName);
+                            if (progress) {
+                                const material = progress.materials.find(m => m.name === materialName);
+                                return material?.collected || 0;
+                            }
+                        }
+                    }
+                    return 0;
+                }}
             />
         </div>
     );

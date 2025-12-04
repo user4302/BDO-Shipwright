@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.4] - 2025-12-04
+
+### Improved
+- Redesigned processing popup with cleaner UI and better layout
+- Fixed progress bar styling and calculations
+- Improved responsive design for mobile devices
+- Enhanced type safety with proper TypeScript interfaces for processing
+- Fixed bdo_item_id type in ships data
+
 ## [0.9.3] - 2025-12-04
 
 ### Improved

@@ -1,9 +1,20 @@
+export interface ProcessingMaterialProgress {
+    name: string;
+    collected: number;
+}
+
+export interface ProcessingProgress {
+    itemName: string;
+    materials: ProcessingMaterialProgress[];
+}
+
 export interface MaterialRequirement {
     item: string;
     quantity: number;
     collected?: number;
     methods: string[];
     bdo_item_id: number;
+    processingProgress?: ProcessingProgress[];
 }
 
 export interface Ship {
@@ -16,6 +27,7 @@ export interface Ship {
 export interface TrackedRequirement {
     item: string;
     collected: number;
+    processingProgress?: ProcessingProgress[];
 }
 
 export interface TrackedShip {

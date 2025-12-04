@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import './ProcessingPopup.css';
+import { ProcessingMaterialProgress } from '@/types/ships';
 
-interface ProcessingMaterial {
+export interface ProcessingMaterial {
     name: string;
     quantity: number;
     totalNeeded: number;
@@ -15,6 +16,9 @@ interface ProcessingPopupProps {
     itemName: string;
     requiredQuantity: number;
     materials: ProcessingMaterial[];
+    requirementItem: string;
+    onSaveProgress: (itemName: string, materials: ProcessingMaterialProgress[]) => void;
+    getSavedProgress: (itemName: string, materialName: string) => number;
 }
 
 const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
@@ -22,60 +26,40 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
     onClose,
     itemName,
     requiredQuantity,
-    materials: initialMaterials
+    materials: initialMaterials,
+    requirementItem,
+    onSaveProgress,
+    getSavedProgress
 }) => {
     const [materials, setMaterials] = useState<ProcessingMaterial[]>([]);
 
     useEffect(() => {
         if (isOpen && initialMaterials && initialMaterials.length > 0) {
-            // Load saved progress from localStorage when popup opens
-            const savedProgress = localStorage.getItem(`processing_progress_${itemName}`);
-
-            if (savedProgress) {
-                try {
-                    const parsed = JSON.parse(savedProgress);
-                    setMaterials(
-                        initialMaterials.map(material => ({
-                            ...material,
-                            collected: parsed[material.name] || 0
-                        }))
-                    );
-                } catch (e) {
-                    console.error('Failed to load processing progress', e);
-                    // Fallback to default initialization
-                    setMaterials(
-                        initialMaterials.map(material => ({
-                            ...material,
-                            collected: 0
-                        }))
-                    );
-                }
-            } else {
-                // Initialize with 0 collected if no saved progress
-                setMaterials(
-                    initialMaterials.map(material => ({
-                        ...material,
-                        collected: 0
-                    }))
-                );
-            }
+            // Initialize materials with saved progress or 0
+            setMaterials(
+                initialMaterials.map(material => ({
+                    ...material,
+                    collected: getSavedProgress(itemName, material.name)
+                }))
+            );
         }
-    }, [isOpen, itemName, initialMaterials]);
+    }, [isOpen, itemName, initialMaterials, getSavedProgress]);
 
     const updateCollected = (index: number, newValue: number) => {
         setMaterials(prevMaterials => {
             const updated = [...prevMaterials];
+            const collected = Math.max(0, Math.min(newValue, updated[index].totalNeeded));
+
             updated[index] = {
                 ...updated[index],
-                collected: Math.max(0, Math.min(newValue, updated[index].totalNeeded))
+                collected
             };
 
-            // Save progress to localStorage
-            const progress: Record<string, number> = {};
-            updated.forEach(material => {
-                progress[material.name] = material.collected || 0;
-            });
-            localStorage.setItem(`processing_progress_${itemName}`, JSON.stringify(progress));
+            // Save progress using the callback
+            onSaveProgress(itemName, updated.map(m => ({
+                name: m.name,
+                collected: m.collected || 0
+            })));
 
             return updated;
         });
@@ -100,77 +84,96 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
 
     if (!isOpen) return null;
 
+    // Calculate total progress
+    const totalNeeded = materials.reduce((sum, mat) => sum + mat.totalNeeded, 0);
+    const totalCollected = materials.reduce((sum, mat) => sum + (mat.collected || 0), 0);
+    const progressPercentage = Math.min(100, (totalCollected / totalNeeded) * 100);
+
     return (
         <div className="processing-popup-overlay" onClick={onClose}>
             <div className="processing-popup" onClick={e => e.stopPropagation()}>
                 <div className="processing-popup-header">
-                    <h3>Processing: {itemName} x{requiredQuantity}</h3>
+                    <h3>Processing Requirements</h3>
                     <button className="close-btn" onClick={onClose}>&times;</button>
                 </div>
                 <div className="materials-list">
-                    <h4>Required Materials{materials[0]?.processingType ? ` (${materials[0].processingType})` : ''}:</h4>
-                    <ul>
-                        {materials.map((material, index) => (
-                            <li key={index} className="material-item">
-                                <div className="material-header">
-                                    <span className="material-name">{material.name}</span>
-                                    <div className="quantity-controls">
-                                        <button
-                                            className="quantity-btn"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleDecrement(index);
-                                            }}
-                                            aria-label="Decrease quantity"
-                                        >
-                                            -
-                                        </button>
-                                        <input
-                                            type="number"
-                                            min="0"
-                                            max={material.totalNeeded}
-                                            value={material.collected || 0}
-                                            onChange={(e) => {
-                                                e.stopPropagation();
-                                                handleManualInput(index, e.target.value);
-                                            }}
-                                            onWheel={preventWheel}
-                                            className="quantity-input"
-                                            aria-label={`${material.name} quantity`}
-                                        />
-                                        <button
-                                            className="quantity-btn"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleIncrement(index);
-                                            }}
-                                            aria-label="Increase quantity"
-                                        >
-                                            +
-                                        </button>
-                                        <span className="required-quantity">/ {material.totalNeeded}</span>
-                                    </div>
-                                </div>
-                                <div className="progress-bar">
-                                    <div
-                                        className="progress-fill"
-                                        style={{
-                                            width: `${(Math.min(100, ((material.collected || 0) / material.totalNeeded) * 100)).toFixed(3)}%`,
-                                            backgroundColor: (material.collected || 0) >= material.totalNeeded ? '#2ecc71' : '#3498db'
+                    <div className="popup-header">
+                        <h3>{itemName}</h3>
+                        <p>x{requiredQuantity}</p>
+                    </div>
+                    <div className="progress-bar">
+                        <div
+                            className="progress-fill"
+                            style={{
+                                width: `${progressPercentage}%`,
+                                backgroundColor: progressPercentage === 100 ? '#2ecc71' : '#3498db'
+                            }}
+                        />
+                        <div className="progress-text">
+                            {totalCollected} / {totalNeeded} ({Math.round(progressPercentage)}%)
+                        </div>
+                    </div>
+                    <h4>Materials Needed{materials[0]?.processingType ? ` (${materials[0].processingType})` : ''}:</h4>
+                    {materials.map((material, index) => (
+                        <div key={index} className="material-item">
+                            <div className="material-header">
+                                <span className="material-name">{material.name}</span>
+                                <div className="quantity-controls">
+                                    <button
+                                        className="quantity-btn"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleDecrement(index);
                                         }}
+                                        aria-label="Decrease quantity"
+                                    >
+                                        -
+                                    </button>
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        max={material.totalNeeded}
+                                        value={material.collected || 0}
+                                        onChange={(e) => {
+                                            e.stopPropagation();
+                                            handleManualInput(index, e.target.value);
+                                        }}
+                                        onWheel={preventWheel}
+                                        className="quantity-input"
+                                        aria-label={`${material.name} quantity`}
                                     />
-                                    <div className="progress-text">
-                                        {material.collected || 0} / {material.totalNeeded}
-                                    </div>
+                                    <button
+                                        className="quantity-btn"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleIncrement(index);
+                                        }}
+                                        aria-label="Increase quantity"
+                                    >
+                                        +
+                                    </button>
+                                    <span className="required-quantity">/ {material.totalNeeded}</span>
                                 </div>
-                                <div className="material-details">
-                                    <span className="material-recipe">
-                                        {material.quantity} × {requiredQuantity} = {material.totalNeeded}
-                                    </span>
+                            </div>
+                            <div className="progress-bar">
+                                <div
+                                    className="progress-fill"
+                                    style={{
+                                        width: `${(Math.min(100, ((material.collected || 0) / material.totalNeeded) * 100)).toFixed(3)}%`,
+                                        backgroundColor: (material.collected || 0) >= material.totalNeeded ? '#2ecc71' : '#3498db'
+                                    }}
+                                />
+                                <div className="progress-text">
+                                    {material.collected || 0} / {material.totalNeeded}
                                 </div>
-                            </li>
-                        ))}
-                    </ul>
+                            </div>
+                            <div className="material-details">
+                                <span className="material-recipe">
+                                    {material.quantity} × {requiredQuantity} = {material.totalNeeded}
+                                </span>
+                            </div>
+                        </div>
+                    ))}
                     <div className="processing-note">
                         <strong>Note:</strong> The quantities shown are the <strong>maximum</strong> materials needed to guarantee completion of the parent requirement.
                         Since processing can yield multiple items per action, you'll likely need fewer materials in practice.
