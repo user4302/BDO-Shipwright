@@ -1106,5 +1106,51 @@
                 "bdocodex_url": "https://bdocodex.com/us/item/5833/"
             }
         ]
+    },
+    {
+        "id": 11,
+        "ship_name": "Panokseon",
+        "requirements": [
+            {
+                "item": "Blueprint: Panokseon",
+                "quantity": 30,
+                "methods": [
+                    "Quest reward: 2x per completion of [Weekly] Pirate Trouble from Yooan <Wharf Manager> at the docks of Nampo’s Moodle Village (requires defeating 3 Goldmont Pirate Ships in the Vadabin Sea southeast of Nampo and handing over 3x Goldmont Pirates’ Artifact)."
+                ],
+                "bdo_item_id": 820891,
+                "bdocodex_url": "https://bdocodex.com/us/item/820891/"
+            },
+            {
+                "item": "Wooden Nail Soaked in Seawater",
+                "quantity": 250,
+                "methods": [
+                    "Drop from defeating Goldmont Small Battleships (x1), Medium Battleships (x2), or Large Battleships (x3) in the Vadabin Sea fleet area southeast of Nampo.",
+                    "Rare drop from the Hollow Maretta sea monster."
+                ],
+                "bdo_item_id": 820892,
+                "bdocodex_url": "https://bdocodex.com/us/item/820892/"
+            },
+            {
+                "item": "Finely Polished Pine Plywood",
+                "quantity": 300,
+                "methods": [
+                    "Exchange 10x Sangpyeong Coins for 1x with Yooan <Wharf Manager> at the docks of Nampo’s Moodle Village (3,000 Sangpyeong Coins total required).",
+                    "Sangpyeong Coins obtained from completing 19 daily quests in Nampo’s Moodle Village.",
+                    "Rare drop from the Hollow Maretta sea monster."
+                ],
+                "bdo_item_id": 820893,
+                "bdocodex_url": "https://bdocodex.com/us/item/820893/"
+            },
+            {
+                "item": "Glue With Traces of Deep Waves",
+                "quantity": 200,
+                "methods": [
+                    "Exchange 500x Crow Coins for 1x at the Crow Coin Shops (Livenia in Oquilla’s Eye, Ravinia in Crow’s Nest, Rebinia in Lema Island; 100,000 Crow Coins total required).",
+                    "Rare drop from the Hollow Maretta sea monster."
+                ],
+                "bdo_item_id": 820894,
+                "bdocodex_url": "https://bdocodex.com/us/item/820894/"
+            }
+        ]
     }
 ]
