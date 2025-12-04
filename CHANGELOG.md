@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.2] - 2025-12-04
+
+### Added
+- Processing indicator icon for items that require processing
+- Visual feedback for processing requirements with a hammer icon
+
+### Changed
+- Updated UI to show processing requirements more clearly
+- Improved mobile responsiveness for requirement cards
+
 ## [0.8.1] - 2025-12-04
 
 ### Changed

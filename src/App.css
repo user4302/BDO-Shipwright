@@ -316,6 +316,8 @@ body {
   padding: 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.2s ease;
+  position: relative;
+  padding-bottom: 2.5rem;
 }
 
 .requirement-item:hover {
@@ -328,7 +330,45 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.item-name-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.processing-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffc107;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.processing-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffd700;
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.processing-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .item-name {
@@ -372,7 +412,8 @@ body {
   color: var(--text-primary);
   font-size: 0.95rem;
   -moz-appearance: textfield;
-  /* Firefox */
+  appearance: textfield;
+  /* Standard property for modern browsers */
 }
 
 .quantity-input::-webkit-outer-spin-button,
