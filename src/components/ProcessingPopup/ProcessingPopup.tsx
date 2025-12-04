@@ -6,6 +6,7 @@ interface ProcessingMaterial {
     quantity: number;
     totalNeeded: number;
     collected?: number;
+    processingType: string;
 }
 
 interface ProcessingPopupProps {
@@ -107,7 +108,7 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
                     <button className="close-btn" onClick={onClose}>&times;</button>
                 </div>
                 <div className="materials-list">
-                    <h4>Required Materials:</h4>
+                    <h4>Required Materials{materials[0]?.processingType ? ` (${materials[0].processingType})` : ''}:</h4>
                     <ul>
                         {materials.map((material, index) => (
                             <li key={index} className="material-item">

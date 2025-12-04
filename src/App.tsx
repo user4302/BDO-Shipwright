@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.9.1';
+const APP_VERSION = '0.9.2';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -21,7 +21,12 @@ function App() {
         isOpen: boolean;
         itemName: string;
         requiredQuantity: number;
-        materials: Array<{ name: string; quantity: number; totalNeeded: number }>;
+        materials: Array<{
+            name: string;
+            quantity: number;
+            totalNeeded: number;
+            processingType: string
+        }>;
     }>({
         isOpen: false,
         itemName: '',
@@ -307,18 +312,29 @@ function App() {
 
         if (!processingMethod) return;
 
+        // Extract the processing type (e.g., "Heating") from the method string
+        const processingTypeMatch = processingMethod.match(/Processing \(L\) \- (\w+):/);
+        const processingType = processingTypeMatch ? processingTypeMatch[1] : 'Processing';
+
         // Extract materials from the processing method
         // Example: "Processing (L) - Heating: Sea Monster's Ooze x1 + Zinc Ingot x100"
         const materials = processingMethod
             .split('+')
             .map(part => {
-                const match = part.match(/([^x]+)x(\d+)/i);
+                // Remove the processing type prefix from the first part
+                let name = part;
+                if (processingTypeMatch) {
+                    name = name.replace(`Processing (L) - ${processingType}:`, '').trim();
+                }
+
+                const match = name.match(/([^x]+)x(\d+)/i);
                 if (!match) return null;
-                const name = match[1].trim().replace(/^[-:]\s*/, '');
+
+                name = match[1].trim().replace(/^[-:]\s*/, '');
                 const quantity = parseInt(match[2], 10);
-                return { name, quantity, totalNeeded: quantity * requiredQuantity };
+                return { name, quantity, totalNeeded: quantity * requiredQuantity, processingType };
             })
-            .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number }>;
+            .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number, processingType: string }>;
 
         setPopupData({
             isOpen: true,

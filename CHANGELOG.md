@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2] - 2025-12-04
+
+### Improved
+- Enhanced processing popup UI with cleaner material names
+- Added processing type (e.g., "Heating") to the materials subtitle
+- Improved type safety with proper TypeScript interfaces
+- Better code organization for material processing logic
+
 ## [0.9.1] - 2025-12-04
 
 ### Fixed
