@@ -1,6 +1,16 @@
 # Changelog
 
+## [0.9.3] - 2025-12-04
+
+### Improved
+- Enhanced processing popup note to clarify material quantity estimates
+- Improved styling of the processing note for better visibility
+- Made it clear that shown quantities guarantee parent requirement completion
+
 ## [0.9.2] - 2025-12-04
+
+### Added
+- Added a helpful note in the processing popup explaining that the material quantities shown are maximum estimates
 
 ### Improved
 - Enhanced processing popup UI with cleaner material names

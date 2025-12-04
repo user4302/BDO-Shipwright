@@ -171,6 +171,11 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
                             </li>
                         ))}
                     </ul>
+                    <div className="processing-note">
+                        <strong>Note:</strong> The quantities shown are the <strong>maximum</strong> materials needed to guarantee completion of the parent requirement.
+                        Since processing can yield multiple items per action, you'll likely need fewer materials in practice.
+                        The actual amount depends on your processing mastery and luck.
+                    </div>
                 </div>
             </div>
         </div>
