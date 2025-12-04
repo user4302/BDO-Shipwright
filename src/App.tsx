@@ -6,7 +6,7 @@ import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const CURRENT_VERSION = '1.0';
-const APP_VERSION = '0.7.1';
+const APP_VERSION = '0.7.2';
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
