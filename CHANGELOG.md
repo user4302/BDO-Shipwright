@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.5] - 2025-12-04
+
+### Fixed
+- Fixed issue where material names containing 'x' (like Flax) were being truncated in the processing popup
+- Improved parsing logic to handle various material name formats
+- Added better whitespace handling for material names and quantities
+- Ensured consistent trimming of material names and processing types
+- Updated type definitions for better type safety
+
 ## [0.9.4] - 2025-12-04
 
 ### Improved

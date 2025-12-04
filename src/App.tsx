@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.9.4';
+const APP_VERSION = '0.9.5';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -326,20 +326,29 @@ function App() {
             .split('+')
             .map(part => {
                 // Remove the processing type prefix from the first part
-                let name = part;
+                let name = part.trim();
                 if (processingTypeMatch) {
                     name = name.replace(`Processing (L) - ${processingType}:`, '').trim();
                 }
 
-                const match = name.match(/([^x]+)x(\d+)/i);
-                if (!match) return null;
+                // Split on the last occurrence of 'x' followed by numbers
+                const parts = name.split(/\s+/);
+                const quantityMatch = parts[parts.length - 1].match(/x(\d+)/i);
 
-                name = match[1].trim().replace(/^[-:]\s*/, '');
-                const quantity = parseInt(match[2], 10);
-                return { name, quantity, totalNeeded: quantity * requiredQuantity, processingType };
+                if (!quantityMatch) return null;
+
+                const materialName = parts.slice(0, -1).join(' ').replace(/^[-:]\s*/, '').trim();
+                const quantity = parseInt(quantityMatch[1], 10);
+
+                return {
+                    name: materialName,
+                    quantity,
+                    totalNeeded: quantity * requiredQuantity,
+                    processingType
+                };
             })
             .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number, processingType: string }>;
-
+        
         setPopupData({
             isOpen: true,
             itemName,
