@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.6] - 2025-12-04
+
+### Changed
+- Removed default number input spinners from quantity input fields
+- Improved input field styling for better consistency with custom controls
+- Updated version to 0.7.6 across all relevant files
+
 ## [0.7.5] - 2025-12-04
 
 ### Changed
