@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1] - 2025-12-04
+
+### Fixed
+- Fixed processing popup not showing material values
+- Improved state management for material tracking
+- Added proper initialization of collected quantities
+- Fixed progress bar calculation and display
+
 ## [0.9.0] - 2025-12-04
 
 ### Added

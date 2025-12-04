@@ -66,44 +66,155 @@
 }
 
 .material-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px solid #2a2f3a;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
 }
 
-.material-item:last-child {
-    border-bottom: none;
+.material-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
 }
 
 .material-name {
     color: #e0e0e0;
+    font-weight: 500;
+    flex: 1;
 }
 
-.material-quantity {
-    color: #ffd700;
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quantity-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.quantity-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.quantity-btn:active {
+    transform: scale(0.95);
+}
+
+.quantity-input {
+    width: 50px;
+    height: 28px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #e0e0e0;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.required-quantity {
+    color: #a0a0a0;
+    font-size: 0.9em;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.progress-bar {
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin: 8px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.material-details {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.material-recipe {
+    color: #a0a0a0;
+    font-size: 0.85em;
     font-family: monospace;
-    margin-left: 10px;
 }
 
 /* Responsive adjustments */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     .processing-popup {
         width: 95%;
-        padding: 15px;
+        padding: 12px;
     }
 
     .processing-popup-header h3 {
         font-size: 1rem;
     }
 
-    .material-item {
+    .material-header {
         flex-direction: column;
-        gap: 4px;
+        align-items: flex-start;
+        gap: 8px;
     }
 
-    .material-quantity {
-        margin-left: 0;
-        font-size: 0.9em;
+    .quantity-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .quantity-input {
+        flex: 1;
+        max-width: 80px;
+    }
+
+    .progress-text {
+        font-size: 11px;
+    }
+
+    .material-details {
+        justify-content: flex-start;
     }
 }
