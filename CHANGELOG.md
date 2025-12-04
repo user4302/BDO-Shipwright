@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.7] - 2025-12-04
+
+### Fixed
+- Fixed issue with processing progress not being saved correctly
+- Removed all references to the unused `requirementItem` prop
+- Updated version to 0.9.7
+
 ## [0.9.6] - 2025-12-04
 
 ### Fixed

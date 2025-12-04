@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.9.6';
+const APP_VERSION = '0.9.7';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -348,7 +348,7 @@ function App() {
                 };
             })
             .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number, processingType: string }>;
-        
+
         setPopupData({
             isOpen: true,
             itemName,
@@ -522,19 +522,18 @@ function App() {
                 itemName={popupData.itemName}
                 requiredQuantity={popupData.requiredQuantity}
                 materials={popupData.materials}
-                requirementItem={popupData.requirementItem}
                 onSaveProgress={(itemName, materials) => {
                     setShips(prevShips => {
                         const updatedShips = [...prevShips];
                         const shipIndex = updatedShips.findIndex(ship =>
-                            ship.requirements.some(req => req.item === popupData.requirementItem)
+                            ship.requirements.some(req => req.item === itemName)
                         );
 
                         if (shipIndex !== -1) {
                             updatedShips[shipIndex] = {
                                 ...updatedShips[shipIndex],
                                 requirements: updatedShips[shipIndex].requirements.map(req => {
-                                    if (req.item === popupData.requirementItem) {
+                                    if (req.item === itemName) {
                                         const existingProgress = req.processingProgress || [];
                                         const progressIndex = existingProgress.findIndex(p => p.itemName === itemName);
 
