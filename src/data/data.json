@@ -84,21 +84,27 @@
             {
                 "item": "Steel",
                 "quantity": 250,
-                "methods": [],
+                "methods": [
+                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                ],
                 "bdo_item_id": 27,
                 "bdocodex_url": "https://bdocodex.com/us/item/27/"
             },
             {
                 "item": "Pine Plywood",
                 "quantity": 700,
-                "methods": [],
+                "methods": [
+                    "Chopping (Pine Plank x10)"
+                ],
                 "bdo_item_id": 4658,
                 "bdocodex_url": "https://bdocodex.com/us/item/4658/"
             },
             {
                 "item": "Flax Fabric",
                 "quantity": 100,
-                "methods": [],
+                "methods": [
+                    "Grinding (Flax Thread x10, made from Flax)"
+                ],
                 "bdo_item_id": 5856,
                 "bdocodex_url": "https://bdocodex.com/us/item/5856/"
             },
@@ -174,21 +180,27 @@
             {
                 "item": "Jade Coral Ingot",
                 "quantity": 350,
-                "methods": [],
+                "methods": [
+                    "Processing (L) - Heating Prairie Green Coral x5 or Coral of the same grade x5 Melted Titanium Shard x25"
+                ],
                 "bdo_item_id": 4269,
                 "bdocodex_url": "https://bdocodex.com/us/item/4269/"
             },
             {
                 "item": "Pine Coated Plywood",
                 "quantity": 750,
-                "methods": [],
+                "methods": [
+                    "Heating (Coconut x50 and Pine Plywood x5)"
+                ],
                 "bdo_item_id": 4691,
                 "bdocodex_url": "https://bdocodex.com/us/item/4691/"
             },
             {
                 "item": "Enhanced Flax Fabric",
                 "quantity": 200,
-                "methods": [],
+                "methods": [
+                    "Grinding (Shining Powder x5 and Flax Fabric x5)"
+                ],
                 "bdo_item_id": 5860,
                 "bdocodex_url": "https://bdocodex.com/us/item/5860/"
             },
@@ -255,21 +267,27 @@
             {
                 "item": "Steel",
                 "quantity": 200,
-                "methods": [],
+                "methods": [
+                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                ],
                 "bdo_item_id": 27,
                 "bdocodex_url": "https://bdocodex.com/us/item/27/"
             },
             {
                 "item": "Pine Plywood",
                 "quantity": 500,
-                "methods": [],
+                "methods": [
+                    "Chopping (Pine Plank x10)"
+                ],
                 "bdo_item_id": 4658,
                 "bdocodex_url": "https://bdocodex.com/us/item/4658/"
             },
             {
                 "item": "Flax Fabric",
                 "quantity": 100,
-                "methods": [],
+                "methods": [
+                    "Grinding (Flax Thread x10, made from Flax)"
+                ],
                 "bdo_item_id": 5856,
                 "bdocodex_url": "https://bdocodex.com/us/item/5856/"
             },
@@ -345,21 +363,27 @@
             {
                 "item": "Steel",
                 "quantity": 200,
-                "methods": [],
+                "methods": [
+                    "Heating (Melted Iron Shard x5 and Coal x5)"
+                ],
                 "bdo_item_id": 27,
                 "bdocodex_url": "https://bdocodex.com/us/item/27/"
             },
             {
                 "item": "Pine Plywood",
                 "quantity": 500,
-                "methods": [],
+                "methods": [
+                    "Chopping (Pine Plank x10)"
+                ],
                 "bdo_item_id": 4658,
                 "bdocodex_url": "https://bdocodex.com/us/item/4658/"
             },
             {
                 "item": "Flax Fabric",
                 "quantity": 100,
-                "methods": [],
+                "methods": [
+                    "Grinding (Flax Thread x10, made from Flax)"
+                ],
                 "bdo_item_id": 5856,
                 "bdocodex_url": "https://bdocodex.com/us/item/5856/"
             },
