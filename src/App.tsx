@@ -36,29 +36,66 @@ function App() {
     setSelectedShip(null);
   };
 
+  const updateShipRequirements = (ship: Ship, materialIndex: number, collected: number) => {
+    const updatedRequirements = [...ship.requirements];
+    const requirement = updatedRequirements[materialIndex];
+    // Ensure collected is within valid range (0 to quantity)
+    const newCollected = Math.max(0, Math.min(requirement.quantity, isNaN(collected) ? 0 : collected));
+
+    updatedRequirements[materialIndex] = {
+      ...requirement,
+      collected: newCollected
+    };
+
+    const isCompleted = updatedRequirements.every(
+      req => (req.collected || 0) >= req.quantity
+    );
+
+    return {
+      ...ship,
+      requirements: updatedRequirements,
+      isCompleted
+    };
+  };
+
   const handleUpdateProgress = (shipId: number, materialIndex: number, collected: number) => {
     setShips(prevShips =>
       prevShips.map(ship => {
         if (ship.id === shipId) {
-          const updatedRequirements = [...ship.requirements];
-          updatedRequirements[materialIndex] = {
-            ...updatedRequirements[materialIndex],
-            collected
-          };
-
-          const isCompleted = updatedRequirements.every(
-            req => (req.collected || 0) >= req.quantity
-          );
-
-          return {
-            ...ship,
-            requirements: updatedRequirements,
-            isCompleted
-          };
+          return updateShipRequirements(ship, materialIndex, collected);
         }
         return ship;
       })
     );
+
+    // Also update the selectedShip if it's the one being modified
+    if (selectedShip && selectedShip.id === shipId) {
+      const updatedShip = updateShipRequirements(selectedShip, materialIndex, collected);
+      setSelectedShip(updatedShip);
+    }
+  };
+
+  const handleIncrement = (shipId: number, materialIndex: number) => {
+    if (selectedShip && selectedShip.id === shipId) {
+      const requirement = selectedShip.requirements[materialIndex];
+      const current = requirement.collected || 0;
+      // Don't increment beyond the required quantity
+      if (current < requirement.quantity) {
+        handleUpdateProgress(shipId, materialIndex, current + 1);
+      }
+    }
+  };
+
+  const handleDecrement = (shipId: number, materialIndex: number) => {
+    if (selectedShip && selectedShip.id === shipId) {
+      const current = selectedShip.requirements[materialIndex].collected || 0;
+      handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
+    }
+  };
+
+  const handleManualInput = (shipId: number, materialIndex: number, value: string) => {
+    const numValue = parseInt(value, 10);
+    handleUpdateProgress(shipId, materialIndex, isNaN(numValue) ? 0 : numValue);
   };
 
   if (loading) {
@@ -87,9 +124,33 @@ function App() {
                 <div key={index} className="requirement-item">
                   <div className="requirement-header">
                     <span className="item-name">{req.item}</span>
-                    <span className="item-quantity">
-                      {req.collected || 0} / {req.quantity}
-                    </span>
+                    <div className="quantity-controls">
+                      <button
+                        className="quantity-btn"
+                        onClick={() => handleDecrement(selectedShip.id, index)}
+                        aria-label="Decrease quantity"
+                      >
+                        -
+                      </button>
+                      <input
+                        type="number"
+                        min="0"
+                        max={req.quantity}
+                        value={req.collected || 0}
+                        onChange={(e) => handleManualInput(selectedShip.id, index, e.target.value)}
+                        className="quantity-input"
+                        aria-label={`Quantity for ${req.item} (0 to ${req.quantity})`}
+                      />
+                      <button
+                        className="quantity-btn"
+                        onClick={() => handleIncrement(selectedShip.id, index)}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                      <span className="quantity-divider">/</span>
+                      <span className="required-quantity">{req.quantity}</span>
+                    </div>
                   </div>
                   <div className="progress-bar">
                     <div
