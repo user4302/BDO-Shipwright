@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
@@ -12,6 +12,8 @@ function App() {
     const [ships, setShips] = useState<Ship[]>([]);
     const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
     const [loading, setLoading] = useState(true);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
 
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
@@ -252,37 +254,58 @@ function App() {
     return (
         <div className="app">
             <header className="app-header">
-                <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
-                <div className="app-actions">
-                    <div className="import-export-buttons">
-                        <input
-                            type="file"
-                            id="import-file"
-                            accept=".json"
-                            style={{ display: 'none' }}
-                            onChange={importData}
-                        />
+                <div className="header-content">
+                    <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
+                    <div className="hamburger-menu" ref={menuRef}>
                         <button
-                            onClick={() => document.getElementById('import-file')?.click()}
-                            className="action-button"
-                            title="Import saved data"
+                            className={`hamburger ${isMenuOpen ? 'open' : ''}`}
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            aria-label="Menu"
                         >
-                            Import
+                            <span></span>
+                            <span></span>
+                            <span></span>
                         </button>
-                        <button
-                            onClick={exportData}
-                            className="action-button"
-                            title="Export current progress"
-                        >
-                            Export
-                        </button>
-                        <button
-                            onClick={resetProgress}
-                            className="action-button danger"
-                            title="Reset all progress"
-                        >
-                            Reset
-                        </button>
+                        {isMenuOpen && (
+                            <div className="dropdown-menu">
+                                <input
+                                    type="file"
+                                    id="import-file"
+                                    accept=".json"
+                                    style={{ display: 'none' }}
+                                    onChange={(e) => {
+                                        importData(e);
+                                        setIsMenuOpen(false);
+                                    }}
+                                />
+                                <button
+                                    onClick={() => {
+                                        document.getElementById('import-file')?.click();
+                                    }}
+                                    className="menu-item"
+                                >
+                                    Import Data
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        exportData();
+                                        setIsMenuOpen(false);
+                                    }}
+                                    className="menu-item"
+                                >
+                                    Export Data
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        resetProgress();
+                                        setIsMenuOpen(false);
+                                    }}
+                                    className="menu-item danger"
+                                >
+                                    Reset All Progress
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </header>

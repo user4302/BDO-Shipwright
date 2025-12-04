@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.3] - 2025-12-04
+
+### Added
+- Hamburger menu for better mobile navigation
+- Smooth animations for menu toggle
+
+### Changed
+- Improved header layout and responsiveness
+- Enhanced mobile experience with better menu handling
+
+### Fixed
+- Fixed hamburger menu animation to show proper X when open
+- Improved menu positioning on different screen sizes
+
 ## [0.7.1] - 2025-12-04
 
 ### Fixed
