@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0] - 2025-12-04
+
+### Changed
+- Improved progress calculation to handle varying item quantities more accurately
+- Each requirement now contributes equally to the overall completion percentage
+- Progress now reflects the completion status of each individual requirement
+- Updated version to 0.8.0 to reflect the significant change in progress calculation logic
+
+### Fixed
+- Fixed issue where items with larger quantities had disproportionate impact on progress
+- Ensured consistent progress calculation across all ship requirements
+
 ## [0.7.9] - 2025-12-04
 
 ### Added

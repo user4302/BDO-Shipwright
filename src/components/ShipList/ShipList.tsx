@@ -38,8 +38,12 @@ const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComp
     const completion = ship.requirements.length === 0 ? 0 : Math.min(
         100,
         Number(
-            ((ship.requirements.reduce((sum, req) => sum + (req.collected || 0), 0) /
-                ship.requirements.reduce((sum, req) => sum + req.quantity, 0)) * 100).toFixed(3)
+            (ship.requirements.reduce((sum, req) => {
+                const collected = req.collected || 0;
+                const quantity = req.quantity || 1; // Prevent division by zero
+                const itemCompletion = Math.min(1, Math.max(0, collected / quantity)); // Clamp between 0 and 1
+                return sum + itemCompletion;
+            }, 0) / ship.requirements.length * 100).toFixed(3)
         )
     );
 
