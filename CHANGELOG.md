@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3] - 2025-12-04
+
+### Changed
+- Improved processing indicator logic to show only for items with quantity requirements (e.g., "x5")
+- Fixed item name display in requirement cards
+- Updated version to 0.8.3
+
 ## [0.8.2] - 2025-12-04
 
 ### Added

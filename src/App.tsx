@@ -6,7 +6,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.8.2';
+const APP_VERSION = '0.8.3';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -275,10 +275,13 @@ function App() {
         );
     }
 
-    // Function to check if any method contains "Processing (L)"
+    // Function to check if any method contains "Processing (L)" and "x" followed by a number
     const hasProcessingMethod = (methods: string[] | undefined): boolean => {
         if (!methods) return false;
-        return methods.some(method => method.includes('Processing (L)'));
+        return methods.some(method =>
+            method.includes('Processing (L)') &&
+            /x\d+/.test(method.toLowerCase())
+        );
     };
 
     return (
@@ -422,7 +425,6 @@ function App() {
                                         </a>
                                     )}
                                     <div className="item-name-container">
-                                        <span className="item-name">{req.item}</span>
                                         {hasProcessingMethod(req.methods) && (
                                             <button type="button" className="processing-btn" title="Processing Required">
                                                 <i className="bi bi-hammer"></i>
