@@ -6,7 +6,7 @@ import shipsData from './data/data.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const CURRENT_VERSION = '1.0';
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.7.1';
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -332,27 +332,27 @@ function App() {
                                             >
                                                 +
                                             </button>
-                                            <span className="quantity-total">/ {req.quantity}</span>
+                                            <span className="required-quantity">/ {req.quantity}</span>
                                         </div>
                                     </div>
-                                    <div className="progress-container">
+                                    <div className="progress-bar">
                                         <div
-                                            className="progress-bar"
+                                            className="progress-fill"
                                             style={{
                                                 width: `${Math.min(100, ((req.collected || 0) / req.quantity) * 100)}%`,
                                                 backgroundColor: (req.collected || 0) >= req.quantity ? '#2ecc71' : '#3498db'
                                             }}
-                                        ></div>
+                                        />
                                         <div className="progress-text">
                                             {req.collected || 0} / {req.quantity}
                                         </div>
                                     </div>
                                     {req.methods && (
-                                        <div className="methods">
-                                            <strong>Methods:</strong>
-                                            <ul>
+                                        <div className="requirement-methods">
+                                            <h4>How to obtain:</h4>
+                                            <ul className="method-list">
                                                 {req.methods.map((method, i) => (
-                                                    <li key={i}>{method}</li>
+                                                    <li key={i} className="method-item">{method}</li>
                                                 ))}
                                             </ul>
                                         </div>

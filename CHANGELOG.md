@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1] - 2025-12-04
+
+### Fixed
+- Restored progress bar styling with dark background
+- Fixed quantity display position in input controls
+- Added back divider before "How to obtain" section
+- Improved styling of method list items
+- Fixed spacing and alignment in requirement items
+
 ## [0.7.0] - 2025-12-04
 
 ### Added
