@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.9.6] - 2025-12-04
+
+### Fixed
+- Removed unused `requirementItem` prop from ProcessingPopup component
+- Fixed TypeScript build error that was causing Netlify deployment to fail
+
 ## [0.9.5] - 2025-12-04
 
 ### Fixed

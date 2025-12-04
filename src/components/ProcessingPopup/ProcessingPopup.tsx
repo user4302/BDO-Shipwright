@@ -16,7 +16,6 @@ interface ProcessingPopupProps {
     itemName: string;
     requiredQuantity: number;
     materials: ProcessingMaterial[];
-    requirementItem: string;
     onSaveProgress: (itemName: string, materials: ProcessingMaterialProgress[]) => void;
     getSavedProgress: (itemName: string, materialName: string) => number;
 }
@@ -27,7 +26,6 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
     itemName,
     requiredQuantity,
     materials: initialMaterials,
-    requirementItem,
     onSaveProgress,
     getSavedProgress
 }) => {
