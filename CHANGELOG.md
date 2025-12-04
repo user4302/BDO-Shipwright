@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.8] - 2025-12-04
+
+### Improved
+- Added scrollbar styling to prevent layout shifts
+- Ensured consistent scrollbar appearance across browsers
+- Improved scrollbar visibility and interaction
+- Updated version to 0.9.8
+
 ## [0.9.7] - 2025-12-04
 
 ### Fixed
