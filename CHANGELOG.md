@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0] - 2025-04-12
+
+### Added
+- Enhanced ship tree visualization with connecting lines and gradients
+- New ShipNode component for better code organization and maintainability
+- Improved type safety with TypeScript interfaces
+
+### Changed
+- Refactored component structure for better performance
+- Improved tree rendering with proper spacing and alignment
+- Enhanced visual feedback with smooth transitions and hover effects
+- Updated progress calculation to be more efficient
+
 ## [0.4.0] - 2025-04-12
 
 ### Changed

@@ -4,6 +4,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
+    padding-top: 1.5rem;
 }
 
 /* Vertical line from parent to children */
@@ -12,29 +14,85 @@
     position: absolute;
     top: 0;
     left: 50%;
-    width: 1px;
-    height: 1rem;
-    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(-50%);
+    width: 2px;
+    height: 1.5rem;
+    background: linear-gradient(to bottom,
+            rgba(52, 152, 219, 0) 0%,
+            rgba(52, 152, 219, 0.8) 50%,
+            rgba(46, 204, 113, 0.8) 100%);
+    z-index: 1;
 }
 
-.shipNode>.childrenContainer::before {
+/* Horizontal connector for multiple children */
+.childrenContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.childrenContainer::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 1px;
-    background-color: rgba(255, 255, 255, 0.2);
+    height: 2px;
+    background: linear-gradient(to right,
+            rgba(52, 152, 219, 0) 0%,
+            rgba(52, 152, 219, 0.8) 20%,
+            rgba(52, 152, 219, 0.8) 80%,
+            rgba(52, 152, 219, 0) 100%);
+    z-index: 1;
 }
 
-/* Remove lines for single child */
-.shipNode:only-child>.childrenContainer::before {
+/* Vertical lines to children */
+.childrenContainer>.shipNode::after {
+    content: '';
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 1.5rem;
+    background: linear-gradient(to bottom,
+            rgba(46, 204, 113, 0.8) 0%,
+            rgba(52, 152, 219, 0.8) 50%,
+            rgba(52, 152, 219, 0) 100%);
+    z-index: 1;
+}
+
+/* Remove extra lines for single child */
+.childrenContainer>.shipNode:first-child:last-child::after {
     display: none;
+}
+
+/* Adjust for the first and last child */
+.childrenContainer>.shipNode:first-child::after {
+    left: 50%;
+    right: auto;
+    width: 50%;
+    transform: none;
+    background: linear-gradient(to right,
+            rgba(52, 152, 219, 0.8) 0%,
+            rgba(46, 204, 113, 0.8) 100%);
+}
+
+.childrenContainer>.shipNode:last-child:not(:first-child)::after {
+    left: auto;
+    right: 50%;
+    width: 50%;
+    transform: none;
+    background: linear-gradient(to left,
+            rgba(52, 152, 219, 0.8) 0%,
+            rgba(46, 204, 113, 0.8) 100%);
 }
 
 .shipNode>.shipCard {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .shipNode>.childrenContainer {
@@ -42,16 +100,11 @@
     position: relative;
     justify-content: center;
     align-items: flex-start;
-    margin: 1rem 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 1.5rem 0 0;
     gap: 2rem;
     min-width: 100%;
     flex-wrap: nowrap;
-}
-
-.shipNode>.childrenContainer::before {
-    display: none;
-    width: 0;
 }
 
 .shipNode[style*="--level:1"],

@@ -12,16 +12,65 @@ interface ShipNode extends Ship {
     children: ShipNode[];
 }
 
+interface ShipNodeProps {
+    ship: ShipNode;
+    level: number;
+    onSelect: (ship: Ship) => void;
+    onToggleComplete: (shipId: string) => void;
+}
+
+const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComplete }) => {
+    const hasChildren = ship.children && ship.children.length > 0;
+    const completion = ship.requirements.length === 0 ? 0 : Math.min(
+        100,
+        Math.round(
+            (ship.requirements.reduce((sum, req) => sum + (req.collected || 0), 0) /
+                ship.requirements.reduce((sum, req) => sum + req.quantity, 0)) * 100
+        )
+    );
+
+    return (
+        <div
+            className={styles.shipNode}
+            style={{ '--level': level } as React.CSSProperties}
+        >
+            <div
+                className={`${styles.shipCard} ${ship.isCompleted ? styles.completed : ''}`}
+                onClick={() => onSelect(ship)}
+            >
+                <div className={styles.shipName}>{ship.ship_name}</div>
+                <div className={styles.progressContainer}>
+                    <div
+                        className={styles.progressBar}
+                        style={{ width: `${completion}%` }}
+                    />
+                    <span className={styles.progressText}>
+                        {completion}%
+                    </span>
+                </div>
+                {ship.isCompleted && (
+                    <div className={styles.completedBadge}>✓</div>
+                )}
+            </div>
+
+            {hasChildren && (
+                <div className={styles.childrenContainer}>
+                    {ship.children.map((child) => (
+                        <ShipNode
+                            key={child.id}
+                            ship={child}
+                            level={level + 1}
+                            onSelect={onSelect}
+                            onToggleComplete={onToggleComplete}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
+
 const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
-    const getCompletionPercentage = (ship: Ship) => {
-        if (ship.requirements.length === 0) return 0;
-
-        const total = ship.requirements.reduce((sum, req) => sum + req.quantity, 0);
-        const collected = ship.requirements.reduce((sum, req) => sum + (req.collected || 0), 0);
-
-        return Math.min(100, Math.round((collected / total) * 100));
-    };
-
     // Create a map of ship names to ship objects for easier lookup
     const shipMap = new Map<string, ShipNode>();
     const rootShips: ShipNode[] = [];
@@ -84,61 +133,31 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
                 return (typeOrder[aType] || 999) - (typeOrder[bType] || 999);
             }
 
-            // Then by name for same type
+            // Then sort by name
             return a.ship_name.localeCompare(b.ship_name);
         });
     };
 
-    const renderShipNode = (ship: ShipNode, level: number = 0) => {
-        const completion = getCompletionPercentage(ship);
-        const hasChildren = ship.children && ship.children.length > 0;
-
-        return (
-            <div key={ship.id} className={styles.shipNode}>
-                <div
-                    className={`${styles.shipCard} ${ship.isCompleted ? styles.completed : ''}`}
-                    onClick={() => onShipSelect(ship)}
-                >
-                    <div className={styles.shipName}>
-                        {ship.ship_name}
-                    </div>
-                    <div className={styles.progressContainer}>
-                        <div
-                            className={styles.progressBar}
-                            style={{ width: `${completion}%` }}
-                        ></div>
-                        <span className={styles.progressText}>
-                            {completion}%
-                        </span>
-                    </div>
-                    {ship.isCompleted && (
-                        <div className={styles.completedBadge}>
-                            ✓
-                        </div>
-                    )}
-                </div>
-
-                {hasChildren && (
-                    <div className={styles.childrenContainer}>
-                        {sortShips(ship.children).map((childShip) => (
-                            <React.Fragment key={childShip.id}>
-                                {renderShipNode(childShip, level + 1)}
-                            </React.Fragment>
-                        ))}
-                    </div>
-                )}
-            </div>
-        );
+    const handleToggleComplete = (shipId: string) => {
+        // This will be handled by the parent component if needed
+        console.log(`Toggling completion for ship ${shipId}`);
     };
 
+    // Sort the root ships
+    const sortedRootShips = sortShips(rootShips);
+
     return (
-        <>
-            {rootShips.map((ship) => (
-                <React.Fragment key={ship.id}>
-                    {renderShipNode(ship, 0)}
-                </React.Fragment>
+        <div className={styles.treeContainer}>
+            {sortedRootShips.map((ship) => (
+                <ShipNode
+                    key={ship.id}
+                    ship={ship}
+                    level={0}
+                    onSelect={onShipSelect}
+                    onToggleComplete={handleToggleComplete}
+                />
             ))}
-        </>
+        </div>
     );
 };
 
