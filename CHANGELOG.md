@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.2] - 2025-12-06
+
+### Added
+- Added base ship requirements to all ship upgrades
+- Included detailed upgrade instructions for each ship
+- Added BDO item IDs for base ship requirements
+
+### Changed
+- Updated version to 0.11.2
+
+
 ## [0.11.1] - 2025-12-06
 
 ### Fixed
