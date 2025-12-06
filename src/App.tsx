@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.9.9';
+const APP_VERSION = '0.10.0';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -297,57 +297,24 @@ function App() {
         );
     }
 
-    // Function to check if any method contains "Processing (L)" and "x" followed by a number
-    const hasProcessingMethod = (methods: string[] | undefined): boolean => {
-        if (!methods) return false;
-        return methods.some(method =>
-            method.includes('Processing (L)') &&
-            /x\d+/.test(method.toLowerCase())
-        );
+    // Function to check if processing is required for an item
+    const hasProcessingMethod = (item: any): boolean => {
+        return item.processing?.required === true;
     };
 
-    const handleProcessingClick = (itemName: string, methods: string[] | undefined, requiredQuantity: number, requirementItem: string) => {
-        if (!methods) return;
+    const handleProcessingClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
+        if (!item.processing?.methods?.length) return;
 
-        // Find the processing method that contains "Processing (L)"
-        const processingMethod = methods.find(method =>
-            method.includes('Processing (L)') && /x\d+/.test(method.toLowerCase())
-        );
+        // Get the first processing method (we'll handle multiple methods later if needed)
+        const processingMethod = item.processing.methods[0];
 
-        if (!processingMethod) return;
-
-        // Extract the processing type (e.g., "Heating") from the method string
-        const processingTypeMatch = processingMethod.match(/Processing \(L\) \- (\w+):/);
-        const processingType = processingTypeMatch ? processingTypeMatch[1] : 'Processing';
-
-        // Extract materials from the processing method
-        // Example: "Processing (L) - Heating: Sea Monster's Ooze x1 + Zinc Ingot x100"
-        const materials = processingMethod
-            .split('+')
-            .map(part => {
-                // Remove the processing type prefix from the first part
-                let name = part.trim();
-                if (processingTypeMatch) {
-                    name = name.replace(`Processing (L) - ${processingType}:`, '').trim();
-                }
-
-                // Split on the last occurrence of 'x' followed by numbers
-                const parts = name.split(/\s+/);
-                const quantityMatch = parts[parts.length - 1].match(/x(\d+)/i);
-
-                if (!quantityMatch) return null;
-
-                const materialName = parts.slice(0, -1).join(' ').replace(/^[-:]\s*/, '').trim();
-                const quantity = parseInt(quantityMatch[1], 10);
-
-                return {
-                    name: materialName,
-                    quantity,
-                    totalNeeded: quantity * requiredQuantity,
-                    processingType
-                };
-            })
-            .filter(Boolean) as Array<{ name: string; quantity: number; totalNeeded: number, processingType: string }>;
+        // Map the processing items to the expected format
+        const materials = processingMethod.items.map((material: { name: string; quantity: number }) => ({
+            name: material.name,
+            quantity: material.quantity,
+            totalNeeded: material.quantity * requiredQuantity,
+            processingType: processingMethod.type
+        }));
 
         setPopupData({
             isOpen: true,
@@ -499,12 +466,12 @@ function App() {
                                         </a>
                                     )}
                                     <div className="item-name-container">
-                                        {hasProcessingMethod(req.methods) && (
+                                        {hasProcessingMethod(req) && (
                                             <button
                                                 type="button"
                                                 className="processing-btn"
                                                 title="Show Processing Requirements"
-                                                onClick={() => handleProcessingClick(req.item, req.methods, req.quantity, req.item)}
+                                                onClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
                                             >
                                                 <i className="bi bi-hammer"></i>
                                             </button>
