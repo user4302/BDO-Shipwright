@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.11.0] - 2025-12-06
+
+### Added
+- Added support for 'crafting' key in ship data (works alongside 'processing')
+- Added material-specific notes display in processing/crafting popup
+- Improved material display with better styling and organization
+- Added detailed material requirements for Epheria Caravel and Galleass components
+
+### Changed
+- Updated version to 0.11.0
+- Enhanced README with new features and updated version information
+- Improved processing/crafting UI to handle both types of materials
+
+### Fixed
+- Fixed item names and quantities in ship data
+- Improved handling of material notes in the UI
+- Fixed display of processing/crafting requirements for better clarity
+
+
 ## [0.9.9] - 2025-12-06
 
 ### Fixed

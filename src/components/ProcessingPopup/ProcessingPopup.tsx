@@ -7,7 +7,8 @@ export interface ProcessingMaterial {
     quantity: number;
     totalNeeded: number;
     collected?: number;
-    processingType: string;
+    processingType?: string;
+    notes?: string;
 }
 
 interface ProcessingPopupProps {
@@ -115,7 +116,10 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
                     {materials.map((material, index) => (
                         <div key={index} className="material-item">
                             <div className="material-header">
-                                <span className="material-name">{material.name}</span>
+                                <div className="material-info">
+                                    <span className="material-name">{material.name}</span>
+                                    {material.notes && <div className="material-notes">{material.notes}</div>}
+                                </div>
                                 <div className="quantity-controls">
                                     <button
                                         className="quantity-btn"
@@ -172,11 +176,13 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
                             </div>
                         </div>
                     ))}
-                    <div className="processing-note">
-                        <strong>Note:</strong> The quantities shown are the <strong>maximum</strong> materials needed to guarantee completion of the parent requirement.
-                        Since processing can yield multiple items per action, you'll likely need fewer materials in practice.
-                        The actual amount depends on your processing mastery and luck.
-                    </div>
+                    {materials[0]?.processingType && (
+                        <div className="processing-note">
+                            <strong>Note:</strong> The quantities shown are the <strong>maximum</strong> materials needed to guarantee completion of the parent requirement.
+                            Since processing can yield multiple items per action, you'll likely need fewer materials in practice.
+                            The actual amount depends on your processing mastery and luck.
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

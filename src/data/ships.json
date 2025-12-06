@@ -985,33 +985,173 @@
         "item": "+10 Epheria Caravel: Black Dragon Figurehead",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone (use Memory Fragment on fail to restore durability)."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49655
+        "bdo_item_id": 49655,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Brass Figurehead",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (8m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Enhanced Island Tree Coated Plywood",
+                  "quantity": 300,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (50 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Great Ocean Dark Iron",
+                  "quantity": 150,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (160 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Upgraded Plating",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49656
+        "bdo_item_id": 49656,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Enhanced Plating",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Pure Pearl Crystal",
+                  "quantity": 45,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 60,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 200,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Beginner)",
+                  "quantity": 60,
+                  "notes": "Barter Level 2 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Mayna Cannon",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49657
+        "bdo_item_id": 49657,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Verisha Cannon",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Tide-Dyed Standardized Timber Square",
+                  "quantity": 180,
+                  "notes": "Processing Wrecked Phantom Ship’s Debris (Chopping), dailies, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 60,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 200,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Bright Reef Piece",
+                  "quantity": 180,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (40 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Stratus Wind Sail",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49658
+        "bdo_item_id": 49658,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: White Wind Sail",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (7m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 40,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Expert)",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (500 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 80,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Luminous Cobalt Ingot",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (500 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Moon Vein Flax Fabric",
@@ -1110,33 +1250,173 @@
         "item": "+10 Epheria Galleass: Black Dragon Figurehead",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49667
+        "bdo_item_id": 49667,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: White Horn Figurehead",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (8m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Enhanced Island Tree Coated Plywood",
+                  "quantity": 300,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (50 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Great Ocean Dark Iron",
+                  "quantity": 150,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (160 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Upgraded Plating",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49668
+        "bdo_item_id": 49668,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: Layered Plating",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Pure Pearl Crystal",
+                  "quantity": 45,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 125,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 300,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Beginner)",
+                  "quantity": 60,
+                  "notes": "Barter Level 2 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Mayna Cannon",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49669
+        "bdo_item_id": 49669,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: Verisha Cannon",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Tide-Dyed Standardized Timber Square",
+                  "quantity": 180,
+                  "notes": "Processing Wrecked Phantom Ship’s Debris (Chopping), dailies, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 125,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 300,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Bright Reef Piece",
+                  "quantity": 180,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (40 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Stratus Wind Sail",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49670
+        "bdo_item_id": 49670,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: White Wind Sail",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (7m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Expert)",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (500 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Luminous Cobalt Ingot",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (500 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Moon Vein Flax Fabric",
@@ -1235,33 +1515,173 @@
         "item": "+10 Epheria Galleass: Black Dragon Figurehead",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49667
+        "bdo_item_id": 49667,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: White Horn Figurehead",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (8m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Enhanced Island Tree Coated Plywood",
+                  "quantity": 300,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (50 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Great Ocean Dark Iron",
+                  "quantity": 150,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (160 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Upgraded Plating",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49668
+        "bdo_item_id": 49668,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: Layered Plating",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Pure Pearl Crystal",
+                  "quantity": 45,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 125,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 300,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Beginner)",
+                  "quantity": 60,
+                  "notes": "Barter Level 2 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Mayna Cannon",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49669
+        "bdo_item_id": 49669,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: Verisha Cannon",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Tide-Dyed Standardized Timber Square",
+                  "quantity": 180,
+                  "notes": "Processing Wrecked Phantom Ship’s Debris (Chopping), dailies, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 125,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 300,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Bright Reef Piece",
+                  "quantity": 180,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (40 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Galleass: Stratus Wind Sail",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49670
+        "bdo_item_id": 49670,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Galleass: White Wind Sail",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (7m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Expert)",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (500 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Luminous Cobalt Ingot",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (500 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Moon Vein Flax Fabric",
@@ -1360,33 +1780,173 @@
         "item": "+10 Epheria Caravel: Black Dragon Figurehead",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49655
+        "bdo_item_id": 49655,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Brass Figurehead",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (8m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 50,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Enhanced Island Tree Coated Plywood",
+                  "quantity": 300,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (50 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 125,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Great Ocean Dark Iron",
+                  "quantity": 150,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (160 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Upgraded Plating",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49656
+        "bdo_item_id": 49656,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Enhanced Plating",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Pure Pearl Crystal",
+                  "quantity": 45,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 60,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 200,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Beginner)",
+                  "quantity": 60,
+                  "notes": "Barter Level 2 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Mayna Cannon",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49657
+        "bdo_item_id": 49657,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: Verisha Cannon",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (9m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Tide-Dyed Standardized Timber Square",
+                  "quantity": 180,
+                  "notes": "Processing Wrecked Phantom Ship’s Debris (Chopping), dailies, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Combat)",
+                  "quantity": 60,
+                  "notes": "Barter Level 4/5 goods, sea monsters, dailies, or Crow Shop (150 coins each)."
+                },
+                {
+                  "name": "Moon Scale Plywood",
+                  "quantity": 200,
+                  "notes": "Processing Khan’s Scale (Drying), dailies, or Crow Shop (20 coins each)."
+                },
+                {
+                  "name": "Bright Reef Piece",
+                  "quantity": 180,
+                  "notes": "Barter Level 3 goods, dailies, or Crow Shop (40 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "+10 Epheria Caravel: Stratus Wind Sail",
         "quantity": 1,
         "methods": [
-          "Craft in Ship Part Workshop Lv.4 → enhance to +10 with Tidal Black Stone."
+          "Craft base part at Ship Part Workshop (level 4, e.g., Port Epheria 1-4, 2F) using materials below, then enhance to +10 with Tidal Black Stones (recover max durability with Memory Fragments on failure; +1~+5: x1 Tidal Black Stone; +6~+10: x2 Tidal Black Stones; Tidal Black Stones cost 10 Crow Coins each)."
         ],
-        "bdo_item_id": 49658
+        "bdo_item_id": 49658,
+        "crafting": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Crafting",
+              "items": [
+                {
+                  "name": "+10 Epheria Caravel: White Wind Sail",
+                  "quantity": 1,
+                  "notes": "Purchase base from Philaberto Falasi (7m silver), enhance to +10 with Tidal Black Stones."
+                },
+                {
+                  "name": "Ruddy Manganese Nodule",
+                  "quantity": 40,
+                  "notes": "Barter Level 4 goods, Otter merchants, dailies, or Crow Shop (250 coins each)."
+                },
+                {
+                  "name": "Cox Pirates’ Artifact (Parley Expert)",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, dailies, or Crow Shop (500 coins each)."
+                },
+                {
+                  "name": "Seaweed Stalk",
+                  "quantity": 80,
+                  "notes": "Barter Level 4 goods, Otter merchants, sea monsters, or Crow Shop (100 coins each)."
+                },
+                {
+                  "name": "Luminous Cobalt Ingot",
+                  "quantity": 30,
+                  "notes": "Barter Level 4 goods, sea monsters, or Crow Shop (500 coins each)."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Moon Vein Flax Fabric",

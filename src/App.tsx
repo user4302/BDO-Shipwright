@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.10.1';
+const APP_VERSION = '0.11.0';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -297,23 +297,26 @@ function App() {
         );
     }
 
-    // Function to check if processing is required for an item
+    // Function to check if processing/crafting is required for an item
     const hasProcessingMethod = (item: any): boolean => {
-        return item.processing?.required === true;
+        return item.processing?.required === true || item.crafting?.required === true;
     };
 
     const handleProcessingClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
-        if (!item.processing?.methods?.length) return;
+        const processingData = item.processing || item.crafting;
+        if (!processingData?.methods?.length) return;
 
-        // Get the first processing method (we'll handle multiple methods later if needed)
-        const processingMethod = item.processing.methods[0];
+        // Get the first method (we'll handle multiple methods later if needed)
+        const method = processingData.methods[0];
+        const isCrafting = !!item.crafting;
 
-        // Map the processing items to the expected format
-        const materials = processingMethod.items.map((material: { name: string; quantity: number }) => ({
+        // Map the items to the expected format
+        const materials = method.items.map((material: { name: string; quantity: number; notes?: string }) => ({
             name: material.name,
             quantity: material.quantity,
             totalNeeded: material.quantity * requiredQuantity,
-            processingType: processingMethod.type
+            processingType: isCrafting ? undefined : method.type,
+            notes: material.notes
         }));
 
         setPopupData({
