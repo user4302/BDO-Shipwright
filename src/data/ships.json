@@ -69,15 +69,21 @@
         "item": "Standardized Timber Square",
         "quantity": 350,
         "methods": [
-          "Processing (L) - Manufacture OR buy from Central Market."
+          "Processing (L) - Chopping: 10x Log → 1 usable Scantling, 10 Usable Scantling → 1 Standardized Timber Square",
+          "Buy from Central Market."
         ],
         "bdo_item_id": 4685,
         "processing": {
           "required": true,
           "methods": [
             {
-              "type": "Manufacture OR buy from Central Market.",
-              "items": []
+              "type": "Chopping",
+              "items": [
+                {
+                  "name": "Log",
+                  "quantity": 100
+                }
+              ]
             }
           ]
         }
@@ -210,15 +216,21 @@
         "item": "Standardized Timber Square",
         "quantity": 450,
         "methods": [
-          "Processing (L) - Manufacture OR buy from Central Market."
+          "Processing (L) - Chopping: 10x Log → 1 usable Scantling, 10 Usable Scantling → 1 Standardized Timber Square",
+          "Buy from Central Market."
         ],
         "bdo_item_id": 4685,
         "processing": {
           "required": true,
           "methods": [
             {
-              "type": "Manufacture OR buy from Central Market.",
-              "items": []
+              "type": "Chopping",
+              "items": [
+                {
+                  "name": "Log",
+                  "quantity": 100
+                }
+              ]
             }
           ]
         }
@@ -351,15 +363,21 @@
         "item": "Standardized Timber Square",
         "quantity": 250,
         "methods": [
-          "Processing (L) - Manufacture OR buy from Central Market."
+          "Processing (L) - Chopping: 10x Log → 1 usable Scantling, 10 Usable Scantling → 1 Standardized Timber Square",
+          "Buy from Central Market."
         ],
         "bdo_item_id": 4685,
         "processing": {
           "required": true,
           "methods": [
             {
-              "type": "Manufacture OR buy from Central Market.",
-              "items": []
+              "type": "Chopping",
+              "items": [
+                {
+                  "name": "Log",
+                  "quantity": 100
+                }
+              ]
             }
           ]
         }
@@ -492,15 +510,21 @@
         "item": "Standardized Timber Square",
         "quantity": 250,
         "methods": [
-          "Processing (L) - Manufacture OR buy from Central Market."
+          "Processing (L) - Chopping: 10x Log → 1 usable Scantling, 10 Usable Scantling → 1 Standardized Timber Square",
+          "Buy from Central Market."
         ],
         "bdo_item_id": 4685,
         "processing": {
           "required": true,
           "methods": [
             {
-              "type": "Manufacture OR buy from Central Market.",
-              "items": []
+              "type": "Chopping",
+              "items": [
+                {
+                  "name": "Log",
+                  "quantity": 100
+                }
+              ]
             }
           ]
         }
