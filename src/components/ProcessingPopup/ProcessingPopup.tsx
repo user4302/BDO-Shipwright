@@ -83,10 +83,17 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
 
     if (!isOpen) return null;
 
-    // Calculate total progress
-    const totalNeeded = materials.reduce((sum, mat) => sum + mat.totalNeeded, 0);
+    // Calculate total progress as average of individual completion percentages
+    const progressPercentage = materials.length > 0
+        ? materials.reduce((sum, mat) => {
+            const matPercent = Math.min(100, ((mat.collected || 0) / mat.totalNeeded) * 100);
+            return sum + matPercent;
+        }, 0) / materials.length
+        : 0;
+
+    // Keep total collected for display
     const totalCollected = materials.reduce((sum, mat) => sum + (mat.collected || 0), 0);
-    const progressPercentage = Math.min(100, (totalCollected / totalNeeded) * 100);
+    const totalNeeded = materials.reduce((sum, mat) => sum + mat.totalNeeded, 0);
 
     return (
         <div className="processing-popup-overlay" onClick={onClose}>

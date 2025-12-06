@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1] - 2025-12-06
+
+### Fixed
+- Fixed progress calculation in processing popup to use average of individual completion percentages
+- Updated version to 0.11.1
+
+
 ## [0.11.0] - 2025-12-06
 
 ### Added
