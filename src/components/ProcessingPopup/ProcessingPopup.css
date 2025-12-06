@@ -53,14 +53,14 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     cursor: pointer;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     transition: all 0.2s ease;
     padding: 0;
-    line-height: 1;
+    line-height: 0.95;
+    flex-direction: column;
 }
 
 .close-btn:hover {

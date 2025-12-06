@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.9] - 2025-12-06
+
+### Fixed
+- Fixed close button alignment in processing popup
+- Improved close button hover animation
+- Updated version to 0.9.9
+
 ## [0.9.8] - 2025-12-04
 
 ### Improved
