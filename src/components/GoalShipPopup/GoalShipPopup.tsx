@@ -53,7 +53,7 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                 <div className="popup-content">
                     <div className="ship-selector">
                         <select
-                            value={selectedShipId || ''}
+                            value={selectedShipId !== null && selectedShipId !== undefined ? selectedShipId : ''}
                             onChange={handleSelectShip}
                             className="ship-dropdown"
                         >

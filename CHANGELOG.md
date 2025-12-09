@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.11.10] - 2025-12-10
+
+### Fixed
+- Fixed issue where first ship (ID: 0) wasn't being selected in the dropdown
+
 ## [0.11.9] - 2025-12-10
 
 ### Fixed
