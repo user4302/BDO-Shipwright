@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
+import GoalShipPopup from './components/GoalShipPopup/GoalShipPopup';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
@@ -22,12 +23,7 @@ function App() {
         isOpen: boolean;
         itemName: string;
         requiredQuantity: number;
-        materials: Array<{
-            name: string;
-            quantity: number;
-            totalNeeded: number;
-            processingType: string;
-        }>;
+        materials: any[];
         requirementItem: string;
     }>({
         isOpen: false,
@@ -39,7 +35,6 @@ function App() {
 
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
-            // Only save the tracked data
             const trackedData: TrackedData = {
                 version: DATA_SCHEMA_VERSION,
                 lastUpdated: new Date().toISOString(),
@@ -66,12 +61,8 @@ function App() {
 
             const parsed = JSON.parse(data);
 
-            // Handle both old and new data formats
             if (parsed.version === DATA_SCHEMA_VERSION && parsed.ships) {
-                // New format with tracked data only
                 const trackedData = parsed as TrackedData;
-
-                // Merge with static data
                 return (shipsData as Ship[]).map(ship => {
                     const trackedShip = trackedData.ships.find(s => s.id === ship.id);
                     if (!trackedShip) return ship;
@@ -90,7 +81,6 @@ function App() {
                     };
                 });
             } else if (validateShipData(parsed)) {
-                // Old format with full ship data
                 return parsed.ships;
             }
 
@@ -211,70 +201,117 @@ function App() {
 
     const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
         const numValue = parseInt(value, 10);
-        handleUpdateProgress(shipId, materialIndex, isNaN(numValue) ? 0 : numValue);
+        handleUpdateProgress(shipId, materialIndex, numValue);
     }, [handleUpdateProgress]);
 
-    const exportData = useCallback(() => {
-        // Get the raw data from localStorage
-        const data = localStorage.getItem(STORAGE_KEY);
-        if (!data) {
-            alert('No data to export');
-            return;
-        }
+    const onSaveProcessingProgress = useCallback((itemName: string, materials: any) => {
+        setShips(prevShips => {
+            const updatedShips = [...prevShips];
+            const shipIndex = updatedShips.findIndex(ship =>
+                ship.requirements.some((req: any) => req.item === itemName)
+            );
+            if (shipIndex !== -1) {
+                updatedShips[shipIndex] = {
+                    ...updatedShips[shipIndex],
+                    requirements: updatedShips[shipIndex].requirements.map((req: any) => {
+                        if (req.item === itemName) {
+                            const existingProgress = req.processingProgress || [];
+                            const progressIndex = existingProgress.findIndex((p: any) => p.itemName === itemName);
 
-        // Create a Blob with the raw data
-        const dataBlob = new Blob([data], { type: 'application/json' });
-        const url = URL.createObjectURL(dataBlob);
+                            const newProgress = [...existingProgress];
+                            if (progressIndex !== -1) {
+                                newProgress[progressIndex] = { itemName, materials };
+                            } else {
+                                newProgress.push({ itemName, materials });
+                            }
 
-        // Create and trigger download
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `bdo-ship-tracker-backup-${new Date().toISOString().split('T')[0]}.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+                            return {
+                                ...req,
+                                processingProgress: newProgress
+                            };
+                        }
+                        return req;
+                    })
+                };
+            }
+            return updatedShips;
+        });
     }, []);
 
+    const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
+        const ship = ships.find(ship =>
+            ship.requirements.some((req: any) => req.item === popupData.requirementItem)
+        );
+
+        if (ship) {
+            const requirement = ship.requirements.find((req: any) => req.item === popupData.requirementItem);
+            if (requirement?.processingProgress) {
+                const progress = requirement.processingProgress.find((p: any) => p.itemName === itemName);
+                if (progress) {
+                    const material = progress.materials.find((m: any) => m.name === materialName);
+                    return material?.collected || 0;
+                }
+            }
+        }
+        return 0;
+    }, [ships, popupData.requirementItem]);
+
+    const exportData = () => {
+        try {
+            const dataToExport = {
+                version: DATA_SCHEMA_VERSION,
+                lastUpdated: new Date().toISOString(),
+                ships: ships.map(ship => ({
+                    id: ship.id,
+                    isCompleted: ship.isCompleted || false,
+                    requirements: ship.requirements.map(req => ({
+                        item: req.item,
+                        collected: req.collected || 0,
+                        processingProgress: req.processingProgress
+                    }))
+                }))
+            };
+
+            const dataStr = JSON.stringify(dataToExport, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+
+            const exportFileDefaultName = `bdo-ship-tracker-${new Date().toISOString().split('T')[0]}.json`;
+
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        } catch (error) {
+            console.error('Error exporting data:', error);
+        }
+    };
+
     const importData = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const fileReader = new FileReader();
         const file = event.target.files?.[0];
+
         if (!file) return;
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
+        fileReader.readAsText(file, 'UTF-8');
+        fileReader.onload = e => {
             try {
-                const fileContent = e.target?.result as string;
-                if (!fileContent) throw new Error('Empty file');
+                const content = e.target?.result as string;
+                const importedData = JSON.parse(content);
 
-                // Parse the file to validate it's valid JSON
-                const parsedData = JSON.parse(fileContent);
-                if (!parsedData || !parsedData.version || !Array.isArray(parsedData.ships)) {
-                    throw new Error('Invalid data format');
-                }
-
-                if (window.confirm('Are you sure you want to import this data? This will overwrite your current progress.')) {
-                    // Save the raw data to localStorage
-                    localStorage.setItem(STORAGE_KEY, fileContent);
-
-                    // Reload the data from localStorage to update the UI
-                    const updatedShips = loadFromLocalStorage();
-                    if (updatedShips) {
-                        setShips(updatedShips);
-                        alert('Data imported successfully!');
-                    } else {
-                        throw new Error('Failed to load imported data');
+                if (validateShipData(importedData)) {
+                    setShips(importedData.ships);
+                    if (selectedShip) {
+                        const updatedShip = importedData.ships.find((s: Ship) => s.id === selectedShip.id);
+                        if (updatedShip) setSelectedShip(updatedShip);
                     }
+                } else {
+                    alert('Invalid data format. Please import a valid backup file.');
                 }
             } catch (error) {
                 console.error('Error importing data:', error);
-                alert('Error importing data. Please check the file format.');
+                alert('Error importing data. Please check the file and try again.');
             }
         };
-        reader.onerror = () => {
-            alert('Error reading file');
-        };
-        reader.readAsText(file);
-        event.target.value = '';
     };
 
     const resetProgress = useCallback(() => {
@@ -288,15 +325,6 @@ function App() {
             }
         }
     }, [initializeShips, selectedShip, saveToLocalStorage]);
-
-    if (loading) {
-        return (
-            <div className="loading">
-                <div className="loading-spinner"></div>
-                <p>Loading ships data...</p>
-            </div>
-        );
-    }
 
     // Function to check if processing/crafting is required for an item
     const hasProcessingMethod = (item: any): boolean => {
@@ -328,6 +356,15 @@ function App() {
             requirementItem
         });
     };
+
+    if (loading) {
+        return (
+            <div className="loading">
+                <div className="loading-spinner"></div>
+                <p>Loading ships data...</p>
+            </div>
+        );
+    }
 
     return (
         <div className="app">
@@ -502,59 +539,12 @@ function App() {
                 itemName={popupData.itemName}
                 requiredQuantity={popupData.requiredQuantity}
                 materials={popupData.materials}
-                onSaveProgress={(itemName, materials) => {
-                    setShips(prevShips => {
-                        const updatedShips = [...prevShips];
-                        const shipIndex = updatedShips.findIndex(ship =>
-                            ship.requirements.some(req => req.item === itemName)
-                        );
-
-                        if (shipIndex !== -1) {
-                            updatedShips[shipIndex] = {
-                                ...updatedShips[shipIndex],
-                                requirements: updatedShips[shipIndex].requirements.map(req => {
-                                    if (req.item === itemName) {
-                                        const existingProgress = req.processingProgress || [];
-                                        const progressIndex = existingProgress.findIndex(p => p.itemName === itemName);
-
-                                        const newProgress = [...existingProgress];
-                                        if (progressIndex !== -1) {
-                                            newProgress[progressIndex] = { itemName, materials };
-                                        } else {
-                                            newProgress.push({ itemName, materials });
-                                        }
-
-                                        return {
-                                            ...req,
-                                            processingProgress: newProgress
-                                        };
-                                    }
-                                    return req;
-                                })
-                            };
-                        }
-
-                        saveToLocalStorage(updatedShips);
-                        return updatedShips;
-                    });
-                }}
-                getSavedProgress={(itemName, materialName) => {
-                    const ship = ships.find(ship =>
-                        ship.requirements.some(req => req.item === popupData.requirementItem)
-                    );
-
-                    if (ship) {
-                        const requirement = ship.requirements.find(req => req.item === popupData.requirementItem);
-                        if (requirement?.processingProgress) {
-                            const progress = requirement.processingProgress.find(p => p.itemName === itemName);
-                            if (progress) {
-                                const material = progress.materials.find(m => m.name === materialName);
-                                return material?.collected || 0;
-                            }
-                        }
-                    }
-                    return 0;
-                }}
+                onSaveProgress={onSaveProcessingProgress}
+                getSavedProgress={getSavedProgress}
+            />
+            <GoalShipPopup
+                isOpen={isGoalPopupOpen}
+                onClose={() => setIsGoalPopupOpen(false)}
             />
         </div>
     );

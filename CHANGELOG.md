@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.5] - 2025-12-10
+
+### Added
+- Implemented Goal Ship popup component with overlay and close functionality
+- Added proper TypeScript types and interfaces for the Goal Ship feature
+- Integrated Goal Ship popup with the main application state
+
+### Changed
+- Fixed TypeScript errors and improved code organization
+- Updated version to 0.11.5
+- Improved error handling in data import/export functions
+- Enhanced UI/UX for the goal setting feature
+
 ## [0.11.4] - 2025-12-10
 
 ### Added
