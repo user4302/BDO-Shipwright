@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.7] - 2025-12-10
+
+### Changed
+- Replaced searchable list with a dropdown in the Goal Ship popup
+- Improved mobile responsiveness of the Goal Ship popup
+- Updated version to 0.11.7
+
 ## [0.11.6] - 2025-12-10
 
 ### Added

@@ -17,30 +17,18 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
     onSelectShip,
     currentGoalShipId
 }) => {
-    const [searchTerm, setSearchTerm] = useState('');
     const [selectedShipId, setSelectedShipId] = useState<number | null>(currentGoalShipId || null);
-    const [showConfirm, setShowConfirm] = useState(false);
+    const selectedShip = useMemo(() =>
+        ships.find(ship => ship.id === selectedShipId) || null,
+        [ships, selectedShipId]
+    );
 
-    const filteredShips = useMemo(() => {
-        if (!searchTerm.trim()) return ships;
-        const term = searchTerm.toLowerCase();
-        return ships.filter(ship =>
-            ship.ship_name.toLowerCase().includes(term) ||
-            ship.requirements.some(req =>
-                req.item.toLowerCase().includes(term) ||
-                (req.methods?.some(method =>
-                    typeof method === 'string' && method.toLowerCase().includes(term)
-                ))
-            )
-        );
-    }, [ships, searchTerm]);
-
-    const handleSelectShip = (ship: Ship) => {
-        setSelectedShipId(ship.id);
-        setShowConfirm(true);
+    const handleSelectShip = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const newShipId = parseInt(e.target.value, 10);
+        setSelectedShipId(newShipId);
     };
 
-    const handleConfirmSelection = () => {
+    const handleConfirm = () => {
         if (selectedShipId !== null) {
             onSelectShip(selectedShipId);
             onClose();
@@ -59,64 +47,49 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                     </button>
                 </div>
                 <div className="popup-content">
-                    <div className="search-container">
-                        <i className="bi bi-search"></i>
-                        <input
-                            type="text"
-                            placeholder="Search ships..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="search-input"
-                            autoFocus
-                        />
+                    <div className="ship-selector">
+                        <select
+                            value={selectedShipId || ''}
+                            onChange={handleSelectShip}
+                            className="ship-dropdown"
+                        >
+                            <option value="">-- Select a ship --</option>
+                            {ships.map(ship => (
+                                <option key={ship.id} value={ship.id}>
+                                    {ship.ship_name}
+                                </option>
+                            ))}
+                        </select>
                     </div>
 
-                    <div className="ships-list">
-                        {filteredShips.map((ship) => (
-                            <div
-                                key={ship.id}
-                                className={`ship-item ${selectedShipId === ship.id ? 'selected' : ''}`}
-                                onClick={() => handleSelectShip(ship)}
-                            >
-                                <div className="ship-name">{ship.ship_name}</div>
-                                <div className="ship-requirements">
-                                    {ship.requirements.slice(0, 2).map((req, idx) => (
-                                        <div key={idx} className="requirement-preview">
-                                            {req.item} ×{req.quantity}
-                                        </div>
-                                    ))}
-                                    {ship.requirements.length > 2 && (
-                                        <div className="more-items">+{ship.requirements.length - 2} more</div>
-                                    )}
-                                </div>
-                                {selectedShipId === ship.id && (
-                                    <div className="checkmark">
-                                        <i className="bi bi-check-lg"></i>
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-
-                    {showConfirm && selectedShipId !== null && (
-                        <div className="confirmation-dialog">
-                            <p>Set <strong>{ships.find(s => s.id === selectedShipId)?.ship_name}</strong> as your goal ship?</p>
-                            <div className="confirmation-buttons">
-                                <button
-                                    className="btn-cancel"
-                                    onClick={() => setShowConfirm(false)}
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    className="btn-confirm"
-                                    onClick={handleConfirmSelection}
-                                >
-                                    Set Goal
-                                </button>
-                            </div>
+                    {selectedShip && (
+                        <div className="ship-requirements-preview">
+                            <h4>Requirements for {selectedShip.ship_name}:</h4>
+                            <ul className="requirements-list">
+                                {selectedShip.requirements.map((req, idx) => (
+                                    <li key={idx} className="requirement-item">
+                                        {req.item} × {req.quantity}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     )}
+
+                    <div className="popup-actions">
+                        <button
+                            className="btn-cancel"
+                            onClick={onClose}
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            className="btn-confirm"
+                            onClick={handleConfirm}
+                            disabled={!selectedShipId}
+                        >
+                            Set as Goal
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

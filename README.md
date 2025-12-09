@@ -1,4 +1,4 @@
-# BDO Ship Building Tracker v0.11.6
+# BDO Ship Building Tracker v0.11.7
 
 A lightweight and responsive web application to track your Black Desert Online ship building progress, featuring a clean card-based interface for monitoring ship upgrades and progression.
 
