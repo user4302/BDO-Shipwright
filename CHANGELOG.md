@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.8] - 2025-12-10
+
+### Added
+- Added progress tracking to Goal Ship popup requirements
+- Display progress bars with collected/total counts and percentages
+- Visual feedback for completed requirements with color coding
+
+### Changed
+- Improved UI/UX of requirement items in the Goal Ship popup
+- Updated version to 0.11.8
+
 ## [0.11.7] - 2025-12-10
 
 ### Changed

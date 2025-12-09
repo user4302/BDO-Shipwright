@@ -8,6 +8,13 @@ interface GoalShipPopupProps {
     ships: Ship[];
     onSelectShip: (shipId: number) => void;
     currentGoalShipId?: number | null;
+    trackedShips?: Array<{
+        id: number;
+        requirements: Array<{
+            item: string;
+            collected: number;
+        }>;
+    }>;
 }
 
 const GoalShipPopup: FC<GoalShipPopupProps> = ({
@@ -15,7 +22,8 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
     onClose,
     ships,
     onSelectShip,
-    currentGoalShipId
+    currentGoalShipId,
+    trackedShips = []
 }) => {
     const [selectedShipId, setSelectedShipId] = useState<number | null>(currentGoalShipId || null);
     const selectedShip = useMemo(() =>
@@ -66,11 +74,34 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                         <div className="ship-requirements-preview">
                             <h4>Requirements for {selectedShip.ship_name}:</h4>
                             <ul className="requirements-list">
-                                {selectedShip.requirements.map((req, idx) => (
-                                    <li key={idx} className="requirement-item">
-                                        {req.item} × {req.quantity}
-                                    </li>
-                                ))}
+                                {selectedShip.requirements.map((req, idx) => {
+                                    // Find the tracked requirement for this item
+                                    const trackedShip = trackedShips.find(s => s.id === selectedShip.id);
+                                    const trackedReq = trackedShip?.requirements?.find(r => r.item === req.item);
+                                    const collected = trackedReq?.collected || 0;
+                                    const progress = Math.min(100, (collected / req.quantity) * 100);
+                                    const progressText = `${collected} / ${req.quantity} (${progress.toFixed(3)}%)`;
+
+                                    return (
+                                        <li key={idx} className="requirement-item">
+                                            <div className="requirement-name">
+                                                {req.item} × {req.quantity}
+                                            </div>
+                                            <div className="requirement-progress">
+                                                <div className="progress-bar">
+                                                    <div
+                                                        className="progress-fill"
+                                                        style={{
+                                                            width: `${progress}%`,
+                                                            backgroundColor: progress === 100 ? '#2ecc71' : '#3498db'
+                                                        }}
+                                                    />
+                                                    <span className="progress-text">{progressText}</span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     )}

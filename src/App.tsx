@@ -8,7 +8,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.11.7';
+const APP_VERSION = '0.11.8';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -554,6 +554,13 @@ function App() {
                 ships={ships}
                 onSelectShip={(shipId) => setGoalShipId(shipId)}
                 currentGoalShipId={goalShipId}
+                trackedShips={ships.map(ship => ({
+                    id: ship.id,
+                    requirements: ship.requirements.map(req => ({
+                        item: req.item,
+                        collected: req.collected || 0
+                    }))
+                }))}
             />
         </div>
     );
