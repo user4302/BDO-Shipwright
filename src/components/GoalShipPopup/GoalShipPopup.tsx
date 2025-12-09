@@ -70,15 +70,35 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                         <div className="ship-requirements-preview">
                             <h4>Requirements for {selectedShip.ship_name}</h4>
                             <div className="goal-requirements-list">
-                                {selectedShip.requirements.map((req, idx) => {
-                                    const trackedShip = trackedShips.find(s => s.id === selectedShip.id);
-                                    const trackedReq = trackedShip?.requirements?.find(r => r.item === req.item);
-                                    const collected = trackedReq?.collected || 0;
-                                    const progress = Math.min(100, (collected / req.quantity) * 100);
-                                    const progressText = `${collected} / ${req.quantity} (${progress.toFixed(1)}%)`;
+                                {selectedShip.requirements
+                                    .map(req => {
+                                        const trackedShip = trackedShips.find(s => s.id === selectedShip.id);
+                                        const trackedReq = trackedShip?.requirements?.find(r => r.item === req.item);
+                                        const collected = trackedReq?.collected || 0;
+                                        const isComplete = collected >= req.quantity;
+                                        const progress = Math.min(100, (collected / req.quantity) * 100);
+                                        const progressText = `${collected} / ${req.quantity} (${progress.toFixed(1)}%)`;
 
-                                    return (
-                                        <div key={idx} className="goal-requirement-item">
+                                        return {
+                                            ...req,
+                                            isComplete,
+                                            progress,
+                                            progressText,
+                                            collected
+                                        };
+                                    })
+                                    .sort((a, b) => {
+                                        // Sort by completion status (incomplete first) then by name
+                                        if (a.isComplete !== b.isComplete) {
+                                            return a.isComplete ? 1 : -1;
+                                        }
+                                        return a.item.localeCompare(b.item);
+                                    })
+                                    .map((req, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={`goal-requirement-item ${req.isComplete ? 'completed' : ''}`}
+                                        >
                                             <div className="goal-requirement-name">
                                                 {req.item} <span className="text-muted">× {req.quantity}</span>
                                             </div>
@@ -87,16 +107,15 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                                                     <div
                                                         className="goal-progress-fill"
                                                         style={{
-                                                            width: `${progress}%`,
-                                                            backgroundColor: progress === 100 ? '#2ecc71' : '#3498db'
+                                                            width: `${req.progress}%`,
+                                                            backgroundColor: req.isComplete ? '#2ecc71' : '#3498db'
                                                         }}
                                                     />
-                                                    <span className="goal-progress-text">{progressText}</span>
+                                                    <span className="goal-progress-text">{req.progressText}</span>
                                                 </div>
                                             </div>
                                         </div>
-                                    );
-                                })}
+                                    ))}
                             </div>
                         </div>
                     )}

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.11.11] - 2025-12-10
+
+### Added
+- Added visual distinction for completed items in Quick View
+- Added subtle separator between completed and incomplete items
+
+### Changed
+- Improved sorting of requirements (incomplete first, then alphabetically)
+- Enhanced hover effects for better interactivity
+
 ## [0.11.10] - 2025-12-10
 
 ### Fixed

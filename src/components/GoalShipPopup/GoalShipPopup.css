@@ -162,6 +162,9 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    /* Enable flex container to reorder items */
+    display: flex;
+    flex-direction: column;
 }
 
 .goal-requirement-item {
@@ -170,11 +173,50 @@
     border-radius: 6px;
     color: rgba(255, 255, 255, 0.9);
     font-size: 0.85rem;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     border: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     gap: 4px;
+}
+
+/* Style for completed items */
+.goal-requirement-item.completed {
+    opacity: 0.5;
+    order: 1;
+    /* This will push completed items to the bottom */
+    background: rgba(30, 35, 42, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.goal-requirement-item.completed .goal-requirement-name {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.goal-requirement-item.completed .text-muted {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Add a subtle separator between completed and incomplete items */
+.goal-requirement-item:not(.completed)+.goal-requirement-item.completed::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 6px -0.75rem;
+    order: -1;
+    /* This ensures the separator stays with the completed items */
+}
+
+/* Hover effect for better interactivity */
+.goal-requirement-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.goal-requirement-item.completed:hover {
+    opacity: 0.7;
+    background: rgba(30, 35, 42, 0.4);
 }
 
 .goal-requirement-name {
