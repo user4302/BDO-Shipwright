@@ -33,13 +33,9 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
 
     const handleSelectShip = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const newShipId = parseInt(e.target.value, 10);
-        setSelectedShipId(newShipId);
-    };
-
-    const handleConfirm = () => {
-        if (selectedShipId !== null) {
-            onSelectShip(selectedShipId);
-            onClose();
+        if (!isNaN(newShipId)) {
+            setSelectedShipId(newShipId);
+            onSelectShip(newShipId);
         }
     };
 
@@ -49,7 +45,7 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
         <div className="popup-overlay" onClick={onClose}>
             <div className="goal-popup" onClick={e => e.stopPropagation()}>
                 <div className="popup-header">
-                    <h3>Set Goal Ship</h3>
+                    <h3>Quick View</h3>
                     <button className="close-button" onClick={onClose}>
                         <i className="bi bi-x-lg"></i>
                     </button>
@@ -72,58 +68,41 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
 
                     {selectedShip && (
                         <div className="ship-requirements-preview">
-                            <h4>Requirements for {selectedShip.ship_name}:</h4>
-                            <ul className="requirements-list">
+                            <h4>Requirements for {selectedShip.ship_name}</h4>
+                            <div className="goal-requirements-list">
                                 {selectedShip.requirements.map((req, idx) => {
-                                    // Find the tracked requirement for this item
                                     const trackedShip = trackedShips.find(s => s.id === selectedShip.id);
                                     const trackedReq = trackedShip?.requirements?.find(r => r.item === req.item);
                                     const collected = trackedReq?.collected || 0;
                                     const progress = Math.min(100, (collected / req.quantity) * 100);
-                                    const progressText = `${collected} / ${req.quantity} (${progress.toFixed(3)}%)`;
+                                    const progressText = `${collected} / ${req.quantity} (${progress.toFixed(1)}%)`;
 
                                     return (
-                                        <li key={idx} className="requirement-item">
-                                            <div className="requirement-name">
-                                                {req.item} × {req.quantity}
+                                        <div key={idx} className="goal-requirement-item">
+                                            <div className="goal-requirement-name">
+                                                {req.item} <span className="text-muted">× {req.quantity}</span>
                                             </div>
-                                            <div className="requirement-progress">
-                                                <div className="progress-bar">
+                                            <div className="goal-requirement-progress">
+                                                <div className="goal-progress-bar">
                                                     <div
-                                                        className="progress-fill"
+                                                        className="goal-progress-fill"
                                                         style={{
                                                             width: `${progress}%`,
                                                             backgroundColor: progress === 100 ? '#2ecc71' : '#3498db'
                                                         }}
                                                     />
-                                                    <span className="progress-text">{progressText}</span>
+                                                    <span className="goal-progress-text">{progressText}</span>
                                                 </div>
                                             </div>
-                                        </li>
+                                        </div>
                                     );
                                 })}
-                            </ul>
+                            </div>
                         </div>
                     )}
-
-                    <div className="popup-actions">
-                        <button
-                            className="btn-cancel"
-                            onClick={onClose}
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            className="btn-confirm"
-                            onClick={handleConfirm}
-                            disabled={!selectedShipId}
-                        >
-                            Set as Goal
-                        </button>
-                    </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 

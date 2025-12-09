@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.9] - 2025-12-10
+
+### Fixed
+- Fixed scrolling issues in the Quick View popup
+- Resolved style conflicts between Quick View and main ship list
+- Improved layout and spacing in the requirements list
+
+### Changed
+- Renamed 'Set Goal Ship' to 'Quick View' for better clarity
+- Removed redundant action buttons (selection is now automatic)
+- Updated percentage display to show one decimal place
+
 ## [0.11.8] - 2025-12-10
 
 ### Added
