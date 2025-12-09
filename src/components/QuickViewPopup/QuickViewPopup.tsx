@@ -115,6 +115,7 @@ const QuickViewPopup: FC<QuickViewPopupProps> = ({
                                                             backgroundColor: req.isComplete ? '#2ecc71' : '#3498db'
                                                         }}
                                                     />
+                                                    <span className="goal-progress-text">{req.progressText}</span>
                                                 </div>
                                                 <div className="goal-requirement-actions">
                                                     <button
@@ -128,7 +129,6 @@ const QuickViewPopup: FC<QuickViewPopupProps> = ({
                                                     >
                                                         -
                                                     </button>
-                                                    <span className="goal-progress-text">{req.progressText}</span>
                                                     <button
                                                         className="quantity-btn plus"
                                                         onClick={(e) => {

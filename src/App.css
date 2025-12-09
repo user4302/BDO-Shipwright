@@ -83,8 +83,7 @@ body {
 
 .hamburger-menu {
   position: relative;
-  right: auto;
-  top: auto;
+  display: inline-block;
   z-index: 1000;
   margin: 0;
   padding: 0;
@@ -106,6 +105,110 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 6px;
   transition: all 0.3s ease;
+}
+
+.hamburger {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 1002;
+}
+
+.hamburger span {
+  display: block;
+  width: 60%;
+  height: 2px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: absolute;
+  left: 20%;
+  transform-origin: center;
+}
+
+.hamburger span:nth-child(1) {
+  top: 12px;
+}
+
+.hamburger span:nth-child(2) {
+  top: 20px;
+}
+
+.hamburger span:nth-child(3) {
+  top: 28px;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scale(0.1);
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  min-width: 200px;
+  z-index: 1001;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.dropdown-menu .menu-item {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.75rem 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.dropdown-menu .menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu .menu-item.danger {
+  color: #ff6b6b;
+}
+
+.dropdown-menu .menu-item.danger:hover {
+  background: rgba(255, 107, 107, 0.1);
 }
 
 .app-header h1 {
@@ -156,106 +259,6 @@ body {
 
 .action-button.danger:hover {
   background-color: rgba(231, 76, 60, 0.3);
-}
-
-/* Hamburger Menu */
-.hamburger {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  position: relative;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
-  transition: all 0.3s ease;
-}
-
-.hamburger span {
-  display: block;
-  width: 60%;
-  height: 2px;
-  background-color: white;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-  position: absolute;
-  left: 20%;
-  transform-origin: center;
-}
-
-.hamburger span:nth-child(1) {
-  top: 12px;
-}
-
-.hamburger span:nth-child(2) {
-  top: 20px;
-}
-
-.hamburger span:nth-child(3) {
-  top: 28px;
-}
-
-.hamburger.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
-  transform: scale(0.1);
-}
-
-.hamburger.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: var(--card-bg);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  min-width: 200px;
-  overflow: hidden;
-  z-index: 1000;
-  margin-top: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  padding: 0.5rem 0;
-}
-
-.menu-item {
-  background: none;
-  border: none;
-  color: var(--text-primary);
-  padding: 0.75rem 1.25rem;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.menu-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.menu-item.danger {
-  color: #ff6b6b;
-}
-
-.menu-item.danger:hover {
-  background: rgba(255, 107, 107, 0.1);
 }
 
 /* Loading spinner styles */
