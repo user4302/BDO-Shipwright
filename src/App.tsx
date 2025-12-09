@@ -2,13 +2,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
-import GoalShipPopup from './components/GoalShipPopup/GoalShipPopup';
+import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.11.11';
+const APP_VERSION = '0.11.12';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -191,6 +191,31 @@ function App() {
             }
         }
     }, [selectedShip, handleUpdateProgress]);
+
+    const handleItemIncrement = useCallback((shipId: number, itemName: string) => {
+        const ship = ships.find(s => s.id === shipId);
+        if (!ship) return;
+
+        const materialIndex = ship.requirements.findIndex(req => req.item === itemName);
+        if (materialIndex === -1) return;
+
+        const requirement = ship.requirements[materialIndex];
+        const current = requirement.collected || 0;
+        if (current < requirement.quantity) {
+            handleUpdateProgress(shipId, materialIndex, current + 1);
+        }
+    }, [ships, handleUpdateProgress]);
+
+    const handleItemDecrement = useCallback((shipId: number, itemName: string) => {
+        const ship = ships.find(s => s.id === shipId);
+        if (!ship) return;
+
+        const materialIndex = ship.requirements.findIndex(req => req.item === itemName);
+        if (materialIndex === -1) return;
+
+        const current = ship.requirements[materialIndex].collected || 0;
+        handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
+    }, [ships, handleUpdateProgress]);
 
     const handleDecrement = useCallback((shipId: number, materialIndex: number) => {
         if (selectedShip?.id === shipId) {
@@ -548,11 +573,13 @@ function App() {
                 onSaveProgress={onSaveProcessingProgress}
                 getSavedProgress={getSavedProgress}
             />
-            <GoalShipPopup
+            <QuickViewPopup
                 isOpen={isGoalPopupOpen}
                 onClose={() => setIsGoalPopupOpen(false)}
                 ships={ships}
                 onSelectShip={(shipId) => setGoalShipId(shipId)}
+                onIncrement={handleItemIncrement}
+                onDecrement={handleItemDecrement}
                 currentGoalShipId={goalShipId}
                 trackedShips={ships.map(ship => ({
                     id: ship.id,

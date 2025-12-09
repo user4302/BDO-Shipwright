@@ -1,12 +1,14 @@
 import { FC, useState, useMemo } from 'react';
-import './GoalShipPopup.css';
+import './QuickViewPopup.css';
 import type { Ship } from '@/types/ships';
 
-interface GoalShipPopupProps {
+interface QuickViewPopupProps {
     isOpen: boolean;
     onClose: () => void;
     ships: Ship[];
     onSelectShip: (shipId: number) => void;
+    onIncrement: (shipId: number, itemName: string) => void;
+    onDecrement: (shipId: number, itemName: string) => void;
     currentGoalShipId?: number | null;
     trackedShips?: Array<{
         id: number;
@@ -17,11 +19,13 @@ interface GoalShipPopupProps {
     }>;
 }
 
-const GoalShipPopup: FC<GoalShipPopupProps> = ({
+const QuickViewPopup: FC<QuickViewPopupProps> = ({
     isOpen,
     onClose,
     ships,
     onSelectShip,
+    onIncrement,
+    onDecrement,
     currentGoalShipId,
     trackedShips = []
 }) => {
@@ -111,7 +115,31 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
                                                             backgroundColor: req.isComplete ? '#2ecc71' : '#3498db'
                                                         }}
                                                     />
+                                                </div>
+                                                <div className="goal-requirement-actions">
+                                                    <button
+                                                        className="quantity-btn minus"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            onDecrement(selectedShip.id, req.item);
+                                                        }}
+                                                        disabled={false}
+                                                        type="button"
+                                                    >
+                                                        -
+                                                    </button>
                                                     <span className="goal-progress-text">{req.progressText}</span>
+                                                    <button
+                                                        className="quantity-btn plus"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            onIncrement(selectedShip.id, req.item);
+                                                        }}
+                                                        disabled={false}
+                                                        type="button"
+                                                    >
+                                                        +
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -125,4 +153,4 @@ const GoalShipPopup: FC<GoalShipPopupProps> = ({
     );
 };
 
-export default GoalShipPopup;
+export default QuickViewPopup;

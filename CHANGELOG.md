@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.12] - 2025-12-10
+
+### Added
+- Added increment/decrement buttons for completed items in Quick View
+
+### Changed
+- Improved layout of progress bars and action buttons in Quick View
+- Enhanced button visibility and positioning for better UX
+- Updated version to 0.11.12
+
+
 ## [0.11.11] - 2025-12-10
 
 ### Added
