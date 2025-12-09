@@ -1,6 +1,13 @@
 # Changelog
 
-## [0.11.12] - 2025-12-10
+## [0.12.10] - 2025-12-10
+
+### Fixed
+- Fixed hamburger menu dropdown styling and z-index issues
+- Improved quick view progress bar and button layout
+- Ensured proper visibility of menu items and action buttons
+
+## [0.12.9] - 2025-12-10
 
 ### Added
 - Added increment/decrement buttons for completed items in Quick View
@@ -11,7 +18,7 @@
 - Updated version to 0.11.12
 
 
-## [0.11.11] - 2025-12-10
+## [0.12.8] - 2025-12-10
 
 ### Added
 - Added visual distinction for completed items in Quick View
@@ -21,12 +28,12 @@
 - Improved sorting of requirements (incomplete first, then alphabetically)
 - Enhanced hover effects for better interactivity
 
-## [0.11.10] - 2025-12-10
+## [0.12.7] - 2025-12-10
 
 ### Fixed
 - Fixed issue where first ship (ID: 0) wasn't being selected in the dropdown
 
-## [0.11.9] - 2025-12-10
+## [0.12.6] - 2025-12-10
 
 ### Fixed
 - Fixed scrolling issues in the Quick View popup
@@ -38,7 +45,7 @@
 - Removed redundant action buttons (selection is now automatic)
 - Updated percentage display to show one decimal place
 
-## [0.11.8] - 2025-12-10
+## [0.12.5] - 2025-12-10
 
 ### Added
 - Added progress tracking to Goal Ship popup requirements
@@ -49,14 +56,14 @@
 - Improved UI/UX of requirement items in the Goal Ship popup
 - Updated version to 0.11.8
 
-## [0.11.7] - 2025-12-10
+## [0.12.4] - 2025-12-10
 
 ### Changed
 - Replaced searchable list with a dropdown in the Goal Ship popup
 - Improved mobile responsiveness of the Goal Ship popup
 - Updated version to 0.11.7
 
-## [0.11.6] - 2025-12-10
+## [0.12.3] - 2025-12-10
 
 ### Added
 - Implemented ship selection in the Goal Ship popup
@@ -69,7 +76,7 @@
 - Improved UI/UX of the Goal Ship popup with better visual feedback
 - Enhanced TypeScript types for better type safety
 
-## [0.11.5] - 2025-12-10
+## [0.12.1] - 2025-12-10
 
 ### Added
 - Implemented Goal Ship popup component with overlay and close functionality
@@ -82,7 +89,7 @@
 - Improved error handling in data import/export functions
 - Enhanced UI/UX for the goal setting feature
 
-## [0.11.4] - 2025-12-10
+## [0.12.0] - 2025-12-10
 
 ### Added
 - Added a star icon button for setting a goal ship (UI only, functionality to be implemented)
