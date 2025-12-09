@@ -1,13 +1,16 @@
 # Changelog
 
-## [0.11.3] - 2025-12-09
+## [0.11.4] - 2025-12-10
 
-### Fixed
-- Corrected BDO item IDs for base ship requirements
-  - Fixed Epheria Caravel's base ship ID from 31058 to 31001
-  - Fixed Epheria Galleass's base ship ID from 31059 to 31003
-  - Fixed Epheria Carrack: Volante's base ship ID from 31049 to 31048
-- Updated version to 0.11.3
+### Added
+- Added a star icon button for setting a goal ship (UI only, functionality to be implemented)
+- New header actions container to group UI controls
+- Hover and active states for the new goal button
+
+### Changed
+- Updated version to 0.11.4
+- Improved header layout to accommodate new controls
+- Enhanced hamburger menu styling to match new design
 
 
 ## [0.11.2] - 2025-12-06

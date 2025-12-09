@@ -40,11 +40,72 @@ body {
   /* Add padding to prevent title from going behind menu */
 }
 
-.hamburger-menu {
+.header-actions {
   position: fixed;
   right: 1.5rem;
   top: 1.5rem;
   z-index: 1000;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(5px);
+  padding: 0;
+  margin: 0;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.icon-button:active {
+  transform: translateY(0);
+}
+
+.bi-star {
+  font-size: 1.2rem;
+  color: #f1c40f;
+}
+
+.hamburger-menu {
+  position: relative;
+  right: auto;
+  top: auto;
+  z-index: 1000;
+  margin: 0;
+  padding: 0;
+}
+
+.hamburger-menu button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
 }
 
 .app-header h1 {
@@ -102,51 +163,55 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 10px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 24px;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
   position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
 }
 
 .hamburger span {
   display: block;
-  width: 100%;
-  height: 3px;
+  width: 60%;
+  height: 2px;
   background-color: white;
   border-radius: 2px;
   transition: all 0.3s ease;
-  transform-origin: center;
   position: absolute;
-  left: 0;
+  left: 20%;
+  transform-origin: center;
 }
 
 .hamburger span:nth-child(1) {
-  top: 0;
+  top: 12px;
 }
 
 .hamburger span:nth-child(2) {
-  top: 50%;
-  transform: translateY(-50%);
+  top: 20px;
 }
 
 .hamburger span:nth-child(3) {
-  bottom: 0;
+  top: 28px;
 }
 
 .hamburger.open span:nth-child(1) {
-  transform: translateY(10.5px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
 }
 
 .hamburger.open span:nth-child(2) {
   opacity: 0;
-  transform: translateY(-50%) scale(0.1);
+  transform: scale(0.1);
 }
 
 .hamburger.open span:nth-child(3) {
-  transform: translateY(-10.5px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 .dropdown-menu {

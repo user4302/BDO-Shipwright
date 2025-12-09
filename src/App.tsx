@@ -7,7 +7,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.11.3';
+const APP_VERSION = '0.11.4';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -15,6 +15,7 @@ function App() {
     const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
     const [popupData, setPopupData] = useState<{
@@ -333,56 +334,65 @@ function App() {
             <header className="app-header">
                 <div className="header-content">
                     <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
-                    <div className="hamburger-menu" ref={menuRef}>
+                    <div className="header-actions">
                         <button
-                            className={`hamburger ${isMenuOpen ? 'open' : ''}`}
-                            onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            aria-label="Menu"
+                            className="icon-button"
+                            onClick={() => setIsGoalPopupOpen(true)}
+                            title="Set Goal Ship"
                         >
-                            <span></span>
-                            <span></span>
-                            <span></span>
+                            <i className="bi bi-star"></i>
                         </button>
-                        {isMenuOpen && (
-                            <div className="dropdown-menu">
-                                <input
-                                    type="file"
-                                    id="import-file"
-                                    accept=".json"
-                                    style={{ display: 'none' }}
-                                    onChange={(e) => {
-                                        importData(e);
-                                        setIsMenuOpen(false);
-                                    }}
-                                />
-                                <button
-                                    onClick={() => {
-                                        document.getElementById('import-file')?.click();
-                                    }}
-                                    className="menu-item"
-                                >
-                                    Import Data
-                                </button>
-                                <button
-                                    onClick={() => {
-                                        exportData();
-                                        setIsMenuOpen(false);
-                                    }}
-                                    className="menu-item"
-                                >
-                                    Export Data
-                                </button>
-                                <button
-                                    onClick={() => {
-                                        resetProgress();
-                                        setIsMenuOpen(false);
-                                    }}
-                                    className="menu-item danger"
-                                >
-                                    Reset All Progress
-                                </button>
-                            </div>
-                        )}
+                        <div className="hamburger-menu" ref={menuRef}>
+                            <button
+                                className={`hamburger ${isMenuOpen ? 'open' : ''}`}
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                aria-label="Menu"
+                            >
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+                            {isMenuOpen && (
+                                <div className="dropdown-menu">
+                                    <input
+                                        type="file"
+                                        id="import-file"
+                                        accept=".json"
+                                        style={{ display: 'none' }}
+                                        onChange={(e) => {
+                                            importData(e);
+                                            setIsMenuOpen(false);
+                                        }}
+                                    />
+                                    <button
+                                        onClick={() => {
+                                            document.getElementById('import-file')?.click();
+                                        }}
+                                        className="menu-item"
+                                    >
+                                        Import Data
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            exportData();
+                                            setIsMenuOpen(false);
+                                        }}
+                                        className="menu-item"
+                                    >
+                                        Export Data
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            resetProgress();
+                                            setIsMenuOpen(false);
+                                        }}
+                                        className="menu-item danger"
+                                    >
+                                        Reset All Progress
+                                    </button>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
             </header>
