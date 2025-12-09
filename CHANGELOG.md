@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.6] - 2025-12-10
+
+### Added
+- Implemented ship selection in the Goal Ship popup
+- Added search functionality to filter ships by name or requirements
+- Added confirmation dialog when selecting a goal ship
+- Persisted goal ship selection in local storage
+
+### Changed
+- Updated version to 0.11.6
+- Improved UI/UX of the Goal Ship popup with better visual feedback
+- Enhanced TypeScript types for better type safety
+
 ## [0.11.5] - 2025-12-10
 
 ### Added

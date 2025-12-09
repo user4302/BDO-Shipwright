@@ -8,7 +8,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.11.4';
+const APP_VERSION = '0.11.6';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -17,6 +17,7 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false);
+    const [goalShipId, setGoalShipId] = useState<number | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
 
     const [popupData, setPopupData] = useState<{
@@ -46,13 +47,14 @@ function App() {
                         collected: req.collected || 0,
                         processingProgress: req.processingProgress
                     }))
-                }))
+                })),
+                goalShipId: goalShipId || undefined
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(trackedData));
         } catch (error) {
             console.error('Error saving to local storage:', error);
         }
-    }, []);
+    }, [goalShipId]);
 
     const loadFromLocalStorage = useCallback((): Ship[] | null => {
         try {
@@ -63,6 +65,10 @@ function App() {
 
             if (parsed.version === DATA_SCHEMA_VERSION && parsed.ships) {
                 const trackedData = parsed as TrackedData;
+                if (trackedData.goalShipId !== undefined) {
+                    setGoalShipId(trackedData.goalShipId);
+                }
+
                 return (shipsData as Ship[]).map(ship => {
                     const trackedShip = trackedData.ships.find(s => s.id === ship.id);
                     if (!trackedShip) return ship;
@@ -545,6 +551,9 @@ function App() {
             <GoalShipPopup
                 isOpen={isGoalPopupOpen}
                 onClose={() => setIsGoalPopupOpen(false)}
+                ships={ships}
+                onSelectShip={(shipId) => setGoalShipId(shipId)}
+                currentGoalShipId={goalShipId}
             />
         </div>
     );
