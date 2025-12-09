@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.11.3] - 2025-12-09
+
+### Fixed
+- Corrected BDO item IDs for base ship requirements
+  - Fixed Epheria Caravel's base ship ID from 31058 to 31001
+  - Fixed Epheria Galleass's base ship ID from 31059 to 31003
+  - Fixed Epheria Carrack: Volante's base ship ID from 31049 to 31048
+- Updated version to 0.11.3
+
+
 ## [0.11.2] - 2025-12-06
 
 ### Added

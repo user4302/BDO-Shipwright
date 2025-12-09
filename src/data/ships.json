@@ -654,7 +654,7 @@
         "methods": [
           "Required base ship: Unregister your Improved Epheria Sailboat at any Wharf Manager, then speak to Philaberto Falasi in Port Epheria to start the upgrade."
         ],
-        "bdo_item_id": 31058
+        "bdo_item_id": 31001
       },
       {
         "item": "Ship Upgrade Permit: Epheria Caravel",
@@ -820,7 +820,7 @@
         "methods": [
           "Required base ship: Unregister your Epheria Frigate at any Wharf Manager, then speak to Philaberto Falasi in Port Epheria to start the upgrade."
         ],
-        "bdo_item_id": 31059
+        "bdo_item_id": 31003
       },
       {
         "item": "Ship Upgrade Permit: Epheria Galleass",
@@ -1300,7 +1300,7 @@
         "methods": [
           "Required base ship: Unregister your Epheria Galleass at any Wharf Manager, then speak to Philaberto Falasi in Port Epheria to start the upgrade."
         ],
-        "bdo_item_id": 31049
+        "bdo_item_id": 31048
       },
       {
         "item": "+10 Epheria Galleass: Black Dragon Figurehead",
