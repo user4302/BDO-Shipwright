@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.13.3] - 2025-12-10
+
+### Fixed
+- Fixed button styling inconsistencies across different components
+- Improved mobile responsiveness of quantity controls
+
+### Changed
+- Updated QuickViewModal and HamburgerMenu to use Button component consistently
+- Improved button styling and interactions
+
 ## [0.13.2] - 2025-12-10
 
 ### Added

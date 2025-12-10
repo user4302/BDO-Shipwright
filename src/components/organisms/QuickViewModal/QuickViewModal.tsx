@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import Modal from '../../ui/Modal/Modal';
-import Button from '../../atoms/Button';
-import type { Ship } from '@/types/ships';
+import { Modal } from "../../ui/Modal/Modal";
+import { Ship } from '@/types/ships';
+import Button from '../../atoms/Button/Button';
 import './QuickViewModal.css';
 
 interface TrackedShip {
@@ -116,7 +116,9 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                                 <span className="goal-progress-text">{req.progressText}</span>
                                             </div>
                                             <div className="goal-requirement-actions">
-                                                <button
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
                                                     className="quantity-btn"
                                                     onClick={(e: React.MouseEvent) => {
                                                         e.stopPropagation();
@@ -126,8 +128,10 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                                     type="button"
                                                 >
                                                     -
-                                                </button>
-                                                <button
+                                                </Button>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
                                                     className="quantity-btn"
                                                     onClick={(e: React.MouseEvent) => {
                                                         e.stopPropagation();
@@ -136,7 +140,7 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                                     type="button"
                                                 >
                                                     +
-                                                </button>
+                                                </Button>
                                             </div>
                                         </div>
                                     </div>

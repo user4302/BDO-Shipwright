@@ -9,6 +9,7 @@
  */
 
 import React from 'react';
+import Button from '../Button/Button';
 import './QuantityButton.css';
 
 /**
@@ -46,15 +47,16 @@ const QuantityButton: React.FC<QuantityButtonProps> = ({
     ].filter(Boolean).join(' ');
 
     return (
-        <button
-            className={classes}
+        <Button
+            variant="ghost"
+            size="sm"
             onClick={onClick}
             disabled={disabled}
             type="button"
+            className={classes}
         >
-            {/* Display + or - based on button type */}
             {type === 'increment' ? '+' : '-'}
-        </button>
+        </Button>
     );
 };
 

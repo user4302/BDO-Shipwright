@@ -11,13 +11,15 @@ import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingModal from './components/organisms/ProcessingModal/ProcessingModal';
 import QuickViewModal from './components/organisms/QuickViewModal/QuickViewModal';
+import Button from './components/atoms/Button/Button';
+import Icon from './components/atoms/Icon/Icon';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
 // Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.13.2';
+const APP_VERSION = '0.13.3';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {
@@ -518,15 +520,18 @@ function App() {
                 <div className="header-content">
                     <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
                     <div className="header-actions">
-                        <button
-                            className="icon-button"
+                        <Button
+                            variant="ghost"
+                            size="sm"  // or "xs" for extra small
                             onClick={() => setIsGoalPopupOpen(true)}
-                            title="Set Goal Ship"
+                            aria-label="Set Goal Ship"
                         >
-                            <i className="bi bi-star"></i>
-                        </button>
+                            <Icon name="star" />
+                        </Button>
                         <div className="hamburger-menu" ref={menuRef}>
-                            <button
+                            <Button
+                                variant="ghost"
+                                size="sm"
                                 className={`hamburger ${isMenuOpen ? 'open' : ''}`}
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                                 aria-label="Menu"
@@ -534,7 +539,7 @@ function App() {
                                 <span></span>
                                 <span></span>
                                 <span></span>
-                            </button>
+                            </Button>
                             {isMenuOpen && (
                                 <div className="dropdown-menu">
                                     <input
@@ -547,32 +552,36 @@ function App() {
                                             setIsMenuOpen(false);
                                         }}
                                     />
-                                    <button
-                                        onClick={() => {
-                                            document.getElementById('import-file')?.click();
-                                        }}
-                                        className="menu-item"
+                                    <Button
+                                        variant="ghost"
+                                        size="md"
+                                        onClick={() => document.getElementById('import-file')?.click()}
+                                        className="menu-item w-full justify-start"
                                     >
                                         Import Data
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="md"
                                         onClick={() => {
                                             exportData();
                                             setIsMenuOpen(false);
                                         }}
-                                        className="menu-item"
+                                        className="menu-item w-full justify-start"
                                     >
                                         Export Data
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
+                                        variant="danger"
+                                        size="md"
                                         onClick={() => {
                                             resetProgress();
                                             setIsMenuOpen(false);
                                         }}
-                                        className="menu-item danger"
+                                        className="menu-item w-full justify-start"
                                     >
                                         Reset All Progress
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                         </div>
@@ -588,9 +597,15 @@ function App() {
                 ) : (
                     <div className="ship-details">
                         <div className="ship-details-header">
-                            <button onClick={handleBackToList} className="back-button">
-                                &larr; Back to Ships
-                            </button>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={handleBackToList}
+                                className="back-button flex items-center gap-2"
+                            >
+                                <Icon name="arrow-left" />
+                                Back to Ships
+                            </Button>
                             {selectedShip.isCompleted && (
                                 <span className="completion-badge">Completed!</span>
                             )}
@@ -602,13 +617,15 @@ function App() {
                                     <div className="requirement-header">
                                         <span className="item-name">{req.item}</span>
                                         <div className="quantity-controls">
-                                            <button
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="quantity-btn"
                                                 onClick={() => handleDecrement(selectedShip.id, index)}
                                                 aria-label="Decrease quantity"
                                             >
                                                 -
-                                            </button>
+                                            </Button>
                                             <input
                                                 type="number"
                                                 min="0"
@@ -619,13 +636,15 @@ function App() {
                                                 className="quantity-input"
                                                 aria-label={`${req.item} quantity`}
                                             />
-                                            <button
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="quantity-btn"
                                                 onClick={() => handleIncrement(selectedShip.id, index)}
                                                 aria-label="Increase quantity"
                                             >
                                                 +
-                                            </button>
+                                            </Button>
                                             <span className="required-quantity">/ {req.quantity}</span>
                                         </div>
                                     </div>
@@ -663,14 +682,13 @@ function App() {
                                     )}
                                     <div className="item-name-container">
                                         {hasProcessingMethod(req) && (
-                                            <button
-                                                type="button"
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="processing-btn"
-                                                title="Show Processing Requirements"
+                                                aria-label="Show Processing Requirements"
                                                 onClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
-                                            >
-                                                <i className="bi bi-hammer"></i>
-                                            </button>
+                                            ><Icon name="hammer" /></Button>
                                         )}
                                     </div>
                                 </div>

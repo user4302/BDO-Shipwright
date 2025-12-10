@@ -15,6 +15,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Icon from '../../atoms/Icon/Icon';
+import Button from '../../atoms/Button/Button';
 import './HamburgerMenu.css';
 
 /**
@@ -80,30 +81,34 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
 
     return (
         <div className={`hamburger-menu ${className}`} ref={menuRef}>
-            <button
-                className={`hamburger ${isOpen ? 'open' : ''}`}
+            <Button
+                variant="ghost"
+                size="sm"
                 onClick={toggleMenu}
                 aria-label="Menu"
+                className={`hamburger ${isOpen ? 'open' : ''}`}
             >
                 <span></span>
                 <span></span>
                 <span></span>
-            </button>
+            </Button>
 
             {isOpen && (
                 <div className="dropdown-menu">
                     {items.map((item, index) => (
-                        <button
+                        <Button
                             key={index}
-                            className={`menu-item ${item.danger ? 'danger' : ''}`}
+                            variant={item.danger ? 'danger' : 'ghost'}
+                            size="md"
+                            className={`menu-item ${item.danger ? 'danger' : ''} w-full justify-start`}
                             onClick={() => {
                                 item.onClick();
                                 setIsOpen(false);
                             }}
                         >
-                            {item.icon && <Icon name={item.icon} />}
+                            {item.icon && <Icon name={item.icon} className="menu-item-icon" />}
                             {item.label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             )}
