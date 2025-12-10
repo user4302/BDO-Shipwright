@@ -16,6 +16,7 @@
 
 import React from 'react';
 import { Ship } from '../../../types/ships';
+import { useShipContext } from '../../../context/ShipContext';
 import ShipHeader from '../../molecules/ShipHeader/ShipHeader';
 import RequirementItem from '../../molecules/RequirementItem/RequirementItem';
 import Card from '../../molecules/Card/Card';
@@ -31,9 +32,6 @@ interface ShipDetailsProps {
     /** Callback function when the back button is clicked */
     onBack?: () => void;
     /** Callback function when a requirement's quantity is incremented */
-    onIncrement?: (item: string) => void;
-    /** Callback function when a requirement's quantity is decremented */
-    onDecrement?: (item: string) => void;
     /** Whether to show action buttons for increment/decrement */
     showActions?: boolean;
     /** Additional CSS class names */
@@ -50,13 +48,22 @@ interface ShipDetailsProps {
  * @returns {JSX.Element} The rendered ship details component
  */
 const ShipDetails: React.FC<ShipDetailsProps> = ({
-    ship,
+    ship: initialShip,
     onBack,
-    onIncrement,
-    onDecrement,
     showActions = true,
-    className = '',
+    className = ''
 }) => {
+    // Get the latest ship data and handlers from context
+    const context = useShipContext();
+    if (!context) {
+        throw new Error('ShipDetails must be used within a ShipProvider');
+    }
+
+    const { ships } = context;
+
+    // Find the current ship in the context to ensure we have the latest data
+    const ship = ships.find(s => s.id === initialShip.id) || initialShip;
+
     // Sort requirements to show incomplete items first, then sort alphabetically
     const sortedRequirements = [...ship.requirements].sort((a, b) => {
         // Incomplete items first
@@ -66,6 +73,20 @@ const ShipDetails: React.FC<ShipDetailsProps> = ({
         // Then alphabetically
         return a.item.localeCompare(b.item);
     });
+
+    // Handle increment action - matches RequirementItem's expected signature
+    const handleIncrementClick = (itemName: string) => {
+        if (context.handleItemIncrement) {
+            context.handleItemIncrement(ship.id, itemName);
+        }
+    };
+
+    // Handle decrement action - matches RequirementItem's expected signature
+    const handleDecrementClick = (itemName: string) => {
+        if (context.handleItemDecrement) {
+            context.handleItemDecrement(ship.id, itemName);
+        }
+    };
 
     return (
         <div className={`ship-details ${className}`}>
@@ -82,8 +103,8 @@ const ShipDetails: React.FC<ShipDetailsProps> = ({
                         <RequirementItem
                             key={`${requirement.item}-${index}`}
                             requirement={requirement}
-                            onIncrement={onIncrement}
-                            onDecrement={onDecrement}
+                            onIncrement={showActions ? () => handleIncrementClick(requirement.item) : undefined}
+                            onDecrement={showActions ? () => handleDecrementClick(requirement.item) : undefined}
                             showActions={showActions}
                         />
                     ))}

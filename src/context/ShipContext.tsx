@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useCallback, useMemo } from 'react';
-import type { Ship } from '@/types/ships';
-import useShips from '@/hooks/useShips';
+import type { Ship } from '../types/ships';
+import useShips from '../hooks/useShips';
 
 /**
  * Represents the progress of a processing material
@@ -33,6 +33,7 @@ type ShipContextType = {
     quickViewShipId: number | null;
     selectedShip: Ship | null;
     setSelectedShip: (ship: Ship | null) => void;
+    setShips: React.Dispatch<React.SetStateAction<Ship[]>>;
     handleUpdateProgress: (shipId: number, materialIndex: number, collected: number) => void;
     handleIncrement: (shipId: number, materialIndex: number) => void;
     handleDecrement: (shipId: number, materialIndex: number) => void;
@@ -64,9 +65,9 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ships,
         loading,
         quickViewShipId,
-        setShips,
         setQuickViewShipId: setQuickViewShipIdFromHook,
         handleUpdateProgress,
+        setShips,
         updateShipRequirements
     } = useShips();
 
@@ -219,19 +220,20 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, [ships]);
 
     // Memoize the context value to prevent unnecessary re-renders
-    const value = useMemo(() => ({
+    const contextValue = React.useMemo(() => ({
         ships,
         loading,
         quickViewShipId,
         selectedShip,
         setSelectedShip,
+        setShips,
         handleUpdateProgress,
         handleIncrement,
         handleDecrement,
         handleItemIncrement,
         handleItemDecrement,
         handleManualInput,
-        setQuickViewShipId,
+        setQuickViewShipId: setQuickViewShipIdFromHook,
         onSaveProcessingProgress,
         getSavedProgress
     }), [
@@ -239,18 +241,20 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loading,
         quickViewShipId,
         selectedShip,
+        setShips,
         handleUpdateProgress,
         handleIncrement,
         handleDecrement,
         handleItemIncrement,
         handleItemDecrement,
         handleManualInput,
+        setQuickViewShipIdFromHook,
         onSaveProcessingProgress,
         getSavedProgress
     ]);
 
     return (
-        <ShipContext.Provider value={value}>
+        <ShipContext.Provider value={contextValue}>
             {children}
         </ShipContext.Provider>
     );

@@ -8,6 +8,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { ShipProvider } from './context/ShipContext';
 
 // Get the root DOM element where the React app will be mounted
 const rootElement = document.getElementById('root');
@@ -19,8 +20,11 @@ if (!rootElement) {
 
 // Create a root React container and render the application
 // Uses StrictMode for highlighting potential problems in the application
-createRoot(rootElement).render(
+const root = createRoot(rootElement);
+root.render(
   <StrictMode>
-    <App />
+    <ShipProvider>
+      <App />
+    </ShipProvider>
   </StrictMode>
 );

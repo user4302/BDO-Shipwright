@@ -1,7 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
 import { Modal } from "../../atoms/Modal/Modal";
-import { Ship } from '@/types/ships';
+import { Ship } from '../../../types/ships';
+import { useShipContext } from '../../../context/ShipContext';
 import Button from '../../atoms/Button/Button';
+import ShipContext from '../../../context/ShipContext';
 import './QuickViewModal.css';
 
 /**
@@ -33,8 +35,6 @@ interface QuickViewModalProps {
     onClose: () => void;
     ships: Ship[];
     onSelectShip: (shipId: number) => void;
-    onIncrement: (shipId: number, itemName: string) => void;
-    onDecrement: (shipId: number, itemName: string) => void;
     currentQuickViewShipId?: number | null;
     trackedShips?: TrackedShip[];
 }
@@ -50,7 +50,6 @@ interface QuickViewModalProps {
  *   onClose={() => setIsModalOpen(false)}
  *   ships={shipsList}
  *   onSelectShip={handleShipSelect}
- *   onIncrement={handleIncrement}
  *   onDecrement={handleDecrement}
  *   currentQuickViewShipId={selectedShipId}
  *   trackedShips={trackedShips}
@@ -65,11 +64,16 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
     onClose,
     ships,
     onSelectShip,
-    onIncrement,
-    onDecrement,
     currentQuickViewShipId = null,
     trackedShips = []
 }) => {
+    const context = useContext(ShipContext);
+
+    if (!context) {
+        throw new Error('useContext(ShipContext) must be used within a ShipProvider');
+    }
+
+    const { handleItemIncrement, handleItemDecrement } = useShipContext();
     // Track the currently selected ship ID in local state
     const [selectedShipId, setSelectedShipId] = useState<number | null>(currentQuickViewShipId);
 
@@ -194,7 +198,7 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                                     className="quantity-btn"
                                                     onClick={(e: React.MouseEvent) => {
                                                         e.stopPropagation();
-                                                        onDecrement(selectedShip.id, req.item);
+                                                        handleItemDecrement(selectedShip.id, req.item);
                                                     }}
                                                     disabled={!req.collected}
                                                     type="button"
@@ -208,7 +212,7 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                                     className="quantity-btn"
                                                     onClick={(e: React.MouseEvent) => {
                                                         e.stopPropagation();
-                                                        onIncrement(selectedShip.id, req.item);
+                                                        handleItemIncrement(selectedShip.id, req.item);
                                                     }}
                                                     type="button"
                                                     aria-label={`Increase ${req.item} count`}

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.7] - 2025-12-11
+
+### Fixed
+- Fixed real-time updates in ShipDetails component
+- Resolved TypeScript errors in ShipContext and related components
+- Improved type safety and removed unused code
+- Moved ship management logic to a custom hook
+- Fixed issue with ship details not updating without page refresh
+
 ## [0.13.6] - 2025-12-11
 
 ### Documentation

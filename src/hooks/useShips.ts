@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
-import type { Ship, TrackedData } from '@/types/ships';
-import { APP_CONFIG } from '@/lib/constants';
+import type { Ship, TrackedData } from '../types/ships';
+import { APP_CONFIG } from '../lib/constants';
 import shipsData from '../data/ships.json';
 
 // Destructure configuration constants
@@ -19,6 +19,7 @@ const { STORAGE_KEY, DATA_SCHEMA_VERSION } = APP_CONFIG;
  *   - setQuickViewShipId: Function to set the quick view ship ID
  *   - handleUpdateProgress: Function to update progress of a ship's material
  *   - updateShipRequirements: Function to update requirements for a specific ship
+ *   - initializeShips: Function to initialize ships with default values
  */
 export const useShips = () => {
     // State for storing the list of ships and their progress
@@ -122,17 +123,26 @@ export const useShips = () => {
     useEffect(() => {
         // Only save if we have ships data to prevent saving empty state
         if (ships.length > 0) {
-            saveToLocalStorage(ships);
+            // Use a deep comparison to prevent unnecessary saves
+            const shouldSave = JSON.stringify(ships) !== JSON.stringify(loadFromLocalStorage() || []);
+            if (shouldSave) {
+                saveToLocalStorage(ships);
+            }
         }
-    }, [ships, saveToLocalStorage]);
+    }, [ships, saveToLocalStorage, loadFromLocalStorage]);
 
     /**
      * Updates the collected quantity for a specific material requirement of a ship.
      */
     const updateShipRequirements = useCallback((ship: Ship, materialIndex: number, collected: number): Ship => {
         const updatedRequirements = [...ship.requirements];
-        const requirement = updatedRequirements[materialIndex];
+        const requirement = { ...updatedRequirements[materialIndex] }; // Create a new requirement object
         const newCollected = Math.max(0, Math.min(requirement.quantity, isNaN(collected) ? 0 : collected));
+
+        // Only update if the value has changed
+        if (requirement.collected === newCollected) {
+            return ship;
+        }
 
         updatedRequirements[materialIndex] = {
             ...requirement,
@@ -143,10 +153,11 @@ export const useShips = () => {
             req => (req.collected || 0) >= req.quantity
         );
 
+        // Only return a new ship object if something actually changed
         return {
             ...ship,
             requirements: updatedRequirements,
-            isCompleted
+            isCompleted: ship.isCompleted !== isCompleted ? isCompleted : ship.isCompleted
         };
     }, []);
 
@@ -154,15 +165,38 @@ export const useShips = () => {
      * Handles progress updates for ship materials.
      */
     const handleUpdateProgress = useCallback((shipId: number, materialIndex: number, collected: number) => {
-        setShips(prevShips =>
-            prevShips.map(ship => {
+        setShips(prevShips => {
+            return prevShips.map(ship => {
                 if (ship.id === shipId) {
-                    return updateShipRequirements(ship, materialIndex, collected);
+                    const updatedRequirements = [...ship.requirements];
+                    const requirement = { ...updatedRequirements[materialIndex] };
+
+                    // Only update if the value has changed
+                    if (requirement.collected === collected) {
+                        return ship; // No change needed
+                    }
+
+                    updatedRequirements[materialIndex] = {
+                        ...requirement,
+                        collected: collected
+                    };
+
+                    // Check if all requirements are completed
+                    const isCompleted = updatedRequirements.every(
+                        req => (req.collected || 0) >= req.quantity
+                    );
+
+                    // Return a new ship object with updated requirements
+                    return {
+                        ...ship,
+                        requirements: updatedRequirements,
+                        isCompleted: isCompleted
+                    };
                 }
-                return ship;
-            })
-        );
-    }, [updateShipRequirements]);
+                return ship; // Return unchanged ship
+            });
+        });
+    }, []);
 
     // Expose the state and methods to components that use this hook
     return {
@@ -172,7 +206,8 @@ export const useShips = () => {
         setShips,                // Function to update the ships array
         setQuickViewShipId,      // Function to set which ship is in quick view
         handleUpdateProgress,    // Handler for material progress updates
-        updateShipRequirements   // Function to update ship requirements
+        updateShipRequirements,  // Function to update ship requirements
+        initializeShips          // Function to initialize ships with default values
     };
 };
 
