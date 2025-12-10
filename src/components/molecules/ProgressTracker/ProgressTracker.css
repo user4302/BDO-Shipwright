@@ -1,0 +1,68 @@
+/* Main container for the progress tracker component */
+.progress-tracker {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Container for the progress bar and stats in default view */
+.progress-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Wrapper for the main progress bar to ensure full width */
+.progress-main {
+    width: 100%;
+}
+
+/* Container for the statistics below the progress bar */
+.progress-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.75rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+}
+
+/* Individual statistic item (e.g., Complete/Remaining) */
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary, #a0a0a0);
+    font-size: 0.9rem;
+}
+
+/* Style for icons within stat items */
+.stat-item i {
+    color: var(--accent-color, #3498db);
+}
+
+/* Compact mode styles - horizontal layout */
+.progress-tracker.compact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Progress bar container in compact mode */
+.compact-progress {
+    flex: 1;
+}
+
+/* Stats container in compact mode */
+.compact-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary, #a0a0a0);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Checkmark icon in compact stats */
+.compact-stats i {
+    color: var(--success-color, #2ecc71);
+}

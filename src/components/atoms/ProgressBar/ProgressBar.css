@@ -1,0 +1,53 @@
+/**
+ * @fileoverview CSS styles for the ProgressBar component
+ * @description Contains styling for the progress bar container, track, fill, and text overlay.
+ * Includes smooth transitions and proper layering for text visibility.
+ */
+
+/* Main progress bar container */
+.progress-bar {
+    width: 100%;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Track container - provides background and inset shadow */
+.progress-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Progress fill - shows actual progress with smooth animation */
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+    /* Allows text to be clickable */
+}
+
+/* Text overlay - displays progress information */
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: 0.8rem;
+    z-index: 2;
+    pointer-events: none;
+    /* Prevents text from interfering with clicks */
+    white-space: nowrap;
+    /* Prevents text wrapping */
+}

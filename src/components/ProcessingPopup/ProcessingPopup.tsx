@@ -1,7 +1,28 @@
+/**
+ * ProcessingPopup Component
+ * 
+ * A modal component that displays processing/crafting requirements for ship materials.
+ * Allows users to track their progress in collecting/processing materials.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {boolean} props.isOpen - Whether the popup is open
+ * @param {() => void} props.onClose - Callback to close the popup
+ * @param {string} props.itemName - Name of the item being processed
+ * @param {number} props.requiredQuantity - Total quantity needed of the item
+ * @param {ProcessingMaterial[]} props.materials - Array of materials needed
+ * @param {(itemName: string, materials: ProcessingMaterialProgress[]) => void} props.onSaveProgress - Callback when progress is saved
+ * @param {(itemName: string, materialName: string) => number} props.getSavedProgress - Function to get saved progress
+ * @returns {JSX.Element} The rendered processing popup
+ */
+
 import React, { useState, useEffect } from 'react';
 import './ProcessingPopup.css';
 import { ProcessingMaterialProgress } from '@/types/ships';
 
+/**
+ * Represents a material needed for processing/crafting
+ */
 export interface ProcessingMaterial {
     name: string;
     quantity: number;
@@ -11,13 +32,23 @@ export interface ProcessingMaterial {
     notes?: string;
 }
 
+/**
+ * Props for the ProcessingPopup component
+ */
 interface ProcessingPopupProps {
+    /** Whether the popup is currently open */
     isOpen: boolean;
+    /** Callback to close the popup */
     onClose: () => void;
+    /** Name of the item being processed */
     itemName: string;
+    /** Total quantity of the item needed */
     requiredQuantity: number;
+    /** Array of materials required for processing */
     materials: ProcessingMaterial[];
+    /** Callback when progress is saved */
     onSaveProgress: (itemName: string, materials: ProcessingMaterialProgress[]) => void;
+    /** Function to retrieve saved progress */
     getSavedProgress: (itemName: string, materialName: string) => number;
 }
 
@@ -30,8 +61,12 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
     onSaveProgress,
     getSavedProgress
 }) => {
+    // Local state for tracking material quantities
     const [materials, setMaterials] = useState<ProcessingMaterial[]>([]);
 
+    /**
+     * Initialize materials with saved progress when the popup opens
+     */
     useEffect(() => {
         if (isOpen && initialMaterials && initialMaterials.length > 0) {
             // Initialize materials with saved progress or 0
@@ -44,6 +79,11 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
         }
     }, [isOpen, itemName, initialMaterials, getSavedProgress]);
 
+    /**
+     * Updates the collected quantity for a material and saves progress
+     * @param {number} index - Index of the material in the materials array
+     * @param {number} newValue - New collected quantity
+     */
     const updateCollected = (index: number, newValue: number) => {
         setMaterials(prevMaterials => {
             const updated = [...prevMaterials];
@@ -64,19 +104,36 @@ const ProcessingPopup: React.FC<ProcessingPopupProps> = ({
         });
     };
 
+    /**
+     * Handles incrementing the collected quantity of a material
+     * @param {number} index - Index of the material to update
+     */
     const handleIncrement = (index: number) => {
         updateCollected(index, (materials[index].collected || 0) + 1);
     };
 
+    /**
+     * Handles decrementing the collected quantity of a material
+     * @param {number} index - Index of the material to update
+     */
     const handleDecrement = (index: number) => {
         updateCollected(index, Math.max(0, (materials[index].collected || 0) - 1));
     };
 
+    /**
+     * Handles manual input of collected quantity
+     * @param {number} index - Index of the material to update
+     * @param {string} value - New value as string (will be parsed to number)
+     */
     const handleManualInput = (index: number, value: string) => {
         const numValue = parseInt(value, 10) || 0;
         updateCollected(index, numValue);
     };
 
+    /**
+     * Prevents the mouse wheel from changing input values
+     * @param {React.WheelEvent} e - The wheel event
+     */
     const preventWheel = (e: React.WheelEvent) => {
         (e.target as HTMLInputElement).blur();
     };

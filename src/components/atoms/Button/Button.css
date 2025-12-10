@@ -1,0 +1,83 @@
+/**
+ * @fileoverview CSS styles for the Button component
+ * @description Contains all styling rules for different button variants, sizes, and states.
+ * Includes hover effects, active states, and disabled styling.
+ */
+
+/* Base button styles */
+.btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Hover state for non-disabled buttons */
+.btn:hover:not(.btn-disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Active state for non-disabled buttons */
+.btn:active:not(.btn-disabled) {
+    transform: translateY(0);
+}
+
+/* Primary variant - main action button */
+.btn-primary {
+    background: var(--accent-color, #3498db);
+    border-color: var(--accent-color, #3498db);
+}
+
+.btn-primary:hover:not(.btn-disabled) {
+    background: #2980b9;
+    border-color: #2980b9;
+}
+
+/* Secondary variant - less prominent button */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Danger variant - destructive actions */
+.btn-danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.btn-danger:hover:not(.btn-disabled) {
+    background-color: rgba(231, 76, 60, 0.3);
+}
+
+/* Size variants */
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+.btn-medium {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+}
+
+.btn-large {
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+}
+
+/* Disabled state */
+.btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

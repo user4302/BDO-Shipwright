@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.12.11] - 2025-12-10
+
+### Added
+- Implemented atomic design architecture with components organized into atoms, molecules, and organisms
+- Added React Context API with useReducer for centralized state management
+- Created custom hooks (useShipTracking, useLocalStorage) for better logic separation
+- Introduced service layer for API and storage operations
+- Added comprehensive TypeScript types and interfaces
+- Implemented error boundaries and loading states
+- Added JSDoc comments and inline documentation
+
+### Changed
+- Refactored component structure for better reusability and maintainability
+- Improved state management with Redux-like patterns using Context API
+- Enhanced type safety throughout the application
+- Updated build configuration for better performance
+- Improved error handling and data validation
+- Updated all version references to 0.12.11
+
 ## [0.12.10] - 2025-12-10
 
 ### Fixed
