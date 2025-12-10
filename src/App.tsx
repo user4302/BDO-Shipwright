@@ -9,7 +9,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
-import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
+import ProcessingModal from './components/organisms/ProcessingModal/ProcessingModal';
 import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
@@ -17,7 +17,7 @@ import shipsData from './data/ships.json';
 // Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.13.0';
+const APP_VERSION = '0.13.1';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {
@@ -679,7 +679,7 @@ function App() {
                     </div>
                 )}
             </main>
-            <ProcessingPopup
+            <ProcessingModal
                 isOpen={popupData.isOpen}
                 onClose={() => setPopupData(prev => ({ ...prev, isOpen: false }))}
                 itemName={popupData.itemName}

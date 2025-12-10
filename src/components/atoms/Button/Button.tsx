@@ -22,9 +22,9 @@ interface ButtonProps {
     /** Click handler function */
     onClick?: () => void;
     /** Visual style variant of the button */
-    variant?: 'primary' | 'secondary' | 'danger';
+    variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'link' | 'icon';
     /** Size variant of the button */
-    size?: 'small' | 'medium' | 'large';
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     /** Whether the button is disabled */
     disabled?: boolean;
     /** HTML button type attribute */
@@ -50,8 +50,8 @@ const Button: React.FC<ButtonProps> = ({
     // Build CSS class names dynamically based on props
     const classes = [
         'btn',
-        `btn-${variant}`,
-        `btn-${size}`,
+        variant && `btn-${variant}`,
+        size && `btn-${size}`,
         disabled && 'btn-disabled',
         className,
     ].filter(Boolean).join(' ');

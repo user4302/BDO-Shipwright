@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.13.1] - 2025-12-10
+
+### Refactor
+- Migrated ProcessingPopup to new ProcessingModal component using atomic design principles
+- Integrated with base Modal component for consistent UI/UX
+- Enhanced Button component with new variants (ghost, link, icon) and sizes (xs, sm, md, lg, xl)
+- Updated all related imports to use relative paths for better portability
+
+### UI/UX
+- Improved modal styling and animations
+- Added better visual feedback for quantity controls
+- Enhanced responsive design for mobile devices
+- Added processing notes to guide users about material quantities
+
+### Code Quality
+- Added comprehensive TypeScript types for all components
+- Improved code organization and reusability
+- Added proper error handling and input validation
+- Updated documentation and comments
+
 ## [0.13.0] - 2025-12-10
 
 ### Version Update

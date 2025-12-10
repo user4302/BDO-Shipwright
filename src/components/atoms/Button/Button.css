@@ -12,72 +12,144 @@
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
-    font-size: 0.9rem;
     color: white;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    white-space: nowrap;
 }
 
-/* Hover state for non-disabled buttons */
-.btn:hover:not(.btn-disabled) {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
+/* Sizes */
+.btn-xs {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
 }
 
-/* Active state for non-disabled buttons */
-.btn:active:not(.btn-disabled) {
-    transform: translateY(0);
+.btn-sm {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
 }
 
-/* Primary variant - main action button */
+.btn-md {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.btn-lg {
+    font-size: 1.125rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.btn-xl {
+    font-size: 1.25rem;
+    padding: 1rem 2rem;
+}
+
+/* Variants */
 .btn-primary {
-    background: var(--accent-color, #3498db);
-    border-color: var(--accent-color, #3498db);
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
 }
 
 .btn-primary:hover:not(.btn-disabled) {
-    background: #2980b9;
-    border-color: #2980b9;
+    background-color: #2563eb;
+    border-color: #2563eb;
 }
 
-/* Secondary variant - less prominent button */
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
+    background-color: #6b7280;
+    border-color: #6b7280;
+    color: white;
 }
 
-/* Danger variant - destructive actions */
+.btn-secondary:hover:not(.btn-disabled) {
+    background-color: #4b5563;
+    border-color: #4b5563;
+}
+
 .btn-danger {
-    background-color: rgba(231, 76, 60, 0.2);
-    border-color: #e74c3c;
-    color: #e74c3c;
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: white;
 }
 
 .btn-danger:hover:not(.btn-disabled) {
-    background-color: rgba(231, 76, 60, 0.3);
+    background-color: #dc2626;
+    border-color: #dc2626;
 }
 
-/* Size variants */
-.btn-small {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
+.btn-ghost {
+    background-color: transparent;
+    border-color: transparent;
 }
 
-.btn-medium {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
+.btn-ghost:hover:not(.btn-disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
-.btn-large {
-    padding: 0.8rem 1.6rem;
-    font-size: 1rem;
+.btn-link {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.btn-link:hover:not(.btn-disabled) {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.btn-icon {
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover state for non-disabled buttons */
+.btn:not(.btn-link):hover:not(.btn-disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Active state for non-disabled buttons */
+.btn:not(.btn-link):active:not(.btn-disabled) {
+    transform: translateY(0);
 }
 
 /* Disabled state */
-.btn-disabled {
-    opacity: 0.5;
+.btn-disabled,
+.btn:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
+    transform: none !important;
     pointer-events: none;
+}
+
+/* Close button specific styles */
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    padding: 0.25rem;
+    line-height: 1;
+    color: currentColor;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.btn-close:hover {
+    opacity: 1;
 }

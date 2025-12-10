@@ -1,5 +1,6 @@
 // src/components/ui/Modal/Modal.tsx
 import React from 'react';
+import Button from '../../atoms/Button';
 import './Modal.css';
 
 interface ModalProps {
@@ -32,13 +33,15 @@ export const Modal: React.FC<ModalProps> = ({
             <div className={`modal-content ${size}`}>
                 <div className="modal-header">
                     <h3 className="modal-title">{title}</h3>
-                    <button
-                        className="modal-close-button"
+                    <Button
+                        variant="ghost"
+                        size="sm"
                         onClick={onClose}
                         aria-label="Close"
+                        className="modal-close-button"
                     >
-                        <span className="close-icon">×</span>
-                    </button>
+                        ×
+                    </Button>
                 </div>
                 <div className="modal-body">
                     {children}
