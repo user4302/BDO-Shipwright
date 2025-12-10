@@ -19,7 +19,7 @@ import shipsData from './data/ships.json';
 // Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.13.3';
+const APP_VERSION = '0.13.4';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {
@@ -28,8 +28,8 @@ function App() {
     const [selectedShip, setSelectedShip] = useState<Ship | null>(null); // Currently selected ship
     const [loading, setLoading] = useState(true); // Loading state for initial data fetch
     const [isMenuOpen, setIsMenuOpen] = useState(false); // Mobile menu visibility
-    const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false); // Goal ship popup visibility
-    const [goalShipId, setGoalShipId] = useState<number | null>(null); // ID of the goal ship
+    const [isQuickViewPopupOpen, setIsQuickViewPopupOpen] = useState(false); // quick view popup visibility
+    const [quickViewShipId, setQuickViewShipId] = useState<number | null>(null); // ID of the ship in quick view
     const menuRef = useRef<HTMLDivElement>(null); // Reference to the menu element for click outside handling
 
     // State for the processing popup
@@ -65,13 +65,13 @@ function App() {
                         processingProgress: req.processingProgress
                     }))
                 })),
-                goalShipId: goalShipId || undefined
+                quickViewShipId: quickViewShipId || undefined
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(trackedData));
         } catch (error) {
             console.error('Error saving to local storage:', error);
         }
-    }, [goalShipId]);
+    }, [quickViewShipId]);
 
     /**
      * Loads ship data from local storage.
@@ -86,8 +86,8 @@ function App() {
 
             if (parsed.version === DATA_SCHEMA_VERSION && parsed.ships) {
                 const trackedData = parsed as TrackedData;
-                if (trackedData.goalShipId !== undefined) {
-                    setGoalShipId(trackedData.goalShipId);
+                if (trackedData.quickViewShipId !== undefined) {
+                    setQuickViewShipId(trackedData.quickViewShipId);
                 }
 
                 return (shipsData as Ship[]).map(ship => {
@@ -523,8 +523,8 @@ function App() {
                         <Button
                             variant="ghost"
                             size="sm"  // or "xs" for extra small
-                            onClick={() => setIsGoalPopupOpen(true)}
-                            aria-label="Set Goal Ship"
+                            onClick={() => setIsQuickViewPopupOpen(true)}
+                            aria-label="Set Quick View"
                         >
                             <Icon name="star" />
                         </Button>
@@ -707,13 +707,13 @@ function App() {
                 getSavedProgress={getSavedProgress}
             />
             <QuickViewModal
-                isOpen={isGoalPopupOpen}
-                onClose={() => setIsGoalPopupOpen(false)}
+                isOpen={isQuickViewPopupOpen}
+                onClose={() => setIsQuickViewPopupOpen(false)}
                 ships={ships}
-                onSelectShip={(shipId) => setGoalShipId(shipId)}
+                onSelectShip={(shipId) => setQuickViewShipId(shipId)}
                 onIncrement={handleItemIncrement}
                 onDecrement={handleItemDecrement}
-                currentGoalShipId={goalShipId}
+                currentQuickViewShipId={quickViewShipId}
                 trackedShips={ships.map(ship => ({
                     id: ship.id,
                     requirements: ship.requirements.map(req => ({

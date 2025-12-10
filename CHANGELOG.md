@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.13.4] - 2025-12-11
+
+### Refactor
+- Renamed `goal-*` CSS classes to `quick-view-*` for better clarity and consistency
+- Updated related component props and state variables to match new naming convention
+- Moved from `goalShipId` to `quickViewShipId` in state management
+
+### Added
+- New `ShipContext` for centralized state management
+- Custom `useShips` hook for ship-related logic
+- `ProcessingManager` component for handling material processing
+- Processing progress tracking for ship materials
+
+### Changed
+- Improved state management architecture
+- Enhanced type safety across components
+- Updated data persistence layer
+
+### Fixed
+- State management issues in quick view modal
+- TypeScript type definitions
+- Error handling for local storage operations
+
 ## [0.13.3] - 2025-12-10
 
 ### Fixed

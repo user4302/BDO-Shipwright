@@ -93,13 +93,13 @@
     border-bottom: 1px solid var(--border-color);
 }
 
-.goal-requirements-list {
+.quick-view-requirements-list {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
 
-.goal-requirement-item {
+.quick-view-requirement-item {
     background-color: var(--card-bg);
     border-radius: 6px;
     padding: 1rem;
@@ -107,11 +107,11 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.goal-requirement-item.completed {
+.quick-view-requirement-item.completed {
     opacity: 0.8;
 }
 
-.goal-requirement-name {
+.quick-view-requirement-name {
     font-weight: 500;
     margin-bottom: 0.5rem;
     color: var(--text-primary);
@@ -122,13 +122,13 @@
     font-size: 0.9em;
 }
 
-.goal-requirement-progress {
+.quick-view-requirement-progress {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.goal-progress-bar {
+.quick-view-progress-bar {
     height: 1.5rem;
     background-color: var(--progress-bg);
     border-radius: 0.75rem;
@@ -137,14 +137,14 @@
     border: 1px solid var(--border-color);
 }
 
-.goal-progress-fill {
+.quick-view-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, #3498db, #3a7bd5);
     border-radius: 0.75rem 0 0 0.75rem;
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-.goal-progress-text {
+.quick-view-progress-text {
     position: absolute;
     top: 50%;
     left: 0;
@@ -158,7 +158,7 @@
     pointer-events: none;
 }
 
-.goal-requirement-actions {
+.quick-view-requirement-actions {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
@@ -195,11 +195,11 @@
         padding: 0.75rem;
     }
 
-    .goal-requirement-item {
+    .quick-view-requirement-item {
         padding: 0.75rem;
     }
 
-    .goal-requirement-actions {
+    .quick-view-requirement-actions {
         flex-direction: row;
         justify-content: flex-end;
     }

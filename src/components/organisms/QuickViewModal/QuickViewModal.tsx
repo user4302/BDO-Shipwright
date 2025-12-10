@@ -19,7 +19,7 @@ interface QuickViewModalProps {
     onSelectShip: (shipId: number) => void;
     onIncrement: (shipId: number, itemName: string) => void;
     onDecrement: (shipId: number, itemName: string) => void;
-    currentGoalShipId?: number | null;
+    currentQuickViewShipId?: number | null;
     trackedShips?: TrackedShip[];
 }
 
@@ -30,10 +30,10 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
     onSelectShip,
     onIncrement,
     onDecrement,
-    currentGoalShipId = null,
+    currentQuickViewShipId = null,
     trackedShips = []
 }) => {
-    const [selectedShipId, setSelectedShipId] = useState<number | null>(currentGoalShipId);
+    const [selectedShipId, setSelectedShipId] = useState<number | null>(currentQuickViewShipId);
 
     const selectedShip = useMemo(() =>
         ships.find(ship => ship.id === selectedShipId) || null,
@@ -71,7 +71,7 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                 {selectedShip && (
                     <div className="ship-requirements-preview">
                         <h4>Requirements for {selectedShip.ship_name}</h4>
-                        <div className="goal-requirements-list">
+                        <div className="quick-view-requirements-list">
                             {selectedShip.requirements
                                 .map(req => {
                                     const trackedShip = trackedShips.find(s => s.id === selectedShip.id);
@@ -99,23 +99,23 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({
                                 .map((req, idx) => (
                                     <div
                                         key={idx}
-                                        className={`goal-requirement-item ${req.isComplete ? 'completed' : ''}`}
+                                        className={`quick-view-requirement-item ${req.isComplete ? 'completed' : ''}`}
                                     >
-                                        <div className="goal-requirement-name">
+                                        <div className="quick-view-requirement-name">
                                             {req.item} <span className="text-muted">× {req.quantity}</span>
                                         </div>
-                                        <div className="goal-requirement-progress">
-                                            <div className="goal-progress-bar">
+                                        <div className="quick-view-requirement-progress">
+                                            <div className="quick-view-progress-bar">
                                                 <div
-                                                    className="goal-progress-fill"
+                                                    className="quick-view-progress-fill"
                                                     style={{
                                                         width: `${req.progress}%`,
                                                         backgroundColor: req.isComplete ? '#2ecc71' : '#3498db'
                                                     }}
                                                 />
-                                                <span className="goal-progress-text">{req.progressText}</span>
+                                                <span className="quick-view-progress-text">{req.progressText}</span>
                                             </div>
-                                            <div className="goal-requirement-actions">
+                                            <div className="quick-view-requirement-actions">
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"

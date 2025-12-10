@@ -40,7 +40,7 @@ export interface TrackedData {
     version: string;
     lastUpdated: string;
     ships: TrackedShip[];
-    goalShipId?: number;
+    quickViewShipId?: number;
 }
 
 export interface ShipListProps {
