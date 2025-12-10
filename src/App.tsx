@@ -8,7 +8,7 @@
  */
 import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
-import ShipList from './components/ShipList/ShipList';
+import ShipList from './components/organisms/ShipList';
 import ProcessingModal from './components/organisms/ProcessingModal/ProcessingModal';
 import QuickViewModal from './components/organisms/QuickViewModal/QuickViewModal';
 import Button from './components/atoms/Button/Button';
@@ -19,7 +19,7 @@ import shipsData from './data/ships.json';
 // Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.13.4';
+const APP_VERSION = '0.13.5';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {

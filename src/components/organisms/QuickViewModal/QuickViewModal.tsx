@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Modal } from "../../ui/Modal/Modal";
+import { Modal } from "../../atoms/Modal/Modal";
 import { Ship } from '@/types/ships';
 import Button from '../../atoms/Button/Button';
 import './QuickViewModal.css';

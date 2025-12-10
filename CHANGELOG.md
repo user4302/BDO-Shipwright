@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.5] - 2025-12-11
+
+### Refactor
+- Moved `ProcessingManager` to the organisms directory
+- Moved `ShipList` to the organisms directory
+- Moved `Modal` from `ui/` to `atoms/Modal/`
+- Moved `useProcessingManager` hook to `src/hooks/`
+- Moved types to `src/types/processing.ts`
+- Removed old and unused component files
+- Updated all imports to use the new paths
+- Improved project structure following atomic design principles
+
 ## [0.13.4] - 2025-12-11
 
 ### Refactor

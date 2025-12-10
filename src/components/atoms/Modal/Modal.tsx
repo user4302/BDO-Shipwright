@@ -1,6 +1,5 @@
-// src/components/ui/Modal/Modal.tsx
 import React from 'react';
-import Button from '../../atoms/Button';
+import Button from '../Button/Button';
 import './Modal.css';
 
 interface ModalProps {

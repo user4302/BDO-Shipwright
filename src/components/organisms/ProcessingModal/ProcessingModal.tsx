@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import Modal from '../../ui/Modal/Modal';
+import Modal from '../../atoms/Modal/Modal';
 import Button from '../../atoms/Button';
 // Define the progress type locally since it's not exported from ships
 type ProcessingMaterialProgress = {
