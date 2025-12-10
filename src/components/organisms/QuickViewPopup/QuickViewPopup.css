@@ -1,0 +1,96 @@
+/**
+ * @fileoverview Styles for the QuickViewPopup component
+ * @description Contains styles for the quick view modal that appears when viewing
+ * ship requirements in a popup. Features responsive design, smooth transitions,
+ * and accessibility considerations. The modal is centered on screen with a
+ * semi-transparent overlay and can be closed via the close button or by clicking outside.
+ * @component QuickViewPopup
+ */
+
+/* Full-screen overlay that dims the background and centers the popup */
+.quick-view-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.quick-view-popup {
+    max-width: 600px;
+    max-height: 90vh;
+    width: 100%;
+    overflow-y: auto;
+    position: relative;
+    margin: 0;
+}
+
+/* Close button positioned in the top-right corner */
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+/* Hover effect for the close button */
+.close-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Main content area of the popup */
+.quick-view-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 1rem;
+}
+
+/* Section heading for requirements */
+.requirements-section h4 {
+    margin: 0 0 1rem 0;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* Grid layout for the list of requirements */
+.requirements-list {
+    display: grid;
+    gap: 1rem;
+}
+
+/* 
+ * Responsive Design Adjustments
+ * Optimizes layout for mobile devices and smaller screens
+ */
+@media (max-width: 768px) {
+    .quick-view-popup {
+        margin: 0.5rem;
+        max-height: 95vh;
+    }
+
+    .quick-view-popup-overlay {
+        padding: 0.5rem;
+    }
+}

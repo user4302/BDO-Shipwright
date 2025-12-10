@@ -1,0 +1,47 @@
+/**
+ * @fileoverview CSS styles for the Card component
+ * @description Contains styling for the card container with hover effects,
+ * padding variants, and interactive states. Provides consistent card appearance.
+ */
+
+/* Base card styles - background, border, and basic appearance */
+.card {
+    background: var(--card-bg, rgba(30, 35, 42, 0.7));
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+}
+
+/* Hoverable cards - show elevation and border highlight on hover */
+.card-hoverable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Clickable cards - show pointer cursor and active state */
+.card-clickable {
+    cursor: pointer;
+}
+
+.card-clickable:active {
+    transform: translateY(0);
+}
+
+/* Padding variants - control internal spacing */
+.card-none {
+    padding: 0;
+}
+
+.card-small {
+    padding: 0.5rem;
+}
+
+.card-medium {
+    padding: 1rem;
+}
+
+.card-large {
+    padding: 1.5rem;
+}

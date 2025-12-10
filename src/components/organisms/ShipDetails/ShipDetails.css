@@ -1,0 +1,52 @@
+/**
+ * @fileoverview Styles for the ShipDetails component
+ * @description Contains styles for the detailed ship view, including requirements
+ * and progress tracking. Features a card-based layout with glassmorphism effect,
+ * responsive design, and interactive elements. The component displays ship
+ * information and material requirements in a clean, organized manner.
+ * @component ShipDetails
+ */
+
+/* Main container for the ship details view */
+.ship-details {
+    background: var(--card-bg, rgba(30, 35, 42, 0.7));
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* Card container for the requirements section */
+.requirements-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section heading for requirements */
+.requirements-card h3 {
+    margin: 0 0 1rem 0;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* Grid layout for the list of requirements */
+.requirements-list {
+    display: grid;
+    gap: 1rem;
+    flex: 1;
+    margin: 0;
+}

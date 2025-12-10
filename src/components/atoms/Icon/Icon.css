@@ -1,0 +1,47 @@
+/**
+ * @fileoverview CSS styles for the Icon component
+ * @description Contains styling for icon sizes and interactive states.
+ * Provides consistent sizing and hover effects for all icons.
+ */
+
+/* Base icon container - ensures proper alignment */
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Small icon variant - 16px */
+.icon-small {
+    font-size: 0.8rem;
+    width: 16px;
+    height: 16px;
+}
+
+/* Medium icon variant - 24px (default) */
+.icon-medium {
+    font-size: 1.2rem;
+    width: 24px;
+    height: 24px;
+}
+
+/* Large icon variant - 32px */
+.icon-large {
+    font-size: 1.5rem;
+    width: 32px;
+    height: 32px;
+}
+
+/* Clickable icons - show pointer cursor and hover effects */
+.icon-clickable {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-clickable:hover {
+    transform: scale(1.1);
+}
+
+.icon-clickable:active {
+    transform: scale(0.95);
+}

@@ -1,0 +1,70 @@
+/* Base styles for requirement item card */
+.requirement-item {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+/* Hover effect for requirement item */
+.requirement-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Styles for completed requirement items */
+.requirement-item.completed {
+    opacity: 0.8;
+    border-color: rgba(46, 204, 113, 0.3);
+}
+
+/* Header section containing item name and quantity controls */
+.requirement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+/* Container for the item name and related elements */
+.item-name-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+/* Style for the requirement item name */
+.item-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+}
+
+/* Badge indicating completion status */
+.completion-badge {
+    background: var(--success-color, #2ecc71);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Container for quantity adjustment controls */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Style for the quantity display text */
+.quantity-display {
+    color: white;
+    font-weight: 500;
+    min-width: 2rem;
+    text-align: center;
+}

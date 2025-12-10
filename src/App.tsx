@@ -1,31 +1,44 @@
+/**
+ * Main application component for the BDO Ship Building Tracker.
+ * This component manages the application state, data persistence, and renders the UI.
+ * It handles ship tracking, progress management, and user interactions.
+ * 
+ * @component
+ * @returns {JSX.Element} The rendered application
+ */
 import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
-import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
-import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
+import ProcessingModal from './components/organisms/ProcessingModal/ProcessingModal';
+import QuickViewModal from './components/organisms/QuickViewModal/QuickViewModal';
+import Button from './components/atoms/Button/Button';
+import Icon from './components/atoms/Icon/Icon';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
+// Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.12.11';
-const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
+const APP_VERSION = '0.13.3';
+const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {
-    const [ships, setShips] = useState<Ship[]>([]);
-    const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false);
-    const [goalShipId, setGoalShipId] = useState<number | null>(null);
-    const menuRef = useRef<HTMLDivElement>(null);
+    // Application state
+    const [ships, setShips] = useState<Ship[]>([]); // List of all ships with their progress
+    const [selectedShip, setSelectedShip] = useState<Ship | null>(null); // Currently selected ship
+    const [loading, setLoading] = useState(true); // Loading state for initial data fetch
+    const [isMenuOpen, setIsMenuOpen] = useState(false); // Mobile menu visibility
+    const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false); // Goal ship popup visibility
+    const [goalShipId, setGoalShipId] = useState<number | null>(null); // ID of the goal ship
+    const menuRef = useRef<HTMLDivElement>(null); // Reference to the menu element for click outside handling
 
+    // State for the processing popup
     const [popupData, setPopupData] = useState<{
-        isOpen: boolean;
-        itemName: string;
-        requiredQuantity: number;
-        materials: any[];
-        requirementItem: string;
+        isOpen: boolean; // Whether the popup is open
+        itemName: string; // Name of the item being processed
+        requiredQuantity: number; // Total quantity needed
+        materials: any[]; // Materials required for processing
+        requirementItem: string; // Original item this processing is for
     }>({
         isOpen: false,
         itemName: '',
@@ -34,6 +47,10 @@ function App() {
         requirementItem: ''
     });
 
+    /**
+     * Saves the current ship data to local storage.
+     * @param {Ship[]} shipsData - The ship data to save
+     */
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
             const trackedData: TrackedData = {
@@ -56,6 +73,10 @@ function App() {
         }
     }, [goalShipId]);
 
+    /**
+     * Loads ship data from local storage.
+     * @returns {Ship[] | null} The loaded ship data or null if not found/invalid
+     */
     const loadFromLocalStorage = useCallback((): Ship[] | null => {
         try {
             const data = localStorage.getItem(STORAGE_KEY);
@@ -98,6 +119,11 @@ function App() {
         }
     }, []);
 
+    /**
+     * Validates if the provided data matches the expected SavedData structure.
+     * @param {any} data - The data to validate
+     * @returns {boolean} True if the data is valid, false otherwise
+     */
     const validateShipData = (data: any): data is SavedData => {
         return (
             data &&
@@ -112,6 +138,10 @@ function App() {
         );
     };
 
+    /**
+     * Initializes the ships data with default values.
+     * @returns {Ship[]} The initialized ship data
+     */
     const initializeShips = useCallback((): Ship[] => {
         return (shipsData as Ship[]).map(ship => ({
             ...ship,
@@ -123,28 +153,46 @@ function App() {
         }));
     }, []);
 
-    // Load data on initial render
+    /**
+     * Load data from local storage or initialize with default data on component mount.
+     */
     useEffect(() => {
         const savedShips = loadFromLocalStorage();
         setShips(savedShips || initializeShips());
         setLoading(false);
     }, [loadFromLocalStorage, initializeShips]);
 
-    // Save to local storage when ships change
+    /**
+     * Save ship data to local storage whenever it changes.
+     */
     useEffect(() => {
         if (ships.length > 0) {
             saveToLocalStorage(ships);
         }
     }, [ships, saveToLocalStorage]);
 
+    /**
+     * Handles ship selection from the ship list.
+     * @param {Ship} ship - The selected ship
+     */
     const handleShipSelect = useCallback((ship: Ship) => {
         setSelectedShip(ship);
     }, []);
 
+    /**
+     * Handles navigation back to the ship list view.
+     */
     const handleBackToList = useCallback(() => {
         setSelectedShip(null);
     }, []);
 
+    /**
+     * Updates the collected quantity for a specific material requirement of a ship.
+     * @param {Ship} ship - The ship to update
+     * @param {number} materialIndex - Index of the material in the requirements array
+     * @param {number} collected - The new collected quantity
+     * @returns {Ship} The updated ship object
+     */
     const updateShipRequirements = useCallback((ship: Ship, materialIndex: number, collected: number) => {
         const updatedRequirements = [...ship.requirements];
         const requirement = updatedRequirements[materialIndex];
@@ -166,6 +214,12 @@ function App() {
         };
     }, []);
 
+    /**
+     * Handles progress updates for ship materials.
+     * @param {number} shipId - ID of the ship to update
+     * @param {number} materialIndex - Index of the material to update
+     * @param {number} collected - New collected quantity
+     */
     const handleUpdateProgress = useCallback((shipId: number, materialIndex: number, collected: number) => {
         setShips(prevShips =>
             prevShips.map(ship => {
@@ -182,6 +236,11 @@ function App() {
         }
     }, [selectedShip, updateShipRequirements]);
 
+    /**
+     * Handles incrementing the collected quantity of a material.
+     * @param {number} shipId - ID of the ship
+     * @param {number} materialIndex - Index of the material to increment
+     */
     const handleIncrement = useCallback((shipId: number, materialIndex: number) => {
         if (selectedShip?.id === shipId) {
             const requirement = selectedShip.requirements[materialIndex];
@@ -192,6 +251,11 @@ function App() {
         }
     }, [selectedShip, handleUpdateProgress]);
 
+    /**
+     * Handles incrementing the collected quantity of a specific item by name.
+     * @param {number} shipId - ID of the ship
+     * @param {string} itemName - Name of the item to increment
+     */
     const handleItemIncrement = useCallback((shipId: number, itemName: string) => {
         const ship = ships.find(s => s.id === shipId);
         if (!ship) return;
@@ -206,6 +270,11 @@ function App() {
         }
     }, [ships, handleUpdateProgress]);
 
+    /**
+     * Handles decrementing the collected quantity of a specific item by name.
+     * @param {number} shipId - ID of the ship
+     * @param {string} itemName - Name of the item to decrement
+     */
     const handleItemDecrement = useCallback((shipId: number, itemName: string) => {
         const ship = ships.find(s => s.id === shipId);
         if (!ship) return;
@@ -217,6 +286,11 @@ function App() {
         handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
     }, [ships, handleUpdateProgress]);
 
+    /**
+     * Handles decrementing the collected quantity of a material.
+     * @param {number} shipId - ID of the ship
+     * @param {number} materialIndex - Index of the material to decrement
+     */
     const handleDecrement = useCallback((shipId: number, materialIndex: number) => {
         if (selectedShip?.id === shipId) {
             const current = selectedShip.requirements[materialIndex].collected || 0;
@@ -224,17 +298,32 @@ function App() {
         }
     }, [selectedShip, handleUpdateProgress]);
 
+    /**
+     * Prevents the mouse wheel from changing input values.
+     * @param {React.WheelEvent<HTMLInputElement>} e - The wheel event
+     */
     const preventWheel = (e: React.WheelEvent<HTMLInputElement>) => {
         const target = e.target as HTMLInputElement;
         target.blur();
         setTimeout(() => target.focus(), 0);
     };
 
+    /**
+     * Handles manual input of collected quantity.
+     * @param {number} shipId - ID of the ship
+     * @param {number} materialIndex - Index of the material
+     * @param {string} value - The new value as a string
+     */
     const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
         const numValue = parseInt(value, 10);
         handleUpdateProgress(shipId, materialIndex, numValue);
     }, [handleUpdateProgress]);
 
+    /**
+     * Saves the processing progress for an item.
+     * @param {string} itemName - Name of the item being processed
+     * @param {any} materials - The materials and their quantities
+     */
     const onSaveProcessingProgress = useCallback((itemName: string, materials: any) => {
         setShips(prevShips => {
             const updatedShips = [...prevShips];
@@ -269,6 +358,12 @@ function App() {
         });
     }, []);
 
+    /**
+     * Gets the saved progress for a specific material.
+     * @param {string} itemName - Name of the item
+     * @param {string} materialName - Name of the material
+     * @returns {number} The collected quantity
+     */
     const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
         const ship = ships.find(ship =>
             ship.requirements.some((req: any) => req.item === popupData.requirementItem)
@@ -287,6 +382,9 @@ function App() {
         return 0;
     }, [ships, popupData.requirementItem]);
 
+    /**
+     * Exports the current ship data as a JSON file.
+     */
     const exportData = () => {
         try {
             const dataToExport = {
@@ -317,6 +415,10 @@ function App() {
         }
     };
 
+    /**
+     * Handles importing ship data from a JSON file.
+     * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event
+     */
     const importData = (event: React.ChangeEvent<HTMLInputElement>) => {
         const fileReader = new FileReader();
         const file = event.target.files?.[0];
@@ -345,6 +447,9 @@ function App() {
         };
     };
 
+    /**
+     * Resets all progress to default values.
+     */
     const resetProgress = useCallback(() => {
         if (window.confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
             const defaultShips = initializeShips();
@@ -357,11 +462,22 @@ function App() {
         }
     }, [initializeShips, selectedShip, saveToLocalStorage]);
 
-    // Function to check if processing/crafting is required for an item
+    /**
+     * Checks if an item has processing or crafting requirements.
+     * @param {any} item - The item to check
+     * @returns {boolean} True if processing/crafting is required
+     */
     const hasProcessingMethod = (item: any): boolean => {
         return item.processing?.required === true || item.crafting?.required === true;
     };
 
+    /**
+     * Handles clicks on the processing button for an item.
+     * @param {string} itemName - Name of the item
+     * @param {any} item - The item data
+     * @param {number} requiredQuantity - Total quantity needed
+     * @param {string} requirementItem - The original requirement item name
+     */
     const handleProcessingClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
         const processingData = item.processing || item.crafting;
         if (!processingData?.methods?.length) return;
@@ -388,6 +504,7 @@ function App() {
         });
     };
 
+    // Show loading state while data is being loaded
     if (loading) {
         return (
             <div className="loading">
@@ -403,15 +520,18 @@ function App() {
                 <div className="header-content">
                     <h1>BDO Ship Building Tracker v{APP_VERSION}</h1>
                     <div className="header-actions">
-                        <button
-                            className="icon-button"
+                        <Button
+                            variant="ghost"
+                            size="sm"  // or "xs" for extra small
                             onClick={() => setIsGoalPopupOpen(true)}
-                            title="Set Goal Ship"
+                            aria-label="Set Goal Ship"
                         >
-                            <i className="bi bi-star"></i>
-                        </button>
+                            <Icon name="star" />
+                        </Button>
                         <div className="hamburger-menu" ref={menuRef}>
-                            <button
+                            <Button
+                                variant="ghost"
+                                size="sm"
                                 className={`hamburger ${isMenuOpen ? 'open' : ''}`}
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                                 aria-label="Menu"
@@ -419,7 +539,7 @@ function App() {
                                 <span></span>
                                 <span></span>
                                 <span></span>
-                            </button>
+                            </Button>
                             {isMenuOpen && (
                                 <div className="dropdown-menu">
                                     <input
@@ -432,32 +552,36 @@ function App() {
                                             setIsMenuOpen(false);
                                         }}
                                     />
-                                    <button
-                                        onClick={() => {
-                                            document.getElementById('import-file')?.click();
-                                        }}
-                                        className="menu-item"
+                                    <Button
+                                        variant="ghost"
+                                        size="md"
+                                        onClick={() => document.getElementById('import-file')?.click()}
+                                        className="menu-item w-full justify-start"
                                     >
                                         Import Data
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="md"
                                         onClick={() => {
                                             exportData();
                                             setIsMenuOpen(false);
                                         }}
-                                        className="menu-item"
+                                        className="menu-item w-full justify-start"
                                     >
                                         Export Data
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
+                                        variant="danger"
+                                        size="md"
                                         onClick={() => {
                                             resetProgress();
                                             setIsMenuOpen(false);
                                         }}
-                                        className="menu-item danger"
+                                        className="menu-item w-full justify-start"
                                     >
                                         Reset All Progress
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                         </div>
@@ -473,9 +597,15 @@ function App() {
                 ) : (
                     <div className="ship-details">
                         <div className="ship-details-header">
-                            <button onClick={handleBackToList} className="back-button">
-                                &larr; Back to Ships
-                            </button>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={handleBackToList}
+                                className="back-button flex items-center gap-2"
+                            >
+                                <Icon name="arrow-left" />
+                                Back to Ships
+                            </Button>
                             {selectedShip.isCompleted && (
                                 <span className="completion-badge">Completed!</span>
                             )}
@@ -487,13 +617,15 @@ function App() {
                                     <div className="requirement-header">
                                         <span className="item-name">{req.item}</span>
                                         <div className="quantity-controls">
-                                            <button
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="quantity-btn"
                                                 onClick={() => handleDecrement(selectedShip.id, index)}
                                                 aria-label="Decrease quantity"
                                             >
                                                 -
-                                            </button>
+                                            </Button>
                                             <input
                                                 type="number"
                                                 min="0"
@@ -504,13 +636,15 @@ function App() {
                                                 className="quantity-input"
                                                 aria-label={`${req.item} quantity`}
                                             />
-                                            <button
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="quantity-btn"
                                                 onClick={() => handleIncrement(selectedShip.id, index)}
                                                 aria-label="Increase quantity"
                                             >
                                                 +
-                                            </button>
+                                            </Button>
                                             <span className="required-quantity">/ {req.quantity}</span>
                                         </div>
                                     </div>
@@ -548,14 +682,13 @@ function App() {
                                     )}
                                     <div className="item-name-container">
                                         {hasProcessingMethod(req) && (
-                                            <button
-                                                type="button"
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
                                                 className="processing-btn"
-                                                title="Show Processing Requirements"
+                                                aria-label="Show Processing Requirements"
                                                 onClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
-                                            >
-                                                <i className="bi bi-hammer"></i>
-                                            </button>
+                                            ><Icon name="hammer" /></Button>
                                         )}
                                     </div>
                                 </div>
@@ -564,7 +697,7 @@ function App() {
                     </div>
                 )}
             </main>
-            <ProcessingPopup
+            <ProcessingModal
                 isOpen={popupData.isOpen}
                 onClose={() => setPopupData(prev => ({ ...prev, isOpen: false }))}
                 itemName={popupData.itemName}
@@ -573,7 +706,7 @@ function App() {
                 onSaveProgress={onSaveProcessingProgress}
                 getSavedProgress={getSavedProgress}
             />
-            <QuickViewPopup
+            <QuickViewModal
                 isOpen={isGoalPopupOpen}
                 onClose={() => setIsGoalPopupOpen(false)}
                 ships={ships}

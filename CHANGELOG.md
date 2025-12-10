@@ -1,10 +1,89 @@
 # Changelog
 
-## [0.12.11] - 2025-12-11
+## [0.13.3] - 2025-12-10
 
 ### Fixed
-- Corrected ship data structure by adding `bdo_mount_id` field and updating `bdo_item_id` values
-- Fixed ship upgrade data for various ship types including Epheria Sailboat, Frigate, Caravel, and Galleass
+- Fixed button styling inconsistencies across different components
+- Improved mobile responsiveness of quantity controls
+
+### Changed
+- Updated QuickViewModal and HamburgerMenu to use Button component consistently
+- Improved button styling and interactions
+
+## [0.13.2] - 2025-12-10
+
+### Added
+- QuickViewModal component to replace QuickViewPopup
+- IconButton component for icon-only buttons
+- Comprehensive JSDoc documentation for all components
+- TypeScript type safety improvements
+
+### Changed
+- Refactored QuickViewPopup to use Modal and Button atomic components
+- Updated Button component to properly type onClick handlers
+- Improved component architecture with atomic design principles
+- Enhanced code documentation and comments
+
+### Fixed
+- TypeScript errors in Button component onClick handlers
+- Import/export issues with ButtonProps interface
+- Component type definitions and prop handling
+
+## [0.13.1] - 2025-12-10
+
+### Refactor
+- Migrated ProcessingPopup to new ProcessingModal component using atomic design principles
+- Integrated with base Modal component for consistent UI/UX
+- Enhanced Button component with new variants (ghost, link, icon) and sizes (xs, sm, md, lg, xl)
+- Updated all related imports to use relative paths for better portability
+
+### UI/UX
+- Improved modal styling and animations
+- Added better visual feedback for quantity controls
+- Enhanced responsive design for mobile devices
+- Added processing notes to guide users about material quantities
+
+### Code Quality
+- Added comprehensive TypeScript types for all components
+- Improved code organization and reusability
+- Added proper error handling and input validation
+- Updated documentation and comments
+
+## [0.13.0] - 2025-12-10
+
+### Version Update
+- Bumped version to 0.13.0 across all configuration and source files
+- Updated version references in package.json, VERSION file, and UI
+- Synchronized version constants across the codebase
+
+### Documentation
+- Updated CHANGELOG.md with detailed version history
+- Added version badge and architecture info to README.md
+- Ensured consistent version display in the application title
+
+### Maintenance
+- Standardized version management approach
+- Improved version-related constants organization
+- Added version tracking in application configuration
+
+## [0.12.11] - 2025-12-10
+
+### Added
+- Implemented atomic design architecture with components organized into atoms, molecules, and organisms
+- Added React Context API with useReducer for centralized state management
+- Created custom hooks (useShipTracking, useLocalStorage) for better logic separation
+- Introduced service layer for API and storage operations
+- Added comprehensive TypeScript types and interfaces
+- Implemented error boundaries and loading states
+- Added JSDoc comments and inline documentation
+
+### Changed
+- Refactored component structure for better reusability and maintainability
+- Improved state management with Redux-like patterns using Context API
+- Enhanced type safety throughout the application
+- Updated build configuration for better performance
+- Improved error handling and data validation
+- Updated all version references to 0.12.11
 
 ## [0.12.10] - 2025-12-10
 

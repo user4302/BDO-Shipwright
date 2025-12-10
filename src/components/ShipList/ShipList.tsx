@@ -1,9 +1,21 @@
-// src/components/ShipList/ShipList.tsx
+/**
+ * ShipList Component
+ * 
+ * A hierarchical tree view component that displays ships in BDO with their progression paths.
+ * Uses LeaderLine to draw connections between related ships and shows completion progress.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {Ship[]} props.ships - Array of ship data
+ * @param {(ship: Ship) => void} props.onShipSelect - Callback when a ship is selected
+ * @returns {JSX.Element} The rendered ship list component
+ */
+
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import { Ship } from '@/types/ships';
 import styles from './ShipList.module.css';
 
-// TypeScript declaration for LeaderLine
+// TypeScript declaration for LeaderLine library
 declare const LeaderLine: any;
 
 declare global {
@@ -12,27 +24,44 @@ declare global {
     }
 }
 
+/**
+ * Represents a connection between two ships in the tree view
+ */
 interface Connection {
-    from: string;
-    to: string;
+    from: string;  // Source ship name
+    to: string;    // Target ship name
 }
 
+/**
+ * Props for the ShipList component
+ */
 interface ShipListProps {
-    ships: Ship[];
-    onShipSelect: (ship: Ship) => void;
+    ships: Ship[];  // Array of ship data
+    onShipSelect: (ship: Ship) => void;  // Callback when a ship is selected
 }
 
+/**
+ * Extended Ship interface with children for tree structure
+ */
 interface ShipNode extends Ship {
-    children: ShipNode[];
+    children: ShipNode[];  // Child nodes in the ship hierarchy
 }
 
+/**
+ * Props for the ShipNode component
+ */
 interface ShipNodeProps {
-    ship: ShipNode;
-    level: number;
-    onSelect: (ship: Ship) => void;
-    onToggleComplete: (shipId: string) => void;
+    ship: ShipNode;  // Ship data for this node
+    level: number;   // Depth level in the tree (0 for root)
+    onSelect: (ship: Ship) => void;  // Callback when node is selected
+    onToggleComplete: (shipId: string) => void;  // Callback when completion is toggled
 }
 
+/**
+ * Recursive component that renders a single ship node in the tree
+ * @param {ShipNodeProps} props - Component props
+ * @returns {JSX.Element} The rendered ship node
+ */
 const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComplete }) => {
     const hasChildren = ship.children && ship.children.length > 0;
     const completion = ship.requirements.length === 0 ? 0 : Math.min(
@@ -94,12 +123,20 @@ const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComp
     );
 };
 
+/**
+ * Main ShipList component that renders the ship hierarchy with connections
+ * @param {ShipListProps} props - Component props
+ * @returns {JSX.Element} The rendered ship list with connections
+ */
 const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
-    const lineRefs = useRef<{ [key: string]: any }>({});
-    const containerRef = useRef<HTMLDivElement>(null);
-    const nodesRendered = useRef(false);
+    // Refs for managing lines and container
+    const lineRefs = useRef<{ [key: string]: any }>({});  // Stores LeaderLine instances
+    const containerRef = useRef<HTMLDivElement>(null);    // Reference to container element
+    const nodesRendered = useRef(false);                  // Tracks if nodes have been rendered
 
-    // Create a map of ship names to ship objects for easier lookup
+    /**
+     * Creates a map of ship names to ship objects for O(1) lookups
+     */
     const shipMap = useMemo(() => {
         const map = new Map<string, ShipNode>();
         ships.forEach(ship => {
@@ -108,7 +145,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         return map;
     }, [ships]);
 
-    // Define the ship hierarchy manually based on the known structure
+    /**
+     * Defines the parent-child relationships between ships
+     * This maps each ship to its direct upgrades/variants
+     */
     const shipHierarchy = useMemo<Record<string, string[]>>(() => ({
         'Bartali Sailboat': ['Epheria Sailboat', 'Epheria Frigate'],
         'Epheria Sailboat': ['Improved Epheria Sailboat', 'Epheria Caravel'],
@@ -117,7 +157,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         'Epheria Galleass': ['Epheria Carrack: Volante', 'Epheria Carrack: Valor']
     }), []);
 
-    // Build the ship tree
+    /**
+     * Builds the ship hierarchy tree structure from the flat ships array
+     * @returns {ShipNode[]} Array of root nodes with their children
+     */
     const rootShips = useMemo(() => {
         const roots: ShipNode[] = [];
         const processed = new Set<string>();
@@ -153,7 +196,11 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         return roots;
     }, [ships, shipMap, shipHierarchy]);
 
-    // Sort ships by their progression order
+    /**
+     * Sorts ships based on their type and name for consistent display
+     * @param {ShipNode[]} ships - Array of ship nodes to sort
+     * @returns {ShipNode[]} Sorted array of ship nodes
+     */
     const sortShips = useCallback((ships: ShipNode[]): ShipNode[] => {
         // Define the order of ship types
         const typeOrder: Record<string, number> = {
@@ -179,7 +226,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         });
     }, []);
 
-    // Function to draw connections between nodes
+    /**
+     * Draws connection lines between related ships using LeaderLine
+     * Handles the visual representation of the ship progression paths
+     */
     const drawConnections = useCallback(() => {
         if (!window.LeaderLine) return;
 
@@ -250,7 +300,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         });
     }, []);
 
-    // Handle window resize
+    /**
+     * Handles window resize events to update line positions
+     * Ensures connections stay properly aligned with their nodes
+     */
     useEffect(() => {
         const handleResize = () => {
             Object.values(lineRefs.current).forEach((line: any) => line.position());
@@ -260,7 +313,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Draw connections on mount and update
+    /**
+     * Effect hook to draw connections when the component mounts or updates
+     * Includes a fallback for async LeaderLine loading
+     */
     useEffect(() => {
         if (!window.LeaderLine) {
             // If LeaderLine isn't loaded yet, wait a bit and try again
@@ -282,7 +338,10 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
         }
     }, [ships, drawConnections]);
 
-    // Cleanup on unmount
+    /**
+     * Cleanup function to remove all LeaderLine instances on unmount
+     * Prevents memory leaks and visual artifacts
+     */
     useEffect(() => {
         return () => {
             Object.values(lineRefs.current).forEach((line: any) => line && line.remove());
