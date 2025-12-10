@@ -41,6 +41,7 @@ type ShipContextType = {
     handleItemDecrement: (shipId: number, itemName: string) => void;
     handleManualInput: (shipId: number, materialIndex: number, value: string) => void;
     setQuickViewShipId: (id: number | null) => void;
+    initializeShips: () => Ship[];
 };
 
 const ShipContext = createContext<ShipContextType | undefined>(undefined);
@@ -68,7 +69,8 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setQuickViewShipId: setQuickViewShipIdFromHook,
         handleUpdateProgress,
         setShips,
-        updateShipRequirements
+        updateShipRequirements,
+        initializeShips
     } = useShips();
 
     // State for the currently selected ship
@@ -234,6 +236,7 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         handleItemDecrement,
         handleManualInput,
         setQuickViewShipId: setQuickViewShipIdFromHook,
+        initializeShips,
         onSaveProcessingProgress,
         getSavedProgress
     }), [

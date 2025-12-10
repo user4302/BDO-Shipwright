@@ -74,7 +74,6 @@ const ShipHeader: React.FC<ShipHeaderProps> = ({
                 <div className="ship-info">
                     <h2>{ship.ship_name}</h2>
                     <div className="ship-meta">
-                        <span className="ship-type">{ship.ship_name}</span>
                         {isComplete && (
                             <span className="completion-badge">Completed</span>
                         )}

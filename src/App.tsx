@@ -18,7 +18,8 @@ import { useShipManagement } from './hooks/useShipManagement';
 import { prepareProcessingData } from './utils/processingUtils';
 import Icon from './components/atoms/Icon/Icon';
 import type { Ship } from './types/ships';
-import { validateShipData } from './utils/validation';
+// Remove unused validateShipData import
+import { StorageService } from './services/storageService';
 
 /**
  * Key used for storing data in localStorage
@@ -36,7 +37,7 @@ const DATA_SCHEMA_VERSION = '1.0';
  * Current application version for reference
  * @constant {string}
  */
-const APP_VERSION = '0.13.7';
+const APP_VERSION = '0.13.8';
 
 /**
  * Base URL for BDO Codex item lookups
@@ -55,7 +56,8 @@ function App() {
         selectedShip,
         setSelectedShip,
         setShips,
-        handleUpdateProgress
+        handleUpdateProgress,
+        initializeShips
     } = useShipContext();
 
     /**
@@ -124,21 +126,6 @@ function App() {
 
 
     /**
-     * Saves the processing progress for an item.
-     * @param {string} itemName - Name of the item being processed
-     * @param {any} materials - The materials and their quantities
-     */
-    const onSaveProcessingProgress = useCallback((itemName: string, materials: any) => {
-        // Find the ship and requirement index that matches the item being processed
-        ships.forEach((ship, shipIndex) => {
-            const requirementIndex = ship.requirements.findIndex(req => req.item === popupData.requirementItem);
-            if (requirementIndex !== -1) {
-                handleUpdateProgress(ship.id, requirementIndex, materials);
-            }
-        });
-    }, [ships, handleUpdateProgress, popupData.requirementItem]);
-
-    /**
      * Gets the saved progress for a specific material.
      * @param {string} itemName - Name of the item
      * @param {string} materialName - Name of the material
@@ -146,21 +133,20 @@ function App() {
      */
     const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
         const ship = ships.find(ship =>
-            ship.requirements.some((req: any) => req.item === popupData.requirementItem)
+            ship.requirements.some(req => req.item === itemName)
         );
 
-        if (ship) {
-            const requirement = ship.requirements.find((req: any) => req.item === popupData.requirementItem);
-            if (requirement?.processingProgress) {
-                const progress = requirement.processingProgress.find((p: any) => p.itemName === itemName);
-                if (progress) {
-                    const material = progress.materials.find((m: any) => m.name === materialName);
-                    return material?.collected || 0;
-                }
-            }
-        }
-        return 0;
-    }, [ships, popupData.requirementItem]);
+        if (!ship) return 0;
+
+        const requirement = ship.requirements.find(req => req.item === itemName);
+        if (!requirement) return 0;
+
+        const material = requirement.processingProgress
+            ?.flatMap((p: any) => p.materials)
+            .find((m: any) => m.name === materialName);
+
+        return material ? material.collected : 0;
+    }, [ships]);
 
     /**
      * Exports the current ship data as a JSON file.
@@ -199,7 +185,7 @@ function App() {
      * Handles importing ship data from a JSON file.
      * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event
      */
-    const importData = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileImport = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
         const fileReader = new FileReader();
         const file = event.target.files?.[0];
 
@@ -209,62 +195,30 @@ function App() {
         fileReader.onload = e => {
             try {
                 const content = e.target?.result as string;
-                const importedData = JSON.parse(content);
+                // Use StorageService to handle the import
+                StorageService.importData(content);
 
-                if (validateShipData(importedData)) {
-                    // Reset all ships with the imported data
-                    const updatedShips = ships.map(ship => {
-                        const importedShip = importedData.ships.find((s: Ship) => s.id === ship.id);
-                        if (!importedShip) return ship;
-
-                        return {
-                            ...ship,
-                            isCompleted: importedShip.isCompleted || false,
-                            requirements: ship.requirements.map(req => {
-                                const importedReq = importedShip.requirements.find((r: any) => r.item === req.item);
-                                return importedReq
-                                    ? { ...req, collected: importedReq.collected || 0, processingProgress: importedReq.processingProgress }
-                                    : req;
-                            })
-                        };
-                    });
-
-                    // Update the ships state
-                    setShips(updatedShips);
+                // Reload the ships data from storage to update the UI
+                const loadedShips = StorageService.loadData();
+                if (loadedShips) {
+                    setShips(loadedShips);
 
                     // Update the selected ship if needed
                     if (selectedShip) {
-                        const updatedShip = updatedShips.find(s => s.id === selectedShip.id);
+                        const updatedShip = loadedShips.find(s => s.id === selectedShip.id);
                         if (updatedShip) setSelectedShip(updatedShip);
                     }
-                } else {
-                    alert('Invalid data format. Please import a valid backup file.');
                 }
             } catch (error) {
                 console.error('Error importing data:', error);
                 alert('Error importing data. Please check the file and try again.');
             }
         };
-    }, [ships, selectedShip, setShips, setSelectedShip]);
-
-    // Function to initialize ships with default values
-    const initializeShips = useCallback((): Ship[] => {
-        // This should return the default ships data structure
-        // You can import it from your data file or define it here
-        return ships.map(ship => ({
-            ...ship,
-            isCompleted: false,
-            requirements: ship.requirements.map(req => ({
-                ...req,
-                collected: 0,
-                processingProgress: []
-            }))
-        }));
-    }, [ships]);
+    }, [selectedShip, setShips, setSelectedShip]);
 
     // Initialize ship management hook with correct types
     const { resetProgress } = useShipManagement(
-        initializeShips,
+        initializeShips, // This comes from the context
         setShips,
         (ship: Ship | null) => setSelectedShip(ship)
     );
@@ -334,7 +288,7 @@ function App() {
                                         accept=".json"
                                         style={{ display: 'none' }}
                                         onChange={(e) => {
-                                            importData(e);
+                                            handleFileImport(e);
                                             setIsMenuOpen(false);
                                         }}
                                     />
@@ -394,7 +348,20 @@ function App() {
                 itemName={popupData.itemName}
                 requiredQuantity={popupData.requiredQuantity}
                 materials={popupData.materials}
-                onSaveProgress={onSaveProcessingProgress}
+                onSaveProgress={(itemName: string, materials: any) => {
+                    // Find the ship and requirement index that matches the item being processed
+                    const ship = ships.find(s =>
+                        s.requirements.some((req: any) => req.item === popupData.requirementItem)
+                    );
+                    if (ship) {
+                        const requirementIndex = ship.requirements.findIndex(
+                            (req: any) => req.item === popupData.requirementItem
+                        );
+                        if (requirementIndex !== -1) {
+                            handleUpdateProgress(ship.id, requirementIndex, materials);
+                        }
+                    }
+                }}
                 getSavedProgress={getSavedProgress}
             />
             <QuickViewModal

@@ -17,6 +17,7 @@ import { MaterialRequirement } from '../../../types/ships';
 import ProgressBar from '../../atoms/ProgressBar/ProgressBar';
 import QuantityButton from '../../atoms/QuantityButton/QuantityButton';
 import './RequirementItem.css';
+import { APP_CONFIG } from '../../../lib/constants';
 
 /**
  * Props for the RequirementItem component
@@ -48,7 +49,15 @@ const RequirementItem: React.FC<RequirementItemProps> = ({
         <div className={`requirement-item ${isComplete ? 'completed' : ''} ${className}`}>
             <div className="requirement-header">
                 <div className="item-name-container">
-                    <span className="item-name">{requirement.item}</span>
+                    <a
+                        href={`${APP_CONFIG.BDOCODEX_URL_PREFIX}${requirement.bdo_item_id}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="item-name"
+                        title="View on BDO Codex"
+                    >
+                        {requirement.item}
+                    </a>
                     {isComplete && <span className="completion-badge">✓</span>}
                 </div>
                 {showActions && (
@@ -72,6 +81,8 @@ const RequirementItem: React.FC<RequirementItemProps> = ({
                 showPercentage={true}
                 showText={true}
             />
+            {requirement.methods}
+
         </div>
     );
 };

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.13.8] - 2025-12-11
+
+### Added
+- BDO Codex integration with direct links to item details
+- Display of item methods and obtainment information
+- Enhanced accessibility with proper link attributes and tooltips
+
+### Changed
+- Improved RequirementItem component with better organization
+- Removed duplicate ship name display in ShipHeader
+- Centralized initializeShips function in ShipContext
+
+### Fixed
+- Fixed TypeScript type errors in ShipContext
+- Improved state management for better performance
+- Enhanced error handling for data operations
+
 ## [0.13.7] - 2025-12-11
 
 ### Fixed
