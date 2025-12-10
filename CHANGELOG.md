@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.11] - 2025-12-11
+
+### Fixed
+- Corrected ship data structure by adding `bdo_mount_id` field and updating `bdo_item_id` values
+- Fixed ship upgrade data for various ship types including Epheria Sailboat, Frigate, Caravel, and Galleass
+
 ## [0.12.10] - 2025-12-10
 
 ### Fixed
