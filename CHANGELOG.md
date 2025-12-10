@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.6] - 2025-12-11
+
+### Documentation
+- Added comprehensive JSDoc comments to all TypeScript interfaces and types
+- Enhanced type definitions with detailed property descriptions
+- Improved code documentation for better maintainability
+- Added type safety improvements across the codebase
+
 ## [0.13.5] - 2025-12-11
 
 ### Refactor

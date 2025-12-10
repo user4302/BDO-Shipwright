@@ -1,15 +1,51 @@
+/**
+ * @file Storage service for BDO Ship Building Tracker
+ * @description Handles all data persistence using the browser's localStorage API
+ * @module services/storageService
+ */
+
 import { Ship } from '../types/ships';
 
+/**
+ * The key used to store data in localStorage
+ * @constant {string}
+ */
 const STORAGE_KEY = 'bdo_ship_tracker_data';
+
+/**
+ * Current version of the data schema
+ * @constant {string}
+ * @description Increment this when making breaking changes to the data structure
+ */
 const DATA_SCHEMA_VERSION = '1.0';
 
+/**
+ * Interface representing the structure of stored data
+ * @interface StorageData
+ * @property {string} version - The schema version of the stored data
+ * @property {Ship[]} ships - Array of ship data
+ * @property {string} lastUpdated - ISO timestamp of when the data was last updated
+ */
 export interface StorageData {
     version: string;
     ships: Ship[];
     lastUpdated: string;
 }
 
+/**
+ * Service class for handling data persistence using localStorage
+ * @class StorageService
+ * @static
+ */
 export class StorageService {
+    /**
+     * Saves ship data to localStorage
+     * @param {Ship[]} ships - Array of ship objects to save
+     * @throws {Error} If saving to localStorage fails
+     * @returns {void}
+     * @example
+     * StorageService.saveData(ships);
+     */
     static saveData(ships: Ship[]): void {
         try {
             const data: StorageData = {
@@ -24,6 +60,16 @@ export class StorageService {
         }
     }
 
+    /**
+     * Loads ship data from localStorage
+     * @returns {Ship[] | null} Array of ship objects if data exists, null otherwise
+     * @throws {Error} If there's an error parsing the stored data
+     * @example
+     * const ships = StorageService.loadData();
+     * if (ships) {
+     *     // Process loaded ships
+     * }
+     */
     static loadData(): Ship[] | null {
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
@@ -34,7 +80,7 @@ export class StorageService {
             // Check version compatibility
             if (data.version !== DATA_SCHEMA_VERSION) {
                 console.warn(`Data version mismatch. Expected ${DATA_SCHEMA_VERSION}, got ${data.version}`);
-                // Could implement migration logic here
+                // TODO: Implement migration logic here when schema version changes
             }
 
             return data.ships;
@@ -44,6 +90,12 @@ export class StorageService {
         }
     }
 
+    /**
+     * Clears all stored ship data from localStorage
+     * @returns {void}
+     * @example
+     * StorageService.clearData();
+     */
     static clearData(): void {
         try {
             localStorage.removeItem(STORAGE_KEY);
@@ -52,6 +104,18 @@ export class StorageService {
         }
     }
 
+    /**
+     * Exports the current ship data as a JSON string
+     * @returns {string} JSON string containing the ship data
+     * @throws {Error} If there's no data to export
+     * @example
+     * try {
+     *     const jsonData = StorageService.exportData();
+     *     // Save jsonData to a file or transfer it
+     * } catch (error) {
+     *     console.error('Export failed:', error.message);
+     * }
+     */
     static exportData(): string {
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
@@ -65,16 +129,29 @@ export class StorageService {
         }
     }
 
+    /**
+     * Imports ship data from a JSON string
+     * @param {string} jsonData - JSON string containing ship data to import
+     * @throws {Error} If the data format is invalid or import fails
+     * @returns {void}
+     * @example
+     * try {
+     *     StorageService.importData(jsonString);
+     *     console.log('Data imported successfully');
+     * } catch (error) {
+     *     console.error('Import failed:', error.message);
+     * }
+     */
     static importData(jsonData: string): void {
         try {
             const data: StorageData = JSON.parse(jsonData);
 
             // Validate data structure
             if (!data.ships || !Array.isArray(data.ships)) {
-                throw new Error('Invalid data format');
+                throw new Error('Invalid data format: Expected an array of ships');
             }
 
-            // Update version and timestamp
+            // Update version and timestamp to current values
             const updatedData: StorageData = {
                 ...data,
                 version: DATA_SCHEMA_VERSION,
@@ -88,6 +165,16 @@ export class StorageService {
         }
     }
 
+    /**
+     * Checks if there is any stored ship data
+     * @returns {boolean} True if data exists, false otherwise
+     * @example
+     * if (StorageService.hasData()) {
+     *     // Data exists, can load it
+     * } else {
+     *     // No data available
+     * }
+     */
     static hasData(): boolean {
         return localStorage.getItem(STORAGE_KEY) !== null;
     }

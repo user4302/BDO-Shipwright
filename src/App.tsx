@@ -16,29 +16,96 @@ import Icon from './components/atoms/Icon/Icon';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
-// Constants for data persistence
+/**
+ * Key used for storing data in localStorage
+ * @constant {string}
+ */
 const STORAGE_KEY = 'bdo_ship_tracker_data';
+
+/**
+ * Current schema version for data structure validation
+ * @constant {string}
+ */
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.13.5';
+
+/**
+ * Current application version for reference
+ * @constant {string}
+ */
+const APP_VERSION = '0.13.6';
+
+/**
+ * Base URL for BDO Codex item lookups
+ * @constant {string}
+ */
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {
     // Application state
-    const [ships, setShips] = useState<Ship[]>([]); // List of all ships with their progress
-    const [selectedShip, setSelectedShip] = useState<Ship | null>(null); // Currently selected ship
-    const [loading, setLoading] = useState(true); // Loading state for initial data fetch
-    const [isMenuOpen, setIsMenuOpen] = useState(false); // Mobile menu visibility
-    const [isQuickViewPopupOpen, setIsQuickViewPopupOpen] = useState(false); // quick view popup visibility
-    const [quickViewShipId, setQuickViewShipId] = useState<number | null>(null); // ID of the ship in quick view
-    const menuRef = useRef<HTMLDivElement>(null); // Reference to the menu element for click outside handling
+    /**
+     * State for the list of all ships with their current progress
+     * @type {[Ship[], React.Dispatch<React.SetStateAction<Ship[]>>]}
+     */
+    const [ships, setShips] = useState<Ship[]>([]);
 
-    // State for the processing popup
+    /**
+     * Currently selected ship in the UI
+     * @type {[Ship | null, React.Dispatch<React.SetStateAction<Ship | null>>]}
+     */
+    const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
+
+    /**
+     * Loading state for initial data fetch
+     * @type {[boolean, React.Dispatch<React.SetStateAction<boolean>>]}
+     */
+    const [loading, setLoading] = useState(true);
+
+    /**
+     * Controls mobile menu visibility
+     * @type {[boolean, React.Dispatch<React.SetStateAction<boolean>>]}
+     */
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    /**
+     * Controls quick view popup visibility
+     * @type {[boolean, React.Dispatch<React.SetStateAction<boolean>>]}
+     */
+    const [isQuickViewPopupOpen, setIsQuickViewPopupOpen] = useState(false);
+
+    /**
+     * ID of the ship currently being viewed in quick view
+     * @type {[number | null, React.Dispatch<React.SetStateAction<number | null>>]}
+     */
+    const [quickViewShipId, setQuickViewShipId] = useState<number | null>(null);
+
+    /**
+     * Reference to the menu element for handling click outside events
+     * @type {React.RefObject<HTMLDivElement>}
+     */
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    /**
+     * State for the processing popup/modal
+     * @type {[{
+     *   isOpen: boolean,
+     *   itemName: string,
+     *   requiredQuantity: number,
+     *   materials: any[],
+     *   requirementItem: string
+     * }, React.Dispatch<React.SetStateAction<{
+     *   isOpen: boolean,
+     *   itemName: string,
+     *   requiredQuantity: number,
+     *   materials: any[],
+     *   requirementItem: string
+     * }>>]}
+     */
     const [popupData, setPopupData] = useState<{
-        isOpen: boolean; // Whether the popup is open
-        itemName: string; // Name of the item being processed
-        requiredQuantity: number; // Total quantity needed
-        materials: any[]; // Materials required for processing
-        requirementItem: string; // Original item this processing is for
+        isOpen: boolean;        // Whether the popup is currently visible
+        itemName: string;       // Display name of the item being processed
+        requiredQuantity: number; // Total quantity of the item needed
+        materials: any[];       // Array of materials required for processing
+        requirementItem: string; // The original item this processing is for
     }>({
         isOpen: false,
         itemName: '',
@@ -48,8 +115,15 @@ function App() {
     });
 
     /**
-     * Saves the current ship data to local storage.
-     * @param {Ship[]} shipsData - The ship data to save
+     * Persists the current ship tracking data to the browser's local storage.
+     * This includes ship completion status and material collection progress.
+     * 
+     * @param {Ship[]} shipsData - Array of ship objects with their current state
+     * @returns {void}
+     * 
+     * @example
+     * // Save current ships data
+     * saveToLocalStorage(updatedShips);
      */
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
@@ -74,8 +148,15 @@ function App() {
     }, [quickViewShipId]);
 
     /**
-     * Loads ship data from local storage.
-     * @returns {Ship[] | null} The loaded ship data or null if not found/invalid
+     * Retrieves and parses ship tracking data from the browser's local storage.
+     * Merges the persisted data with the base ship data from ships.json.
+     * 
+     * @returns {Ship[] | null} - The merged ship data with saved progress, or null if no data exists
+     * 
+     * @example
+     * // Load and apply saved data
+     * const savedData = loadFromLocalStorage();
+     * if (savedData) setShips(savedData);
      */
     const loadFromLocalStorage = useCallback((): Ship[] | null => {
         try {

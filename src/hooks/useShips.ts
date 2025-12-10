@@ -3,11 +3,31 @@ import type { Ship, TrackedData } from '@/types/ships';
 import { APP_CONFIG } from '@/lib/constants';
 import shipsData from '../data/ships.json';
 
+// Destructure configuration constants
 const { STORAGE_KEY, DATA_SCHEMA_VERSION } = APP_CONFIG;
 
+/**
+ * Custom React hook for managing ship building progress and state.
+ * Handles loading/saving ship data to/from local storage and provides methods
+ * to update ship requirements and track progress.
+ *
+ * @returns {Object} An object containing:
+ *   - ships: Array of ship objects with their current progress
+ *   - loading: Boolean indicating if data is being loaded
+ *   - quickViewShipId: ID of the currently selected ship for quick view
+ *   - setShips: Function to update the ships array
+ *   - setQuickViewShipId: Function to set the quick view ship ID
+ *   - handleUpdateProgress: Function to update progress of a ship's material
+ *   - updateShipRequirements: Function to update requirements for a specific ship
+ */
 export const useShips = () => {
+    // State for storing the list of ships and their progress
     const [ships, setShips] = useState<Ship[]>([]);
+
+    // Loading state to handle initial data loading
     const [loading, setLoading] = useState(true);
+
+    // Track which ship is currently in quick view mode
     const [quickViewShipId, setQuickViewShipId] = useState<number | null>(null);
 
     /**
@@ -90,15 +110,17 @@ export const useShips = () => {
         }));
     }, []);
 
-    // Load data on mount
+    // Load ship data from localStorage when the component mounts
     useEffect(() => {
         const savedShips = loadFromLocalStorage();
+        // If no saved data exists, initialize with default values
         setShips(savedShips || initializeShips());
         setLoading(false);
     }, [loadFromLocalStorage, initializeShips]);
 
-    // Save data when it changes
+    // Auto-save ship data whenever it changes
     useEffect(() => {
+        // Only save if we have ships data to prevent saving empty state
         if (ships.length > 0) {
             saveToLocalStorage(ships);
         }
@@ -142,14 +164,15 @@ export const useShips = () => {
         );
     }, [updateShipRequirements]);
 
+    // Expose the state and methods to components that use this hook
     return {
-        ships,
-        loading,
-        quickViewShipId,
-        setShips,
-        setQuickViewShipId,
-        handleUpdateProgress,
-        updateShipRequirements
+        ships,                   // The complete list of ships with their current state
+        loading,                 // Loading state indicator
+        quickViewShipId,         // ID of the ship currently in quick view
+        setShips,                // Function to update the ships array
+        setQuickViewShipId,      // Function to set which ship is in quick view
+        handleUpdateProgress,    // Handler for material progress updates
+        updateShipRequirements   // Function to update ship requirements
     };
 };
 

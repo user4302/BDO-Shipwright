@@ -1,57 +1,113 @@
 import type { ProcessingMaterial } from '@/components/organisms/ProcessingModal/ProcessingModal';
 
 /**
- * Represents the progress of a single processing material
+ * Tracks the collection progress of a single material in the processing system.
+ * This interface is used to monitor how many of a particular material have been
+ * collected towards a processing goal.
  */
 export interface ProcessingMaterialProgress {
-    /** Name of the material */
+    /** Unique identifier or name of the material */
     name: string;
-    /** Number of items collected */
+
+    /** Current count of how many items have been collected */
     collected: number;
 }
 
 /**
- * Data structure for the processing popup state
+ * Central state management for the processing popup/modal.
+ * Contains all necessary data to display and manage the processing interface,
+ * including material requirements and collection status.
  */
 export interface ProcessingData {
-    /** Whether the popup is currently open */
+    /** Controls the visibility of the processing popup */
     isOpen: boolean;
-    /** Name of the item being processed */
+
+    /** Display name of the item being processed */
     itemName: string;
-    /** Total quantity required */
+
+    /** Total quantity needed to complete the processing */
     requiredQuantity: number;
-    /** List of materials needed for processing */
-    materials: any[]; // TODO: Replace 'any' with a more specific type
-    /** The original requirement item this processing is for */
+
+    /** 
+     * Collection of materials required for processing.
+     * @todo Replace 'any[]' with a strongly-typed interface for materials
+     */
+    materials: any[];
+
+    /** 
+     * Reference to the original requirement that triggered this processing.
+     * Used to maintain context between different parts of the application.
+     */
     requirementItem: string;
 }
 
 /**
- * Return type for the useProcessingManager hook
+ * Interface defining the return type of the useProcessingManager hook.
+ * Provides methods and state for managing the processing workflow.
  */
 export interface UseProcessingManagerReturn {
-    /** Current popup state and data */
+    /** Current state and data of the processing popup */
     popupData: ProcessingData;
-    /** Function to open the processing popup */
-    openProcessingPopup: (itemName: string, requiredQuantity: number, materials: any[], requirementItem: string) => void;
-    /** Function to close the processing popup */
+
+    /** 
+     * Opens the processing popup with the specified parameters.
+     * @param itemName - Name of the item being processed
+     * @param requiredQuantity - Total quantity needed
+     * @param materials - List of required materials
+     * @param requirementItem - Reference to the original requirement
+     */
+    openProcessingPopup: (
+        itemName: string,
+        requiredQuantity: number,
+        materials: any[],
+        requirementItem: string
+    ) => void;
+
+    /** Closes the processing popup and resets the state */
     closeProcessingPopup: () => void;
-    /** Callback when processing progress is saved */
-    onSaveProcessingProgress: (itemName: string, materials: ProcessingMaterialProgress[]) => void;
-    /** Function to get saved progress for a material */
+
+    /** 
+     * Handles saving the progress of material collection.
+     * @param itemName - Name of the item being processed
+     * @param materials - Updated collection of materials with their progress
+     */
+    onSaveProcessingProgress: (
+        itemName: string,
+        materials: ProcessingMaterialProgress[]
+    ) => void;
+
+    /** 
+     * Retrieves the saved progress for a specific material.
+     * @param itemName - Name of the item being processed
+     * @param materialName - Name of the material to check
+     * @returns The number of items collected for the specified material
+     */
     getSavedProgress: (itemName: string, materialName: string) => number;
 }
 
 /**
- * Props for the ProcessingManager component
+ * Props interface for the ProcessingManager component.
+ * Defines the data and callbacks needed to manage the processing UI.
  */
 export interface ProcessingManagerProps {
-    /** Current popup state and data */
+    /** Current state and data of the processing popup */
     popupData: ProcessingData;
-    /** Callback when the popup is closed */
+
+    /** Callback triggered when the popup is requested to close */
     onClose: () => void;
-    /** Callback when processing progress is saved */
+
+    /** 
+     * Callback for when processing progress is saved.
+     * @param itemName - Name of the item being processed
+     * @param materials - Updated collection of materials with their progress
+     */
     onSave: (itemName: string, materials: ProcessingMaterialProgress[]) => void;
-    /** Function to get saved progress for a material */
+
+    /** 
+     * Retrieves the saved progress for a specific material.
+     * @param itemName - Name of the item being processed
+     * @param materialName - Name of the material to check
+     * @returns The number of items collected for the specified material
+     */
     getSavedProgress: (itemName: string, materialName: string) => number;
 }

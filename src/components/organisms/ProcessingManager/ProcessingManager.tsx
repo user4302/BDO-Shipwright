@@ -3,8 +3,6 @@ import ProcessingModal, { ProcessingMaterial } from '../ProcessingModal/Processi
 import type { ProcessingManagerProps, ProcessingMaterialProgress } from '@/types/processing';
 import './ProcessingManager.css';
 
-
-
 /**
  * ProcessingManager component that renders and manages the processing modal
  * 

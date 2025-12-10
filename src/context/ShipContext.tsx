@@ -2,11 +2,31 @@ import React, { createContext, useContext, useCallback, useMemo } from 'react';
 import type { Ship } from '@/types/ships';
 import useShips from '@/hooks/useShips';
 
+/**
+ * Represents the progress of a processing material
+ * @property {string} name - The name of the material
+ * @property {number} collected - The number of items collected for this material
+ */
 type ProcessingMaterialProgress = {
     name: string;
     collected: number;
 };
 
+/**
+ * The shape of the ShipContext value
+ * @property {Ship[]} ships - List of all available ships
+ * @property {boolean} loading - Loading state for ships data
+ * @property {number | null} quickViewShipId - ID of the ship currently in quick view
+ * @property {Ship | null} selectedShip - Currently selected ship
+ * @property {(ship: Ship | null) => void} setSelectedShip - Function to set the selected ship
+ * @property {(shipId: number, materialIndex: number, collected: number) => void} handleUpdateProgress - Update progress for a material
+ * @property {(shipId: number, materialIndex: number) => void} handleIncrement - Increment material count by index
+ * @property {(shipId: number, materialIndex: number) => void} handleDecrement - Decrement material count by index
+ * @property {(shipId: number, itemName: string) => void} handleItemIncrement - Increment material count by item name
+ * @property {(shipId: number, itemName: string) => void} handleItemDecrement - Decrement material count by item name
+ * @property {(shipId: number, materialIndex: number, value: string) => void} handleManualInput - Handle manual input of material count
+ * @property {(id: number | null) => void} setQuickViewShipId - Set the quick view ship ID
+ */
 type ShipContextType = {
     ships: Ship[];
     loading: boolean;
@@ -24,6 +44,21 @@ type ShipContextType = {
 
 const ShipContext = createContext<ShipContextType | undefined>(undefined);
 
+/**
+ * ShipProvider component that provides ship-related state and actions to its children
+ * 
+ * @component
+ * @example
+ * ```tsx
+ * <ShipProvider>
+ *   <App />
+ * </ShipProvider>
+ * ```
+ * 
+ * @param {Object} props - The component props
+ * @param {React.ReactNode} props.children - Child components that will have access to the ship context
+ * @returns {React.ReactElement} The provider component
+ */
 export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const {
         ships,
@@ -35,8 +70,14 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateShipRequirements
     } = useShips();
 
+    // State for the currently selected ship
     const [selectedShip, setSelectedShip] = React.useState<Ship | null>(null);
 
+    /**
+     * Increments the collected count for a specific material by index
+     * @param {number} shipId - The ID of the ship
+     * @param {number} materialIndex - Index of the material in the requirements array
+     */
     const handleIncrement = useCallback((shipId: number, materialIndex: number) => {
         if (selectedShip?.id === shipId) {
             const requirement = selectedShip.requirements[materialIndex];
@@ -47,6 +88,11 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }, [selectedShip, handleUpdateProgress]);
 
+    /**
+     * Increments the collected count for a specific material by item name
+     * @param {number} shipId - The ID of the ship
+     * @param {string} itemName - Name of the material item
+     */
     const handleItemIncrement = useCallback((shipId: number, itemName: string) => {
         const ship = ships.find(s => s.id === shipId);
         if (!ship) return;
@@ -61,6 +107,11 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }, [ships, handleUpdateProgress]);
 
+    /**
+     * Decrements the collected count for a specific material by item name
+     * @param {number} shipId - The ID of the ship
+     * @param {string} itemName - Name of the material item
+     */
     const handleItemDecrement = useCallback((shipId: number, itemName: string) => {
         const ship = ships.find(s => s.id === shipId);
         if (!ship) return;
@@ -72,6 +123,11 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
     }, [ships, handleUpdateProgress]);
 
+    /**
+  * Decrements the collected count for a specific material by index
+  * @param {number} shipId - The ID of the ship
+  * @param {number} materialIndex - Index of the material in the requirements array
+  */
     const handleDecrement = useCallback((shipId: number, materialIndex: number) => {
         if (selectedShip?.id === shipId) {
             const current = selectedShip.requirements[materialIndex].collected || 0;
@@ -79,16 +135,30 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }, [selectedShip, handleUpdateProgress]);
 
+    /**
+     * Handles manual input of collected count for a material
+     * @param {number} shipId - The ID of the ship
+     * @param {number} materialIndex - Index of the material in the requirements array
+     * @param {string} value - The new value for the collected count
+     */
     const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
         const numValue = parseInt(value, 10);
         handleUpdateProgress(shipId, materialIndex, numValue);
     }, [handleUpdateProgress]);
 
+    /**
+     * Sets the quick view ship ID
+     * @param {number | null} id - The ID of the ship to show in quick view
+     */
     const setQuickViewShipId = useCallback((id: number | null) => {
         setQuickViewShipIdFromHook(id);
     }, [setQuickViewShipIdFromHook]);
 
-    // Processing related functions
+    /**
+ * Saves the progress of processing materials for a specific item
+ * @param {string} itemName - The name of the item being processed
+ * @param {ProcessingMaterialProgress[]} materials - Array of materials with their collected counts
+ */
     const onSaveProcessingProgress = useCallback((itemName: string, materials: ProcessingMaterialProgress[]) => {
         setShips(prevShips => {
             const updatedShips = [...prevShips];
@@ -124,6 +194,12 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
     }, []);
 
+    /**
+     * Retrieves the saved progress for a specific material
+     * @param {string} itemName - The name of the item
+     * @param {string} materialName - The name of the material
+     * @returns {number} The number of collected items for the material
+     */
     const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
         const ship = ships.find(ship =>
             ship.requirements.some((req: any) => req.item === itemName)
@@ -142,6 +218,7 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return 0;
     }, [ships]);
 
+    // Memoize the context value to prevent unnecessary re-renders
     const value = useMemo(() => ({
         ships,
         loading,
@@ -179,6 +256,11 @@ export const ShipProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
 };
 
+/**
+ * Custom hook to access the ship context
+ * @returns {ShipContextType} The ship context value
+ * @throws {Error} If used outside of a ShipProvider
+ */
 export const useShipContext = () => {
     const context = useContext(ShipContext);
     if (context === undefined) {

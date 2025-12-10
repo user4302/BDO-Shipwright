@@ -1,13 +1,27 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import Modal from '../../atoms/Modal/Modal';
 import Button from '../../atoms/Button';
-// Define the progress type locally since it's not exported from ships
+import './ProcessingModal.css';
+
+/**
+ * Represents the progress of a processing material
+ * @property {string} name - The name of the material
+ * @property {number} collected - The number of items collected for this material
+ */
 type ProcessingMaterialProgress = {
     name: string;
     collected: number;
 };
-import './ProcessingModal.css';
 
+/**
+ * Represents a material required for processing
+ * @property {string} name - The name of the material
+ * @property {number} quantity - Quantity needed per item
+ * @property {number} totalNeeded - Total quantity needed (quantity × required items)
+ * @property {number} [collected=0] - Number of items already collected (optional)
+ * @property {string} [processingType] - Type of processing required (e.g., 'Heating', 'Chopping') (optional)
+ * @property {string} [notes] - Additional notes about the material (optional)
+ */
 export interface ProcessingMaterial {
     name: string;
     quantity: number;
@@ -17,6 +31,16 @@ export interface ProcessingMaterial {
     notes?: string;
 }
 
+/**
+ * Props for the ProcessingModal component
+ * @property {boolean} isOpen - Controls the visibility of the modal
+ * @property {() => void} onClose - Callback when the modal is closed
+ * @property {string} itemName - Name of the item being processed
+ * @property {number} requiredQuantity - Number of items required
+ * @property {ProcessingMaterial[]} materials - List of materials needed for processing
+ * @property {(itemName: string, materials: ProcessingMaterialProgress[]) => void} onSaveProgress - Callback to save progress
+ * @property {(itemName: string, materialName: string) => number} getSavedProgress - Function to retrieve saved progress
+ */
 interface ProcessingModalProps {
     isOpen: boolean;
     onClose: () => void;
@@ -27,6 +51,29 @@ interface ProcessingModalProps {
     getSavedProgress: (itemName: string, materialName: string) => number;
 }
 
+/**
+ * A modal component for tracking and managing processing materials for ship building
+ * 
+ * @component
+ * @example
+ * ```tsx
+ * <ProcessingModal
+ *   isOpen={isProcessingModalOpen}
+ *   onClose={() => setProcessingModalOpen(false)}
+ *   itemName="Epheria Sailboat"
+ *   requiredQuantity={1}
+ *   materials={[
+ *     { name: "Pine Plywood", quantity: 5, totalNeeded: 5 },
+ *     { name: "Standardized Timber Square", quantity: 3, totalNeeded: 3 }
+ *   ]}
+ *   onSaveProgress={handleSaveProgress}
+ *   getSavedProgress={getSavedProgress}
+ * />
+ * ```
+ * 
+ * @param {ProcessingModalProps} props - The component props
+ * @returns {React.ReactElement | null} The modal component or null if not open
+ */
 export const ProcessingModal: React.FC<ProcessingModalProps> = ({
     isOpen,
     onClose,
@@ -36,23 +83,34 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
     onSaveProgress,
     getSavedProgress
 }) => {
+    // State to track the current materials and their collected status
     const [materials, setMaterials] = useState<ProcessingMaterial[]>([]);
 
-    // Initialize materials with saved progress when the popup opens
+    /**
+     * Initialize materials with saved progress when the modal opens
+     * or when dependencies change
+     */
     useEffect(() => {
-        if (isOpen && initialMaterials && initialMaterials.length > 0) {
+        if (isOpen && initialMaterials?.length > 0) {
             setMaterials(
                 initialMaterials.map(material => ({
                     ...material,
+                    // Initialize with saved progress or default to 0
                     collected: getSavedProgress(itemName, material.name) || 0
                 }))
             );
         }
     }, [isOpen, itemName, initialMaterials, getSavedProgress]);
 
+    /**
+     * Updates the collected quantity for a material and saves progress
+     * @param {number} index - Index of the material to update
+     * @param {number} newValue - New collected quantity value
+     */
     const updateCollected = useCallback((index: number, newValue: number) => {
         setMaterials(prevMaterials => {
             const updated = [...prevMaterials];
+            // Ensure value is within bounds [0, totalNeeded]
             const collected = Math.max(0, Math.min(newValue, updated[index].totalNeeded));
 
             updated[index] = {
@@ -60,7 +118,7 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
                 collected
             };
 
-            // Save progress using the callback
+            // Persist the updated progress
             onSaveProgress(itemName, updated.map(m => ({
                 name: m.name,
                 collected: m.collected || 0
@@ -70,20 +128,34 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
         });
     }, [itemName, onSaveProgress]);
 
+    /**
+     * Handles incrementing the collected quantity for a material
+     * @param {number} index - Index of the material to update
+     */
     const handleIncrement = useCallback((index: number) => {
         updateCollected(index, (materials[index]?.collected || 0) + 1);
     }, [materials, updateCollected]);
 
+    /**
+     * Handles decrementing the collected quantity for a material
+     * @param {number} index - Index of the material to update
+     */
     const handleDecrement = useCallback((index: number) => {
-        updateCollected(index, Math.max(0, (materials[0]?.collected || 0) - 1));
+        // Fix: Using materials[0] was incorrect, should use materials[index]
+        updateCollected(index, Math.max(0, (materials[index]?.collected || 0) - 1));
     }, [materials, updateCollected]);
 
+    /**
+     * Handles manual input of collected quantity
+     * @param {number} index - Index of the material to update
+     * @param {string} value - The new value as a string (from input)
+     */
     const handleManualInput = useCallback((index: number, value: string) => {
         const numValue = parseInt(value, 10) || 0;
         updateCollected(index, numValue);
     }, [updateCollected]);
 
-    // Calculate total progress as average of individual completion percentages
+    // Calculate overall progress as the average of individual material completion percentages
     const progressPercentage = materials.length > 0
         ? materials.reduce((sum, mat) => {
             const matPercent = Math.min(100, ((mat.collected || 0) / mat.totalNeeded) * 100);
@@ -91,7 +163,7 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
         }, 0) / materials.length
         : 0;
 
-    // Keep total collected for display
+    // Calculate total collected and needed materials for the header display
     const totalCollected = materials.reduce((sum, mat) => sum + (mat.collected || 0), 0);
     const totalNeeded = materials.reduce((sum, mat) => sum + mat.totalNeeded, 0);
 
