@@ -16,11 +16,11 @@ import './Button.css';
  * Props for the Button component
  * @interface ButtonProps
  */
-interface ButtonProps {
+export interface ButtonProps {
     /** Content to display inside the button */
     children: React.ReactNode;
     /** Click handler function */
-    onClick?: () => void;
+    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
     /** Visual style variant of the button */
     variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'link' | 'icon';
     /** Size variant of the button */

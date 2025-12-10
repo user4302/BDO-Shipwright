@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.13.2] - 2025-12-10
+
+### Added
+- QuickViewModal component to replace QuickViewPopup
+- IconButton component for icon-only buttons
+- Comprehensive JSDoc documentation for all components
+- TypeScript type safety improvements
+
+### Changed
+- Refactored QuickViewPopup to use Modal and Button atomic components
+- Updated Button component to properly type onClick handlers
+- Improved component architecture with atomic design principles
+- Enhanced code documentation and comments
+
+### Fixed
+- TypeScript errors in Button component onClick handlers
+- Import/export issues with ButtonProps interface
+- Component type definitions and prop handling
+
 ## [0.13.1] - 2025-12-10
 
 ### Refactor
