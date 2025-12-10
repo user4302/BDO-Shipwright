@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.13.0] - 2025-12-10
+
+### Version Update
+- Bumped version to 0.13.0 across all configuration and source files
+- Updated version references in package.json, VERSION file, and UI
+- Synchronized version constants across the codebase
+
+### Documentation
+- Updated CHANGELOG.md with detailed version history
+- Added version badge and architecture info to README.md
+- Ensured consistent version display in the application title
+
+### Maintenance
+- Standardized version management approach
+- Improved version-related constants organization
+- Added version tracking in application configuration
+
 ## [0.12.11] - 2025-12-10
 
 ### Added

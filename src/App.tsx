@@ -17,7 +17,7 @@ import shipsData from './data/ships.json';
 // Constants for data persistence
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.12.11';
+const APP_VERSION = '0.13.0';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/";
 
 function App() {

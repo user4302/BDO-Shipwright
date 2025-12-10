@@ -5,7 +5,7 @@
 export const APP_CONFIG = {
     STORAGE_KEY: 'bdo_ship_tracker_data',
     DATA_SCHEMA_VERSION: '1.0',
-    APP_VERSION: '0.12.11',
+    APP_VERSION: '0.13.0',
     BDOCODEX_URL_PREFIX: 'https://bdocodex.com/us/item/',
     DEBOUNCE_DELAY: 300,
     ANIMATION_DURATION: 300,
