@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import { Ship } from '@/types/ships';
 import styles from './ShipList.module.css';
+import ShipCard from '../ShipCard/ShipCard';
 
 // TypeScript declaration for LeaderLine
 declare const LeaderLine: any;
@@ -52,30 +53,19 @@ const ShipNode: React.FC<ShipNodeProps> = ({ ship, level, onSelect, onToggleComp
             className={styles.shipNode}
             style={{ '--level': level } as React.CSSProperties}
         >
-            <div
-                id={`ship-${ship.ship_name.replace(/[:\s]/g, '-')}`}
-                className={`${styles.shipCard} ${ship.isCompleted ? styles.completed : ''}`}
+            <ShipCard
+                ship={{
+                    ...ship,
+                    isCompleted: ship.isCompleted || completion >= 100
+                }}
                 onClick={() => onSelect(ship)}
+                className={styles.shipNodeCard}
                 style={{
                     position: 'relative',
                     zIndex: 10,
                     backgroundColor: 'rgba(30, 35, 42, 0.9)'
                 }}
-            >
-                <div className={styles.shipName}>{ship.ship_name}</div>
-                <div className={styles.progressContainer}>
-                    <div
-                        className={styles.progressBar}
-                        style={{ width: `${completion}%` }}
-                    />
-                    <span className={styles.progressText}>
-                        {completion.toFixed(3)}%
-                    </span>
-                </div>
-                {ship.isCompleted && (
-                    <div className={styles.completedBadge}>✓</div>
-                )}
-            </div>
+            />
 
             {hasChildren && (
                 <div className={styles.childrenContainer}>
@@ -183,7 +173,6 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
     const drawConnections = useCallback(() => {
         if (!window.LeaderLine) return;
 
-        // Wait for the next tick to ensure all elements are rendered
         requestAnimationFrame(() => {
             // Clear existing lines
             Object.values(lineRefs.current).forEach(line => line && line.remove());
@@ -219,32 +208,54 @@ const ShipList: React.FC<ShipListProps> = ({ ships, onShipSelect }) => {
             ];
 
             connections.forEach((conn: Connection) => {
-                const startElement = document.getElementById(`ship-${conn.from.replace(/[\s:]/g, '-')}`);
-                const endElement = document.getElementById(`ship-${conn.to.replace(/[\s:]/g, '-')}`);
+                // Update the ID generation to match ShipCard
+                const getElementId = (name: string) =>
+                    `ship-${name.replace(/[\s:]+/g, '-').toLowerCase()}`;
+
+                const startId = getElementId(conn.from);
+                const endId = getElementId(conn.to);
+
+                const startElement = document.getElementById(startId);
+                const endElement = document.getElementById(endId);
 
                 if (startElement && endElement) {
                     // Remove any existing line between these elements
-                    const existingLine = lineRefs.current[`${conn.from}-${conn.to}`];
-                    if (existingLine) {
-                        existingLine.remove();
+                    const lineKey = `${startId}-${endId}`;
+                    if (lineRefs.current[lineKey]) {
+                        lineRefs.current[lineKey].remove();
                     }
 
-                    // Create a new line
-                    const line = new window.LeaderLine({
-                        start: startElement,
-                        end: endElement,
-                        color: 'rgba(52, 152, 219, 0.6)',
-                        size: 5,
-                        path: 'grid',
-                        startSocket: 'bottom',
-                        endSocket: 'top',
-                        startSocketGravity: 15,
-                        endSocketGravity: -15,
-                        dash: { animation: true }
-                    });
+                    try {
+                        // Create a new line with dotted style
+                        const line = new window.LeaderLine({
+                            start: startElement,
+                            end: endElement,
+                            color: 'rgba(52, 152, 219, 0.6)',
+                            size: 5,
+                            path: 'grid',
+                            startSocket: 'bottom',
+                            endSocket: 'top',
+                            startSocketGravity: 30,
+                            endSocketGravity: -30,
+                            startPlug: 'behind',
+                            endPlug: 'behind',
+                            startPlugSize: 1.5,
+                            endPlugSize: 1.5,
+                            dash: {
+                                animation: true,
+                            }
+                        });
 
-                    // Store line reference
-                    lineRefs.current[`${conn.from}-${conn.to}`] = line;
+                        // Store line reference
+                        lineRefs.current[lineKey] = line;
+                    } catch (error) {
+                        console.error(`Error creating line from ${startId} to ${endId}:`, error);
+                    }
+                } else {
+                    console.warn(`Could not find elements for connection: ${startId} -> ${endId}`, {
+                        startElement: !!startElement,
+                        endElement: !!endElement
+                    });
                 }
             });
         });

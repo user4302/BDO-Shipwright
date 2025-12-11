@@ -42,10 +42,32 @@
 
 /* Make sure the line is behind the cards */
 .leader-line>svg {
-    position: absolute;
+    position: absolute !important;
     left: 0;
     top: 0;
     overflow: visible !important;
+}
+
+/* Style for the connection line */
+.leader-line-line {
+    stroke: rgba(52, 152, 219, 0.7) !important;
+    stroke-width: 2px !important;
+    stroke-dasharray: 6, 4 !important;
+    stroke-linecap: round !important;
+}
+
+/* Style for the connection path */
+.leader-line-path {
+    stroke: rgba(52, 152, 219, 0.7) !important;
+    stroke-width: 2px !important;
+    stroke-dasharray: 6, 4 !important;
+    stroke-linecap: round !important;
+    fill: none !important;
+}
+
+/* Add a subtle shadow to the line for better visibility */
+.leader-line-shadow {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 /* Ship card styling */

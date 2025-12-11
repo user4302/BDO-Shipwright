@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.12.11] - 2025-12-11
+
+### Added
+- Added ShipCard component for better code organization and reusability
+- Enhanced ship card styling with hover effects and better visual hierarchy
+- Added support for Bootstrap Icons for the completed badge
+
+### Changed
+- Refactored ShipList to use the new ShipCard component
+- Updated connection line styling for better visibility
+- Improved error handling in the connection drawing logic
+
+### Fixed
+- Fixed an issue with ship card IDs not matching between components
+- Fixed connection lines not appearing between ship cards
+- Improved cleanup of LeaderLine instances when unmounting
+
 ## [0.12.10] - 2025-12-10
 
 ### Fixed
