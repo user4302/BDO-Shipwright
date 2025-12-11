@@ -105,24 +105,39 @@ export class StorageService {
     }
 
     /**
-     * Exports the current ship data as a JSON string
-     * @returns {string} JSON string containing the ship data
-     * @throws {Error} If there's no data to export
+     * Exports the current ship data as a JSON file download
+     * @returns {void}
+     * @throws {Error} If there's no data to export or download fails
      * @example
      * try {
-     *     const jsonData = StorageService.exportData();
-     *     // Save jsonData to a file or transfer it
+     *     StorageService.exportData();
      * } catch (error) {
      *     console.error('Export failed:', error.message);
      * }
      */
-    static exportData(): string {
+    static exportData(): void {
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
             if (!stored) {
                 throw new Error('No data to export');
             }
-            return stored;
+
+            // Parse the stored data to add metadata
+            const data = JSON.parse(stored);
+            const dataToExport = {
+                ...data,
+                version: '1.0', // Using a fixed version since we're not using environment variables
+                exportedAt: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(dataToExport, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+            const exportFileDefaultName = `bdo-ship-tracker-${new Date().toISOString().split('T')[0]}.json`;
+
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
         } catch (error) {
             console.error('Error exporting data:', error);
             throw error;
@@ -177,5 +192,59 @@ export class StorageService {
      */
     static hasData(): boolean {
         return localStorage.getItem(STORAGE_KEY) !== null;
+    }
+
+    /**
+     * Handles the file import process from an input change event
+     * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event
+     * @returns {Promise<Ship[] | null>} The imported ships data or null if import fails
+     * @example
+     * // In a React component:
+     * <input
+     *     type="file"
+     *     accept=".json"
+     *     onChange={async (e) => {
+     *         const importedShips = await StorageService.handleFileImport(e);
+     *         if (importedShips) {
+     *             // Handle successful import
+     *         }
+     *     }}
+     * />
+     */
+    static async handleFileImport(event: React.ChangeEvent<HTMLInputElement>): Promise<Ship[] | null> {
+        const file = event.target.files?.[0];
+        if (!file) return null;
+
+        return new Promise((resolve) => {
+            const fileReader = new FileReader();
+
+            fileReader.onload = (e) => {
+                try {
+                    const content = e.target?.result as string;
+                    if (!content) {
+                        throw new Error('No content in file');
+                    }
+
+                    // Import the data
+                    StorageService.importData(content);
+
+                    // Load and return the imported data
+                    const importedShips = StorageService.loadData();
+                    resolve(importedShips);
+                } catch (error) {
+                    console.error('Error importing file:', error);
+                    alert('Error importing data. Please check the file and try again.');
+                    resolve(null);
+                }
+            };
+
+            fileReader.onerror = () => {
+                console.error('Error reading file');
+                alert('Error reading file. Please try again.');
+                resolve(null);
+            };
+
+            fileReader.readAsText(file, 'UTF-8');
+        });
     }
 }

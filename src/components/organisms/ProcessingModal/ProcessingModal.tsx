@@ -173,15 +173,12 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
         <Modal
             isOpen={isOpen}
             onClose={onClose}
-            title={`Processing: ${itemName} (x${requiredQuantity})`}
+            title={`Process ${itemName}`}
             size="lg"
         >
             <div className="processing-modal">
                 <div className="materials-list">
-                    <div className="popup-header">
-                        <h3>{itemName}</h3>
-                        <p>x{requiredQuantity}</p>
-                    </div>
+                    <p>Required: {requiredQuantity} {itemName}{requiredQuantity > 1 ? 's' : ''}</p>
                     <div className="progress-bar">
                         <div
                             className="progress-fill"

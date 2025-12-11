@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.14.0] - 2025-12-11
+
+### Added
+- Processing workflow for ship materials
+- New ProcessingModal component for tracking material processing
+- Enhanced RequirementItem with process buttons for materials that require processing
+- Better state management for processing progress
+
+### Changed
+- Refactored StorageService for better data handling
+- Moved export/import logic to StorageService
+- Improved error handling and user feedback
+- Updated UI for better mobile experience
+- Removed unused ShipCard component
+
+### Fixed
+- Fixed issues with data persistence
+- Improved type safety throughout the application
+- Better handling of edge cases in data operations
+
 ## [0.13.8] - 2025-12-11
 
 ### Added

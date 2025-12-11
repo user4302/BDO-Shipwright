@@ -1,20 +1,25 @@
 /**
  * Represents the progress of collecting a specific material for processing
  */
+/**
+ * Represents the progress of collecting a specific material for processing
+ */
 export interface ProcessingMaterialProgress {
     /** Name of the material */
     name: string;
     /** Number of materials collected */
     collected: number;
+    /** Total quantity needed */
+    quantity: number;
 }
 
 /**
  * Tracks the processing progress of an item and its required materials
  */
 export interface ProcessingProgress {
-    /** Name of the item being processed */
-    itemName: string;
-    /** List of materials and their collection progress */
+    /** Type of processing (e.g., "Heating", "Chopping") */
+    type: string;
+    /** Materials required for this processing step */
     materials: ProcessingMaterialProgress[];
 }
 
@@ -31,14 +36,19 @@ export interface MaterialRequirement {
     /** Methods to obtain this material */
     methods: string[];
     /** Black Desert Online item ID */
-    bdo_item_id: number;
-    /** Progress of processing required materials (if applicable) */
-    processingProgress?: ProcessingProgress[];
+    bdo_item_id?: number;
+    /** Black Desert Online mount ID (for ships) */
+    bdo_mount_id?: number;
+    /** Processing configuration for this material */
+    processing?: {
+        /** Whether this material requires processing */
+        required: boolean;
+        /** Processing steps required to create this material */
+        steps?: ProcessingProgress[];
+    };
 }
 
-/**
- * Represents a ship that can be built in the game
- */
+// Update the Ship interface to remove the processing property
 export interface Ship {
     /** Unique identifier for the ship */
     id: number;

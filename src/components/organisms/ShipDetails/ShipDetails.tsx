@@ -14,78 +14,66 @@
  * />
  */
 
-import React from 'react';
-import { Ship } from '../../../types/ships';
+import React, { useState, useContext } from 'react';
 import { useShipContext } from '../../../context/ShipContext';
+import { Ship } from '../../../types/ships';
 import ShipHeader from '../../molecules/ShipHeader/ShipHeader';
 import RequirementItem from '../../molecules/RequirementItem/RequirementItem';
 import Card from '../../molecules/Card/Card';
+import ProcessingModal from '../ProcessingModal/ProcessingModal';
 import './ShipDetails.css';
 
-/**
- * Props for the ShipDetails component
- * @interface ShipDetailsProps
- */
 interface ShipDetailsProps {
-    /** The ship data to display */
     ship: Ship;
-    /** Callback function when the back button is clicked */
     onBack?: () => void;
-    /** Callback function when a requirement's quantity is incremented */
-    /** Whether to show action buttons for increment/decrement */
-    showActions?: boolean;
-    /** Additional CSS class names */
     className?: string;
+    showActions?: boolean;
 }
 
-/**
- * ShipDetails Component
- * 
- * Displays detailed ship information including a header and a list of requirements.
- * Sorts requirements to show incomplete items first, followed by completed ones.
- * 
- * @param {ShipDetailsProps} props - Component props
- * @returns {JSX.Element} The rendered ship details component
- */
 const ShipDetails: React.FC<ShipDetailsProps> = ({
     ship: initialShip,
     onBack,
-    showActions = true,
-    className = ''
+    className = '',
+    showActions = true
 }) => {
-    // Get the latest ship data and handlers from context
     const context = useShipContext();
-    if (!context) {
-        throw new Error('ShipDetails must be used within a ShipProvider');
-    }
+    const [selectedRequirement, setSelectedRequirement] = useState<Ship['requirements'][0] | null>(null);
 
-    const { ships } = context;
+    // Get the latest ship data from context
+    const ship = context?.ships?.find(s => s.id === initialShip.id) || initialShip;
 
-    // Find the current ship in the context to ensure we have the latest data
-    const ship = ships.find(s => s.id === initialShip.id) || initialShip;
-
-    // Sort requirements to show incomplete items first, then sort alphabetically
+    // Sort requirements by completion status (incomplete first)
     const sortedRequirements = [...ship.requirements].sort((a, b) => {
-        // Incomplete items first
         const aComplete = (a.collected || 0) >= a.quantity;
         const bComplete = (b.collected || 0) >= b.quantity;
-        if (aComplete !== bComplete) return aComplete ? 1 : -1;
-        // Then alphabetically
-        return a.item.localeCompare(b.item);
+        return aComplete === bComplete ? 0 : aComplete ? 1 : -1;
     });
 
-    // Handle increment action - matches RequirementItem's expected signature
     const handleIncrementClick = (itemName: string) => {
-        if (context.handleItemIncrement) {
+        if (context?.handleItemIncrement) {
             context.handleItemIncrement(ship.id, itemName);
         }
     };
 
-    // Handle decrement action - matches RequirementItem's expected signature
     const handleDecrementClick = (itemName: string) => {
-        if (context.handleItemDecrement) {
+        if (context?.handleItemDecrement) {
             context.handleItemDecrement(ship.id, itemName);
         }
+    };
+
+    const handleOpenProcessingModal = (requirement: Ship['requirements'][0]) => {
+        setSelectedRequirement(requirement);
+    };
+
+    const handleSaveProgress = (itemName: string, materials: any[]) => {
+        // TODO: Implement save progress logic
+        console.log('Saving progress for', itemName, materials);
+        setSelectedRequirement(null);
+    };
+
+    const getSavedProgress = (itemName: string, materialName: string): number => {
+        // TODO: Implement get saved progress logic
+        return 0;
     };
 
     return (
@@ -105,11 +93,33 @@ const ShipDetails: React.FC<ShipDetailsProps> = ({
                             requirement={requirement}
                             onIncrement={showActions ? () => handleIncrementClick(requirement.item) : undefined}
                             onDecrement={showActions ? () => handleDecrementClick(requirement.item) : undefined}
+                            onOpenProcessingModal={handleOpenProcessingModal}
                             showActions={showActions}
                         />
                     ))}
                 </div>
             </Card>
+
+            {/* Processing Modal */}
+            {selectedRequirement?.processing?.steps && (
+                <ProcessingModal
+                    isOpen={!!selectedRequirement}
+                    onClose={() => setSelectedRequirement(null)}
+                    itemName={selectedRequirement.item}
+                    requiredQuantity={selectedRequirement.quantity}
+                    materials={selectedRequirement.processing.steps.flatMap(step =>
+                        step.materials.map(material => ({
+                            name: material.name,
+                            quantity: material.quantity || 1,
+                            totalNeeded: material.quantity || 1,
+                            collected: material.collected || 0,
+                            processingType: step.type
+                        }))
+                    )}
+                    onSaveProgress={handleSaveProgress}
+                    getSavedProgress={getSavedProgress}
+                />
+            )}
         </div>
     );
 };

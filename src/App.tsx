@@ -22,22 +22,10 @@ import type { Ship } from './types/ships';
 import { StorageService } from './services/storageService';
 
 /**
- * Key used for storing data in localStorage
- * @constant {string}
- */
-const STORAGE_KEY = 'bdo_ship_tracker_data';
-
-/**
- * Current schema version for data structure validation
- * @constant {string}
- */
-const DATA_SCHEMA_VERSION = '1.0';
-
-/**
  * Current application version for reference
  * @constant {string}
  */
-const APP_VERSION = '0.13.8';
+const APP_VERSION = '0.13.9';
 
 /**
  * Base URL for BDO Codex item lookups
@@ -57,7 +45,8 @@ function App() {
         setSelectedShip,
         setShips,
         handleUpdateProgress,
-        initializeShips
+        initializeShips,
+        getSavedProgress
     } = useShipContext();
 
     /**
@@ -125,95 +114,24 @@ function App() {
     }, [setSelectedShip]);
 
 
-    /**
-     * Gets the saved progress for a specific material.
-     * @param {string} itemName - Name of the item
-     * @param {string} materialName - Name of the material
-     * @returns {number} The collected quantity
-     */
-    const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
-        const ship = ships.find(ship =>
-            ship.requirements.some(req => req.item === itemName)
-        );
-
-        if (!ship) return 0;
-
-        const requirement = ship.requirements.find(req => req.item === itemName);
-        if (!requirement) return 0;
-
-        const material = requirement.processingProgress
-            ?.flatMap((p: any) => p.materials)
-            .find((m: any) => m.name === materialName);
-
-        return material ? material.collected : 0;
-    }, [ships]);
 
     /**
-     * Exports the current ship data as a JSON file.
-     */
-    const exportData = useCallback(() => {
-        try {
-            const dataToExport = {
-                version: DATA_SCHEMA_VERSION,
-                lastUpdated: new Date().toISOString(),
-                ships: ships.map(ship => ({
-                    id: ship.id,
-                    isCompleted: ship.isCompleted || false,
-                    requirements: ship.requirements.map(req => ({
-                        item: req.item,
-                        collected: req.collected || 0,
-                        processingProgress: req.processingProgress
-                    }))
-                }))
-            };
-
-            const dataStr = JSON.stringify(dataToExport, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
-
-            const exportFileDefaultName = `bdo-ship-tracker-${new Date().toISOString().split('T')[0]}.json`;
-
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
-            linkElement.click();
-        } catch (error) {
-            console.error('Error exporting data:', error);
-        }
-    }, [ships]);
-
-    /**
-     * Handles importing ship data from a JSON file.
+     * Handles file import for ship data
      * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event
      */
-    const handleFileImport = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-        const fileReader = new FileReader();
-        const file = event.target.files?.[0];
+    const handleFileImport = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const importedShips = await StorageService.handleFileImport(event);
+        if (importedShips) {
+            setShips(importedShips);
 
-        if (!file) return;
-
-        fileReader.readAsText(file, 'UTF-8');
-        fileReader.onload = e => {
-            try {
-                const content = e.target?.result as string;
-                // Use StorageService to handle the import
-                StorageService.importData(content);
-
-                // Reload the ships data from storage to update the UI
-                const loadedShips = StorageService.loadData();
-                if (loadedShips) {
-                    setShips(loadedShips);
-
-                    // Update the selected ship if needed
-                    if (selectedShip) {
-                        const updatedShip = loadedShips.find(s => s.id === selectedShip.id);
-                        if (updatedShip) setSelectedShip(updatedShip);
-                    }
-                }
-            } catch (error) {
-                console.error('Error importing data:', error);
-                alert('Error importing data. Please check the file and try again.');
+            // Update the selected ship if needed
+            if (selectedShip) {
+                const updatedShip = importedShips.find(s => s.id === selectedShip.id);
+                if (updatedShip) setSelectedShip(updatedShip);
             }
-        };
+        }
+        // Clear the input to allow re-importing the same file
+        event.target.value = '';
     }, [selectedShip, setShips, setSelectedShip]);
 
     // Initialize ship management hook with correct types
@@ -223,14 +141,16 @@ function App() {
         (ship: Ship | null) => setSelectedShip(ship)
     );
 
+    // Memoize callbacks with useCallback
+    const handleExport = useCallback(() => {
+        try {
+            StorageService.exportData();
+        } catch (error) {
+            console.error('Error exporting data:', error);
+            alert('Error exporting data. Please check the file and try again.');
+        }
+    }, []);
 
-    /**
-     * Handles clicks on the processing button for an item.
-     * @param {string} itemName - Name of the item
-     * @param {any} item - The item data
-     * @param {number} requiredQuantity - Total quantity needed
-     * @param {string} requirementItem - The original requirement item name
-     */
     // Handle processing click for items
     const handleProcessingClick = useCallback((itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
         if (!selectedShip) return;
@@ -304,7 +224,7 @@ function App() {
                                         variant="ghost"
                                         size="md"
                                         onClick={() => {
-                                            exportData();
+                                            handleExport();
                                             setIsMenuOpen(false);
                                         }}
                                         className="menu-item w-full justify-start"

@@ -42,6 +42,7 @@ type ShipContextType = {
     handleManualInput: (shipId: number, materialIndex: number, value: string) => void;
     setQuickViewShipId: (id: number | null) => void;
     initializeShips: () => Ship[];
+    getSavedProgress: (itemName: string, materialName: string) => number;
 };
 
 const ShipContext = createContext<ShipContextType | undefined>(undefined);

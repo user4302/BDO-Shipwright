@@ -14,6 +14,7 @@
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import { Ship } from '@/types/ships';
 import styles from './ShipList.module.css';
+import ShipCard from '../ShipCard/ShipCard';
 
 // TypeScript declaration for LeaderLine library
 declare const LeaderLine: any;
