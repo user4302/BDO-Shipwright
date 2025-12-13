@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.12] - 2025-12-13
+
+### Changed
+- Reorganized CSS styles between ShipCard and ShipList components for better maintainability
+- Moved all ship card specific styles to ShipCard.module.css
+- Improved responsive design for mobile devices
+- Enhanced progress text visibility with better contrast and positioning
+
 ## [0.12.11] - 2025-12-11
 
 ### Added
