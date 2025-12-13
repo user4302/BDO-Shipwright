@@ -9,7 +9,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.12.14';
+const APP_VERSION = '0.12.15';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -482,17 +482,6 @@ function App() {
                                         methods={req.methods}
                                         bdoItemId={req.bdo_item_id}
                                         hasProcessingMethod={hasProcessingMethod(req)}
-                                        onOpenProcessingPopup={() => {
-                                            if (req.processing_progress) {
-                                                setPopupData({
-                                                    isOpen: true,
-                                                    itemName: req.item,
-                                                    requiredQuantity: req.quantity - (req.collected || 0),
-                                                    materials: req.processing_progress,
-                                                    requirementItem: req.item
-                                                });
-                                            }
-                                        }}
                                         bdoCodexUrl={req.bdo_item_id ? `${BDOCODEX_URL_PREFIX}${req.bdo_item_id}` : undefined}
                                         onProcessingClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
                                     />

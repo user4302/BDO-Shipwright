@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.12.15] - 2025-12-14
+
+### Fixed
+- Removed unused `onOpenProcessingPopup` prop from `ShipRequirementItem` component in `App.tsx`
+
 ## [0.12.14] - 2025-12-14
 
 ### Fixed
