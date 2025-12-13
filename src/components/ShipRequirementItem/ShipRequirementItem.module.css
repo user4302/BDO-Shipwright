@@ -1,0 +1,205 @@
+/* src/components/ShipRequirementItem/ShipRequirementItem.module.css */
+.requirementItem {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    position: relative;
+    padding-bottom: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.requirementItem:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.requirementItem.completed {
+    border-left: 4px solid var(--success-color, #2ecc71);
+    background: rgba(46, 204, 113, 0.05);
+}
+
+.requirementHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.itemName {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.processingBadge {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.quantity {
+    font-size: 1rem;
+    color: var(--text-secondary, #a0a0a0);
+    font-weight: 500;
+}
+
+.quantityText {
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.quantityText:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.quantityInput {
+    width: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.progressBar {
+    height: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0.75rem 0;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color, #3498db), var(--success-color, #2ecc71));
+    border-radius: 3px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.progressFill.completed {
+    background: var(--success-color, #2ecc71);
+}
+
+.actions {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.actionButton {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.actionButton:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.actionButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.increment {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+}
+
+.increment:hover:not(:disabled) {
+    background: rgba(46, 204, 113, 0.3);
+}
+
+.decrement {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.decrement:hover:not(:disabled) {
+    background: rgba(231, 76, 60, 0.3);
+}
+
+.processingButton {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 0.5rem;
+}
+
+.processingButton:hover {
+    background: rgba(255, 193, 7, 0.3);
+    transform: translateY(-1px);
+}
+
+.requirementMethods {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.requirementMethods h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #a0a0a0);
+}
+
+.methodList {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style-type: disc;
+}
+
+.methodItem {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #a0a0a0);
+    margin-bottom: 0.25rem;
+}
+
+.bdoCodexLink {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #3498db;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+}
+
+.bdoCodexLink:hover {
+    color: #5dade2;
+    text-decoration: underline;
+}

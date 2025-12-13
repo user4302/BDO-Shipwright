@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.12.13] - 2025-12-14
+
+### Fixed
+- Resolved type mismatch in MaterialRequirement interface by changing `bdo_item_id` from string to number to match actual data structure
+- Updated ShipRequirementItem component to handle number type for bdoItemId prop
+- Fixed processing progress type definitions in MaterialRequirement interface
+- Standardized processing progress property naming between `processing_progress` and `processingProgress`
+
+### Refactored
+- Replaced manual requirement rendering in App.tsx with new ShipRequirementItem component
+- Improved type safety across ship requirement handling
+- Enhanced component structure by moving requirement item logic to a dedicated component
+
+### UI/UX
+- Improved type safety in ship requirement handling
+- Enhanced code maintainability by centralizing requirement item rendering logic
+- Added proper TypeScript types for better development experience
+
 ## [0.12.12] - 2025-12-13
 
 ### Changed

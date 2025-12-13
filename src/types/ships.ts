@@ -14,7 +14,8 @@ export interface MaterialRequirement {
     collected?: number;
     methods: string[];
     bdo_item_id: number;
-    processingProgress?: ProcessingProgress[];
+    processing_progress?: any[];
+    processingProgress?: any[];
 }
 
 export interface Ship {

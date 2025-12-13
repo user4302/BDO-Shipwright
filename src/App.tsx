@@ -3,6 +3,7 @@ import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
 import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
+import ShipRequirementItem from './components/ShipRequirementItem/ShipRequirementItem';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
 
@@ -388,6 +389,15 @@ function App() {
         });
     };
 
+    const handleUpdateShip = (updatedShip: Ship) => {
+        setShips(prevShips =>
+            prevShips.map(ship =>
+                ship.id === updatedShip.id ? updatedShip : ship
+            )
+        );
+        setSelectedShip(updatedShip);
+    };
+
     if (loading) {
         return (
             <div className="loading">
@@ -482,84 +492,38 @@ function App() {
                         </div>
                         <h2>{selectedShip.ship_name}</h2>
                         <div className="requirements-list">
-                            {selectedShip.requirements.map((req, index) => (
-                                <div key={index} className="requirement-item">
-                                    <div className="requirement-header">
-                                        <span className="item-name">{req.item}</span>
-                                        <div className="quantity-controls">
-                                            <button
-                                                className="quantity-btn"
-                                                onClick={() => handleDecrement(selectedShip.id, index)}
-                                                aria-label="Decrease quantity"
-                                            >
-                                                -
-                                            </button>
-                                            <input
-                                                type="number"
-                                                min="0"
-                                                max={req.quantity}
-                                                value={req.collected || 0}
-                                                onChange={(e) => handleManualInput(selectedShip.id, index, e.target.value)}
-                                                onWheel={preventWheel}
-                                                className="quantity-input"
-                                                aria-label={`${req.item} quantity`}
-                                            />
-                                            <button
-                                                className="quantity-btn"
-                                                onClick={() => handleIncrement(selectedShip.id, index)}
-                                                aria-label="Increase quantity"
-                                            >
-                                                +
-                                            </button>
-                                            <span className="required-quantity">/ {req.quantity}</span>
-                                        </div>
-                                    </div>
-                                    <div className="progress-bar">
-                                        <div
-                                            className="progress-fill"
-                                            style={{
-                                                width: `${(Math.min(100, ((req.collected || 0) / req.quantity) * 100)).toFixed(3)}%`,
-                                                backgroundColor: (req.collected || 0) >= req.quantity ? '#2ecc71' : '#3498db'
-                                            }}
-                                        />
-                                        <div className="progress-text">
-                                            {req.collected || 0} / {req.quantity}
-                                        </div>
-                                    </div>
-                                    {req.methods && (
-                                        <div className="requirement-methods">
-                                            <h4>How to obtain:</h4>
-                                            <ul className="method-list">
-                                                {req.methods.map((method, i) => (
-                                                    <li key={i} className="method-item">{method}</li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    )}
-                                    {req.bdo_item_id && (
-                                        <a
-                                            href={BDOCODEX_URL_PREFIX + req.bdo_item_id}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="bdocodex-link"
-                                        >
-                                            View on BDO Codex
-                                        </a>
-                                    )}
-                                    <div className="item-name-container">
-                                        {hasProcessingMethod(req) && (
-                                            <button
-                                                type="button"
-                                                className="processing-btn"
-                                                title="Show Processing Requirements"
-                                                onClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
-                                            >
-                                                <i className="bi bi-hammer"></i>
-                                            </button>
-                                        )}
-                                    </div>
-                                </div>
-                            ))}
+                            <div className="requirements-list">
+                                {selectedShip.requirements.map((req, index) => (
+                                    <ShipRequirementItem
+                                        key={`${req.item}-${index}`}
+                                        item={req.item}
+                                        quantity={req.quantity}
+                                        collected={req.collected || 0}
+                                        processingProgress={req.processingProgress}
+                                        onUpdateCollected={(newValue) => {
+                                            const updatedShip = { ...selectedShip };
+                                            updatedShip.requirements[index].collected = newValue;
+                                            handleUpdateShip(updatedShip);
+                                        }}
+                                        methods={req.methods}
+                                        bdoItemId={req.bdo_item_id}
+                                        hasProcessingMethod={hasProcessingMethod(req)}
+                                        onOpenProcessingPopup={() => {
+                                            if (req.processing_progress) {
+                                                setPopupData({
+                                                    isOpen: true,
+                                                    itemName: req.item,
+                                                    requiredQuantity: req.quantity - (req.collected || 0),
+                                                    materials: req.processing_progress,
+                                                    requirementItem: req.item
+                                                });
+                                            }
+                                        }}
+                                        bdoCodexUrl={req.bdo_item_id ? `${BDOCODEX_URL_PREFIX}${req.bdo_item_id}` : undefined}
+                                        onProcessingClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
+                                    />
+                                ))}
+                            </div>
                         </div>
                     </div>
                 )}
