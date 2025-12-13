@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.14] - 2025-12-14
+
+### Fixed
+- Added scroll wheel prevention for number inputs in ShipRequirementItem component
+- Reordered action buttons in ShipRequirementItem to prioritize processing button
+- Removed unused ShipDetailsHeader component and its styles
+- Cleaned up unused imports and variables in App.tsx
+
+### UI/UX
+- Improved mobile layout for requirement items
+- Enhanced button positioning and spacing in the requirements list
+- Added better visual feedback for interactive elements
+
 ## [0.12.13] - 2025-12-14
 
 ### Fixed

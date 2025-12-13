@@ -9,7 +9,7 @@ import shipsData from './data/ships.json';
 
 const STORAGE_KEY = 'bdo_ship_tracker_data';
 const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.12.12';
+const APP_VERSION = '0.12.14';
 const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
@@ -183,15 +183,6 @@ function App() {
         }
     }, [selectedShip, updateShipRequirements]);
 
-    const handleIncrement = useCallback((shipId: number, materialIndex: number) => {
-        if (selectedShip?.id === shipId) {
-            const requirement = selectedShip.requirements[materialIndex];
-            const current = requirement.collected || 0;
-            if (current < requirement.quantity) {
-                handleUpdateProgress(shipId, materialIndex, current + 1);
-            }
-        }
-    }, [selectedShip, handleUpdateProgress]);
 
     const handleItemIncrement = useCallback((shipId: number, itemName: string) => {
         const ship = ships.find(s => s.id === shipId);
@@ -218,23 +209,6 @@ function App() {
         handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
     }, [ships, handleUpdateProgress]);
 
-    const handleDecrement = useCallback((shipId: number, materialIndex: number) => {
-        if (selectedShip?.id === shipId) {
-            const current = selectedShip.requirements[materialIndex].collected || 0;
-            handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
-        }
-    }, [selectedShip, handleUpdateProgress]);
-
-    const preventWheel = (e: React.WheelEvent<HTMLInputElement>) => {
-        const target = e.target as HTMLInputElement;
-        target.blur();
-        setTimeout(() => target.focus(), 0);
-    };
-
-    const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
-        const numValue = parseInt(value, 10);
-        handleUpdateProgress(shipId, materialIndex, numValue);
-    }, [handleUpdateProgress]);
 
     const onSaveProcessingProgress = useCallback((itemName: string, materials: any) => {
         setShips(prevShips => {

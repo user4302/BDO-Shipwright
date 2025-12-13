@@ -11,7 +11,6 @@ interface ShipRequirementItemProps {
     methods?: string[];
     bdoItemId?: number;
     hasProcessingMethod?: boolean;
-    onOpenProcessingPopup?: () => void;
     bdoCodexUrl?: string;
     onProcessingClick: () => void;
 }
@@ -29,7 +28,6 @@ interface ShipRequirementItemProps {
  * @param {string[]} [props.methods] - List of methods to obtain the item
  * @param {string} [props.bdoItemId] - BDO Codex item ID
  * @param {boolean} [props.hasProcessingMethod] - Whether the item has a processing method
- * @param {Function} [props.onOpenProcessingPopup] - Callback when processing popup is opened
  * @param {string} [props.bdoCodexUrl] - URL to the item on BDO Codex
  * @param {Function} props.onProcessingClick - Callback when processing button is clicked
  * @returns {JSX.Element} The rendered ship requirement item
@@ -42,7 +40,6 @@ const ShipRequirementItem: React.FC<ShipRequirementItemProps> = ({
     processingProgress = [],
     methods = [],
     hasProcessingMethod,
-    onOpenProcessingPopup,
     bdoCodexUrl,
     onProcessingClick
 }) => {
@@ -79,6 +76,10 @@ const ShipRequirementItem: React.FC<ShipRequirementItemProps> = ({
         }
     };
 
+    const preventWheel = (e: React.WheelEvent<HTMLInputElement>) => {
+        (e.target as HTMLInputElement).blur();
+    };
+
     return (
         <div className={`${styles.requirementItem} ${isComplete ? styles.completed : ''}`}>
             <div className={styles.requirementHeader}>
@@ -98,6 +99,7 @@ const ShipRequirementItem: React.FC<ShipRequirementItemProps> = ({
                             onChange={(e) => setEditValue(e.target.value)}
                             onBlur={handleSaveEdit}
                             onKeyDown={handleKeyDown}
+                            onWheel={preventWheel}
                             min={0}
                             max={quantity}
                             className={styles.quantityInput}
@@ -119,6 +121,16 @@ const ShipRequirementItem: React.FC<ShipRequirementItemProps> = ({
             </div>
 
             <div className={styles.actions}>
+                {hasProcessingMethod && (
+                    <button
+                        type="button"
+                        className={styles.processingButton}
+                        title="Show Processing Requirements"
+                        onClick={onProcessingClick}
+                    >
+                        <i className="bi bi-hammer"></i>
+                    </button>
+                )}
                 <button
                     onClick={handleDecrement}
                     className={`${styles.actionButton} ${styles.decrement}`}
@@ -135,16 +147,6 @@ const ShipRequirementItem: React.FC<ShipRequirementItemProps> = ({
                 >
                     +
                 </button>
-                {hasProcessingMethod && (
-                    <button
-                        type="button"
-                        className={styles.processingButton}
-                        title="Show Processing Requirements"
-                        onClick={onProcessingClick}
-                    >
-                        <i className="bi bi-hammer"></i>
-                    </button>
-                )}
             </div>
 
             {methods && methods.length > 0 && (
