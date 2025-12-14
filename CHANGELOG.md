@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.11] - 2025-12-14
+
+### Fixed
+- Updated BDO item IDs for ship upgrade permits and components to match the latest game version
+
+## [Unreleased]
+
 ## [0.12.10] - 2025-12-10
 
 ### Fixed
