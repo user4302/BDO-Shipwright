@@ -1,11 +1,24 @@
 # Changelog
 
+All notable changes to the BDO Ship Building Tracker will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Project documentation and contributing guidelines
+- Security policy and issue reporting procedures
+- Comprehensive README with installation and usage instructions
+
+### Changed
+- Updated documentation structure for better maintainability
+
 ## [0.12.11] - 2025-12-14
 
 ### Fixed
 - Updated BDO item IDs for ship upgrade permits and components to match the latest game version
-
-## [Unreleased]
 
 ## [0.12.10] - 2025-12-10
 
@@ -436,3 +449,12 @@
 - Basic ship tracking functionality
 - Local storage persistence
 - Import/Export functionality
+
+---
+
+## Version History Summary
+
+- **v0.12.x**: Feature-rich React application with comprehensive tracking
+- **v0.11.x**: Initial implementation with basic functionality
+
+For the full version history and detailed changes, please refer to the Git repository commit history.
