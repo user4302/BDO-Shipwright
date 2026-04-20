@@ -61,7 +61,7 @@ const BarteringPopup: React.FC<BarteringPopupProps> = ({
                 const maxNewValue = (material.collected || 0) + remainingCapacity;
                 collected = Math.max(0, Math.min(newValue, maxNewValue, material.totalNeeded));
             } else {
-                // For quantity 50 items: no 2-item limit, just respect totalNeeded
+                // For other quantities: no special limits, just respect totalNeeded
                 collected = Math.max(0, Math.min(newValue, material.totalNeeded));
             }
 
@@ -99,7 +99,7 @@ const BarteringPopup: React.FC<BarteringPopupProps> = ({
                 return; // Don't increment if already at limit
             }
         }
-        // For quantity 100 items: no limit, can increment up to totalNeeded
+        // For other quantities: no special limits, can increment up to totalNeeded
 
         updateCollected(index, (materials[index].collected || 0) + 1);
     };
@@ -120,22 +120,74 @@ const BarteringPopup: React.FC<BarteringPopupProps> = ({
 
     if (!isOpen) return null;
 
-    // Calculate bartering progress based on item selection
-    // For items with quantity 2: need 2 total for 100 main items (1:50 ratio)
-    // For items with quantity 100: each 1 gives 1 main item (1:1 ratio)
-    const quantity2Items = materials.filter(m => m.quantity === 2);
-    const quantity100Items = materials.filter(m => m.quantity === 100);
-    const quantity50Items = materials.filter(m => m.quantity === 50);
+    // Dynamically derive unique quantity types from materials
+    const uniqueQuantities = [...new Set(materials.map(m => m.quantity))];
 
-    const selectedQuantity2Items = quantity2Items.reduce((sum, m) => sum + (m.collected || 0), 0);
-    const selectedQuantity100Items = quantity100Items.reduce((sum, m) => sum + (m.collected || 0), 0);
-    const selectedQuantity50Items = quantity50Items.reduce((sum, m) => sum + (m.collected || 0), 0);
+    // Group materials by quantity type
+    const materialsByQuantity = uniqueQuantities.reduce((acc, quantity) => {
+        acc[quantity] = materials.filter(m => m.quantity === quantity);
+        return acc;
+    }, {} as Record<number, typeof materials>);
 
-    // Calculate synchronized main progress based on actual main items obtained
-    const totalMainItemsFrom2Items = selectedQuantity2Items * 50; // 2 items give 50 each
-    const totalMainItemsFrom100Items = selectedQuantity100Items * 1; // 100 items give 1 each
-    const totalMainItemsFrom50Items = selectedQuantity50Items * 1; // 50 items give 1 each
-    const totalMainItems = totalMainItemsFrom2Items + totalMainItemsFrom100Items + totalMainItemsFrom50Items;
+    // Calculate progress for each quantity type
+    const progressByQuantity = Object.entries(materialsByQuantity).reduce((acc, [quantityStr, items]) => {
+        const quantity = parseInt(quantityStr);
+        const collected = items.reduce((sum, m) => sum + (m.collected || 0), 0);
+
+        // Calculate total needed and conversion ratio for this quantity type
+        let totalNeeded: number;
+        let conversionRatio: number;
+
+        if (quantity === 2) {
+            // For quantity 2 items: need 2 total for completion
+            totalNeeded = 2;
+            conversionRatio = 50; // 2 items give 50 main items each
+        } else if (quantity === 100) {
+            // For quantity 100 items: sum of all individual requirements
+            totalNeeded = items.reduce((sum, m) => sum + m.totalNeeded, 0);
+            conversionRatio = 1; // 100 items give 1 main item each
+        } else {
+            // For other quantities: sum of all individual requirements
+            totalNeeded = items.reduce((sum, m) => sum + m.totalNeeded, 0);
+            conversionRatio = 1; // Default 1:1 ratio
+        }
+
+        acc[quantity] = {
+            collected,
+            totalNeeded,
+            conversionRatio,
+            percentage: Math.min(100, (collected / totalNeeded) * 100),
+            mainItemsContributed: collected * conversionRatio
+        };
+
+        return acc;
+    }, {} as Record<number, { collected: number; totalNeeded: number; conversionRatio: number; percentage: number; mainItemsContributed: number }>);
+
+    // Calculate gradual progress toward next complete set
+    const quantity2Progress = progressByQuantity[2];
+    const quantity100Progress = progressByQuantity[100];
+
+    // Calculate complete sets and partial progress for each path
+    const completeSetsFromQuantity2 = quantity2Progress ? Math.floor(quantity2Progress.collected / 2) : 0;
+    const partialProgressQuantity2 = quantity2Progress ? (quantity2Progress.collected % 2) / 2 : 0; // 0 to 1
+
+    const completeSetsFromQuantity100 = quantity100Progress ? Math.floor(quantity100Progress.collected / 100) : 0;
+    const partialProgressQuantity100 = quantity100Progress ? (quantity100Progress.collected % 100) / 100 : 0; // 0 to 1
+
+    // Choose the best path (most complete sets + best partial progress)
+    const path1Total = completeSetsFromQuantity2 + partialProgressQuantity2;
+    const path2Total = completeSetsFromQuantity100 + partialProgressQuantity100;
+
+    const bestPath = path1Total >= path2Total ? 'quantity2' : 'quantity100';
+    const bestCompleteSets = bestPath === 'quantity2' ? completeSetsFromQuantity2 : completeSetsFromQuantity100;
+    const bestPartialProgress = bestPath === 'quantity2' ? partialProgressQuantity2 : partialProgressQuantity100;
+
+    // Calculate main items from complete sets + partial progress
+    const mainItemsFromCompleteSets = bestCompleteSets * 100;
+    const mainItemsFromPartial = Math.floor(bestPartialProgress * 100);
+    const totalMainItems = mainItemsFromCompleteSets + mainItemsFromPartial;
+
+    // Calculate progress percentage
     const mainProgressPercentage = Math.min(100, (totalMainItems / requiredQuantity) * 100);
 
     // Keep total needed for display
@@ -151,76 +203,110 @@ const BarteringPopup: React.FC<BarteringPopupProps> = ({
                         <h3>{itemName}</h3>
                         <p>x{requiredQuantity}</p>
                     </div>
-                    <div className="progress-bar">
-                        <div
-                            className="progress-fill"
-                            style={{
-                                width: `${mainProgressPercentage}%`,
-                                backgroundColor: mainProgressPercentage === 100 ? '#2ecc71' : '#3498db'
-                            }}
-                        />
-                        <div className="progress-text">
-                            {totalMainItems} / {requiredQuantity} ({Math.round(mainProgressPercentage)}%)
-                        </div>
-                    </div>
-                    <h4>Bartering Items Needed:</h4>
-                    {materials.map((material, index) => (
-                        <div key={index} className="material-item">
-                            <div className="material-header">
-                                <div className="material-info">
-                                    <span className="material-name">{material.name}</span>
-                                </div>
-                                <div className="quantity-controls">
-                                    <button
-                                        className="quantity-btn"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleDecrement(index);
-                                        }}
-                                        aria-label="Decrease quantity"
-                                    >
-                                        -
-                                    </button>
-                                    <input
-                                        type="number"
-                                        min="0"
-                                        max={material.totalNeeded}
-                                        value={material.collected || 0}
-                                        onChange={(e) => {
-                                            e.stopPropagation();
-                                            handleManualInput(index, e.target.value);
-                                        }}
-                                        onWheel={preventWheel}
-                                        className="quantity-input"
-                                        aria-label={`${material.name} quantity`}
-                                    />
-                                    <button
-                                        className="quantity-btn"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleIncrement(index);
-                                        }}
-                                        aria-label="Increase quantity"
-                                    >
-                                        +
-                                    </button>
-                                    <span className="required-quantity">/ {material.totalNeeded}</span>
-                                </div>
-                            </div>
+                    <div className="progress-bars-container">
+                        <div className="overall-progress">
+                            <h4>Overall Progress</h4>
                             <div className="progress-bar">
                                 <div
                                     className="progress-fill"
                                     style={{
-                                        width: `${(Math.min(100, ((material.collected || 0) / material.totalNeeded) * 100)).toFixed(3)}%`,
-                                        backgroundColor: (material.collected || 0) >= material.totalNeeded ? '#2ecc71' : '#3498db'
+                                        width: `${mainProgressPercentage}%`,
+                                        backgroundColor: mainProgressPercentage === 100 ? '#2ecc71' : '#3498db'
                                     }}
                                 />
                                 <div className="progress-text">
-                                    {material.collected || 0} / {material.totalNeeded}
+                                    {Math.round(mainProgressPercentage)}%
                                 </div>
                             </div>
                         </div>
-                    ))}
+
+                        <div className="quantity-progress-section">
+                            <h4>Progress by Type</h4>
+                            <div className="quantity-progress-bars">
+                                {Object.entries(progressByQuantity).map(([quantityStr, progress]) => {
+                                    const quantity = parseInt(quantityStr);
+                                    return (
+                                        <div key={quantity} className="quantity-progress-item">
+                                            <div className="quantity-progress-header">
+                                                <span className="quantity-label">Quantity: {quantity}</span>
+                                                <span className="quantity-progress-text">
+                                                    {progress.collected} / {progress.totalNeeded} ({Math.round(progress.percentage)}%)
+                                                </span>
+                                            </div>
+                                            <div className="progress-bar quantity-progress-bar">
+                                                <div
+                                                    className="progress-fill"
+                                                    style={{
+                                                        width: `${progress.percentage}%`,
+                                                        backgroundColor: progress.percentage === 100 ? '#2ecc71' : '#e74c3c'
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                    <h4>Bartering Items Needed:</h4>
+                    <div className="materials-grid">
+                        {materials.map((material, index) => (
+                            <div key={index} className="material-item">
+                                <div className="material-header">
+                                    <div className="material-info">
+                                        <span className="material-name">{material.name}</span>
+                                    </div>
+                                    <div className="quantity-controls">
+                                        <button
+                                            className="quantity-btn"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleDecrement(index);
+                                            }}
+                                            aria-label="Decrease quantity"
+                                        >
+                                            -
+                                        </button>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            max={material.totalNeeded}
+                                            value={material.collected || 0}
+                                            onChange={(e) => {
+                                                e.stopPropagation();
+                                                handleManualInput(index, e.target.value);
+                                            }}
+                                            onWheel={preventWheel}
+                                            className="quantity-input"
+                                            aria-label={`${material.name} quantity`}
+                                        />
+                                        <button
+                                            className="quantity-btn"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleIncrement(index);
+                                            }}
+                                            aria-label="Increase quantity"
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="progress-bar">
+                                    <div
+                                        className="progress-fill"
+                                        style={{
+                                            width: `${(Math.min(100, ((material.collected || 0) / material.totalNeeded) * 100)).toFixed(3)}%`,
+                                            backgroundColor: (material.collected || 0) >= material.totalNeeded ? '#2ecc71' : '#3498db'
+                                        }}
+                                    />
+                                    <div className="progress-text">
+                                        {material.collected || 0} / {material.totalNeeded}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>

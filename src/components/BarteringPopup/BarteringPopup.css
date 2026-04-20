@@ -101,12 +101,17 @@
     border-bottom: 1px solid #3d5166;
 }
 
+.materials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
 .material-item {
     background-color: #34495e;
-    border-radius: 8px;
-    padding: 18px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     border: 1px solid #3d5166;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -120,9 +125,9 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 8px;
-    padding: 0 5px;
-    gap: 10px;
+    margin-bottom: 6px;
+    padding: 0 2px;
+    gap: 6px;
 }
 
 .material-info {
@@ -135,33 +140,35 @@
 .material-name {
     font-weight: 500;
     color: #ecf0f1;
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     flex: 1;
-    min-width: 120px;
+    min-width: 80px;
+    line-height: 1.2;
 }
 
 .quantity-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 4px;
+    flex-wrap: nowrap;
 }
 
 .quantity-btn {
     background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
     color: white;
     border: none;
-    border-radius: 6px;
-    width: 32px;
-    height: 32px;
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     font-weight: bold;
     transition: all 0.2s ease;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
 }
 
 .quantity-btn:hover {
@@ -176,15 +183,16 @@
 }
 
 .quantity-input {
-    width: 60px;
-    padding: 6px;
+    width: 50px;
+    padding: 4px;
     text-align: center;
     border: 1px solid #3d5166;
-    border-radius: 6px;
+    border-radius: 4px;
     background-color: #2c3e50;
     color: #ecf0f1;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
 }
 
 .quantity-input:focus {
@@ -194,11 +202,101 @@
 }
 
 .required-quantity {
-    margin-left: 5px;
+    margin-left: 3px;
     color: #95a5a6;
-    font-size: 0.95rem;
-    min-width: 60px;
+    font-size: 0.8rem;
+    min-width: 45px;
     text-align: right;
+    flex-shrink: 0;
+}
+
+.progress-bars-container {
+    margin-bottom: 24px;
+}
+
+.overall-progress {
+    margin-bottom: 20px;
+}
+
+.overall-progress h4 {
+    margin: 0 0 12px 0;
+    color: #3498db;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.completion-info {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #34495e;
+    border-radius: 6px;
+    border: 1px solid #3d5166;
+}
+
+.completion-info p {
+    margin: 0 0 8px 0;
+    color: #ecf0f1;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.efficiency-comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.efficiency-comparison span {
+    color: #95a5a6;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.quantity-progress-section h4 {
+    margin: 0 0 12px 0;
+    color: #3498db;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.quantity-progress-bars {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quantity-progress-item {
+    background-color: #34495e;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #3d5166;
+    flex: 1;
+    min-width: 200px;
+}
+
+.quantity-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.quantity-label {
+    font-weight: 600;
+    color: #ecf0f1;
+    font-size: 0.95rem;
+}
+
+.quantity-progress-text {
+    color: #95a5a6;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.quantity-progress-bar {
+    height: 20px;
+    margin: 0;
 }
 
 .progress-bar {
@@ -259,5 +357,54 @@
 
     .progress-text {
         font-size: 11px;
+    }
+
+    .quantity-progress-bars {
+        flex-direction: column;
+    }
+
+    .materials-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .material-item {
+        padding: 12px;
+    }
+
+    .quantity-progress-item {
+        min-width: auto;
+        padding: 10px;
+    }
+
+    .quantity-progress-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .quantity-label {
+        font-size: 0.9rem;
+    }
+
+    .quantity-progress-text {
+        font-size: 0.85rem;
+    }
+
+    .completion-info {
+        padding: 8px;
+    }
+
+    .completion-info p {
+        font-size: 0.9rem;
+    }
+
+    .efficiency-comparison span {
+        font-size: 0.8rem;
+    }
+
+    .overall-progress h4,
+    .quantity-progress-section h4 {
+        font-size: 1rem;
     }
 }

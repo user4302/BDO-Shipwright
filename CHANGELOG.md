@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add bartering sections to Island Tree Coated Plywood, Rock Salt Ingot, Deep Sea Memory Filled Glue, and Cobalt Ingot
 - Add TypeScript interfaces for BarteringMaterialProgress and BarteringProgress
 - Support synchronized progress tracking for quantity 2 (1:50 ratio) and quantity 100 (1:1 ratio) items
+- Add quantity-based progress tracking with separate visualization for different item quantities
+- Add interactive quantity controls with increment/decrement buttons and manual input fields
+- Add color-coded progress bars for better visual feedback on completion status
 - Fix JSON structure by correcting requirements array syntax across all ship entries
 - Project documentation and contributing guidelines
 - Security policy and issue reporting procedures

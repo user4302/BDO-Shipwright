@@ -20,6 +20,7 @@ function App() {
     const [isGoalPopupOpen, setIsGoalPopupOpen] = useState(false);
     const [goalShipId, setGoalShipId] = useState<number | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
+    const scrollPositionRef = useRef<number>(0);
 
     const [popupData, setPopupData] = useState<{
         isOpen: boolean;
@@ -155,6 +156,88 @@ function App() {
             saveToLocalStorage(ships);
         }
     }, [ships, saveToLocalStorage]);
+
+    // Prevent body scrolling when any modal is open
+    useEffect(() => {
+        const isAnyModalOpen = popupData.isOpen || barteringPopupData.isOpen || isGoalPopupOpen;
+
+        console.log('🔍 Modal state changed:', {
+            isAnyModalOpen,
+            popupDataIsOpen: popupData.isOpen,
+            barteringDataIsOpen: barteringPopupData.isOpen,
+            goalPopupIsOpen: isGoalPopupOpen
+        });
+
+        if (isAnyModalOpen) {
+            // Save current scroll position using documentElement
+            const scrollY = document.documentElement.scrollTop || document.body.scrollTop;
+            console.log('📍 Saving scroll position:', scrollY);
+
+            // Store scroll position in ref for restoration
+            scrollPositionRef.current = scrollY;
+
+            // Add modal-open class and set top position to maintain scroll position
+            document.body.classList.add('modal-open');
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollY}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+
+            console.log('🔒 Applied modal styles:', {
+                position: document.body.style.position,
+                top: document.body.style.top,
+                left: document.body.style.left,
+                right: document.body.style.right,
+                classList: document.body.classList.toString(),
+                storedScrollPosition: scrollPositionRef.current
+            });
+        } else {
+            // Remove modal-open class
+            console.log('🔓 Closing modal, restoring scroll');
+            document.body.classList.remove('modal-open');
+
+            // Restore scroll position from ref
+            const scrollY = scrollPositionRef.current;
+            console.log('📍 Restoring scroll position:', scrollY);
+
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+
+            console.log('🔓 Removed modal styles:', {
+                position: document.body.style.position,
+                top: document.body.style.top,
+                left: document.body.style.left,
+                right: document.body.style.right,
+                classList: document.body.classList.toString(),
+                restoringTo: scrollY
+            });
+
+            // Use requestAnimationFrame to ensure DOM updates before scrolling
+            requestAnimationFrame(() => {
+                console.log('⚡ About to scroll to:', scrollY);
+                window.scrollTo(0, scrollY);
+                setTimeout(() => {
+                    console.log('✅ Final scroll position after restoration:', window.scrollY);
+                }, 100);
+            });
+        }
+
+        // Cleanup on unmount
+        return () => {
+            console.log('🧹 Cleanup: removing modal styles');
+            document.body.classList.remove('modal-open');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            const scrollY = scrollPositionRef.current;
+            requestAnimationFrame(() => {
+                window.scrollTo(0, scrollY);
+            });
+        };
+    }, [popupData.isOpen, barteringPopupData.isOpen, isGoalPopupOpen]);
 
     const handleShipSelect = useCallback((ship: Ship) => {
         setSelectedShip(ship);
