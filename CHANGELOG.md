@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-04-20
+
 ### Added
 - Add comprehensive bartering system with BarteringPopup component
 - Add bartering sections to Island Tree Coated Plywood, Rock Salt Ingot, Deep Sea Memory Filled Glue, and Cobalt Ingot

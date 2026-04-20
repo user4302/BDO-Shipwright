@@ -11,7 +11,7 @@ export const DATA_SCHEMA_VERSION = '1.0';
 /**
  * Current application version
  */
-export const APP_VERSION = '0.12.11';
+export const APP_VERSION = '0.13.00';
 
 /**
  * Base URL for BDO Codex item links

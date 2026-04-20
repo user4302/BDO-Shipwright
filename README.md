@@ -2,7 +2,7 @@
 
 A lightweight and responsive web application to track your Black Desert Online ship building progress, featuring a clean card-based interface for monitoring ship upgrades and progression.
 
-![Version](https://img.shields.io/badge/version-0.12.11-blue.svg)
+![Version](https://img.shields.io/badge/version-0.13.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![React](https://img.shields.io/badge/react-19.2.0-blue.svg)
 ![TypeScript](https://img.shields.io/badge/typescript-5.9.3-blue.svg)
