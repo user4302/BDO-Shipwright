@@ -22,6 +22,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Updated documentation structure for better maintainability
+- Refactored App.tsx into modular hooks and utilities for improved maintainability
+- Extracted data persistence logic into useDataPersistence hook
+- Extracted ship progress management into useShipProgress hook
+- Extracted import/export functionality into useDataImportExport hook
+- Extracted modal scroll management into useModalScrollLock hook
+- Moved application constants to config/constants.ts
+- Moved utility functions to utils/appUtils.ts
+- Renamed popupData to processingPopupData for clarity
+- Reduced App.tsx from 670 to 375 lines (44% reduction)
 
 ## [0.12.11] - 2025-12-14
 
