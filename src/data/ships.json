@@ -953,6 +953,16 @@
             }
           ]
         }
+      },
+      {
+        "item": "Seaweed Stalk",
+        "quantity": 4,
+        "methods": [
+          "Crow Coin Shop – 600 Crow Coins each",
+          "Gather Iridescent Coral Pieces → exchange with Otter Merchants",
+          "[Daily] Precious Coral Piece (4 per day)"
+        ],
+        "bdo_item_id": 5829
       }
     ]
   },
