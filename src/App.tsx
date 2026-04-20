@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
+import BarteringPopup from './components/BarteringPopup/BarteringPopup';
 import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
 import type { Ship, TrackedData, SavedData } from '@/types/ships';
 import shipsData from './data/ships.json';
@@ -34,6 +35,22 @@ function App() {
         requirementItem: ''
     });
 
+    const [barteringPopupData, setBarteringPopupData] = useState<{
+        isOpen: boolean;
+        itemName: string;
+        requiredQuantity: number;
+        materials: any[];
+        requirementItem: string;
+        bartersNeeded?: number;
+    }>({
+        isOpen: false,
+        itemName: '',
+        requiredQuantity: 0,
+        materials: [],
+        requirementItem: '',
+        bartersNeeded: 0
+    });
+
     const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
         try {
             const trackedData: TrackedData = {
@@ -45,7 +62,8 @@ function App() {
                     requirements: ship.requirements.map(req => ({
                         item: req.item,
                         collected: req.collected || 0,
-                        processingProgress: req.processingProgress
+                        processingProgress: req.processingProgress,
+                        barteringProgress: req.barteringProgress
                     }))
                 })),
                 goalShipId: goalShipId || undefined
@@ -81,7 +99,8 @@ function App() {
                             return {
                                 ...req,
                                 collected: trackedReq?.collected || 0,
-                                processingProgress: trackedReq?.processingProgress
+                                processingProgress: trackedReq?.processingProgress,
+                                barteringProgress: trackedReq?.barteringProgress
                             };
                         })
                     };
@@ -269,6 +288,40 @@ function App() {
         });
     }, []);
 
+    const onSaveBarteringProgress = useCallback((itemName: string, materials: any) => {
+        setShips(prevShips => {
+            const updatedShips = [...prevShips];
+            const shipIndex = updatedShips.findIndex(ship =>
+                ship.requirements.some((req: any) => req.item === itemName)
+            );
+            if (shipIndex !== -1) {
+                updatedShips[shipIndex] = {
+                    ...updatedShips[shipIndex],
+                    requirements: updatedShips[shipIndex].requirements.map((req: any) => {
+                        if (req.item === itemName) {
+                            const existingProgress = req.barteringProgress || [];
+                            const progressIndex = existingProgress.findIndex((p: any) => p.itemName === itemName);
+
+                            const newProgress = [...existingProgress];
+                            if (progressIndex !== -1) {
+                                newProgress[progressIndex] = { itemName, materials };
+                            } else {
+                                newProgress.push({ itemName, materials });
+                            }
+
+                            return {
+                                ...req,
+                                barteringProgress: newProgress
+                            };
+                        }
+                        return req;
+                    })
+                };
+            }
+            return updatedShips;
+        });
+    }, []);
+
     const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
         const ship = ships.find(ship =>
             ship.requirements.some((req: any) => req.item === popupData.requirementItem)
@@ -287,6 +340,24 @@ function App() {
         return 0;
     }, [ships, popupData.requirementItem]);
 
+    const getSavedBarteringProgress = useCallback((itemName: string, materialName: string): number => {
+        const ship = ships.find(ship =>
+            ship.requirements.some((req: any) => req.item === barteringPopupData.requirementItem)
+        );
+
+        if (ship) {
+            const requirement = ship.requirements.find((req: any) => req.item === barteringPopupData.requirementItem);
+            if (requirement?.barteringProgress) {
+                const progress = requirement.barteringProgress.find((p: any) => p.itemName === itemName);
+                if (progress) {
+                    const material = progress.materials.find((m: any) => m.name === materialName);
+                    return material?.collected || 0;
+                }
+            }
+        }
+        return 0;
+    }, [ships, barteringPopupData.requirementItem]);
+
     const exportData = () => {
         try {
             const dataToExport = {
@@ -298,7 +369,8 @@ function App() {
                     requirements: ship.requirements.map(req => ({
                         item: req.item,
                         collected: req.collected || 0,
-                        processingProgress: req.processingProgress
+                        processingProgress: req.processingProgress,
+                        barteringProgress: req.barteringProgress
                     }))
                 }))
             };
@@ -362,6 +434,11 @@ function App() {
         return item.processing?.required === true || item.crafting?.required === true;
     };
 
+    // Function to check if bartering is required for an item
+    const hasBarteringMethod = (item: any): boolean => {
+        return item.bartering?.required === true;
+    };
+
     const handleProcessingClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
         const processingData = item.processing || item.crafting;
         if (!processingData?.methods?.length) return;
@@ -385,6 +462,38 @@ function App() {
             requiredQuantity,
             materials,
             requirementItem
+        });
+    };
+
+    const handleBarteringClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
+        const barteringData = item.bartering;
+        if (!barteringData?.methods?.length) return;
+
+        // Get the first method (we'll handle multiple methods later if needed)
+        const method = barteringData.methods[0];
+
+        // Calculate bartering requirements
+        // Each barter yields 100 main items
+        // Need 2 items total for one barter (any combination)
+        const bartersNeeded = Math.ceil(requiredQuantity / 100);
+
+        const materials = method.items.map((material: { name: string; quantity: number }) => {
+            // Don't multiply - each item can contribute up to its quantity
+            // But we only need 2 total items per barter
+            return {
+                name: material.name,
+                quantity: material.quantity,
+                totalNeeded: material.quantity // No multiplication
+            };
+        });
+
+        setBarteringPopupData({
+            isOpen: true,
+            itemName,
+            requiredQuantity,
+            materials,
+            requirementItem,
+            bartersNeeded: bartersNeeded
         });
     };
 
@@ -557,6 +666,16 @@ function App() {
                                                 <i className="bi bi-hammer"></i>
                                             </button>
                                         )}
+                                        {hasBarteringMethod(req) && (
+                                            <button
+                                                type="button"
+                                                className="bartering-btn"
+                                                title="Show Bartering Requirements"
+                                                onClick={() => handleBarteringClick(req.item, req, req.quantity, req.item)}
+                                            >
+                                                <i className="bi bi-arrow-left-right"></i>
+                                            </button>
+                                        )}
                                     </div>
                                 </div>
                             ))}
@@ -572,6 +691,16 @@ function App() {
                 materials={popupData.materials}
                 onSaveProgress={onSaveProcessingProgress}
                 getSavedProgress={getSavedProgress}
+            />
+            <BarteringPopup
+                isOpen={barteringPopupData.isOpen}
+                onClose={() => setBarteringPopupData(prev => ({ ...prev, isOpen: false }))}
+                itemName={barteringPopupData.itemName}
+                requiredQuantity={barteringPopupData.requiredQuantity}
+                materials={barteringPopupData.materials}
+                onSaveProgress={onSaveBarteringProgress}
+                getSavedProgress={getSavedBarteringProgress}
+                bartersNeeded={barteringPopupData.bartersNeeded}
             />
             <QuickViewPopup
                 isOpen={isGoalPopupOpen}

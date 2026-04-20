@@ -439,6 +439,37 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
+.bartering-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 3.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #3498db;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  z-index: 1;
+}
+
+.bartering-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: #3498db;
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.bartering-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
 .item-name {
   font-size: 1.1rem;
   font-weight: 500;

@@ -8,6 +8,16 @@ export interface ProcessingProgress {
     materials: ProcessingMaterialProgress[];
 }
 
+export interface BarteringMaterialProgress {
+    name: string;
+    collected: number;
+}
+
+export interface BarteringProgress {
+    itemName: string;
+    materials: BarteringMaterialProgress[];
+}
+
 export interface MaterialRequirement {
     item: string;
     quantity: number;
@@ -15,6 +25,7 @@ export interface MaterialRequirement {
     methods: string[];
     bdo_item_id: number;
     processingProgress?: ProcessingProgress[];
+    barteringProgress?: BarteringProgress[];
 }
 
 export interface Ship {
@@ -28,6 +39,7 @@ export interface TrackedRequirement {
     item: string;
     collected: number;
     processingProgress?: ProcessingProgress[];
+    barteringProgress?: BarteringProgress[];
 }
 
 export interface TrackedShip {

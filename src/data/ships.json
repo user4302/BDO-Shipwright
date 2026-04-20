@@ -24,7 +24,8 @@
   {
     "id": 1,
     "ship_name": "Epheria Sailboat",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Bartali Sailboat",
         "quantity": 1,
         "methods": [
@@ -178,7 +179,8 @@
   {
     "id": 2,
     "ship_name": "Epheria Frigate",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Bartali Sailboat",
         "quantity": 1,
         "methods": [
@@ -340,7 +342,8 @@
   {
     "id": 3,
     "ship_name": "Improved Epheria Sailboat",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Sailboat",
         "quantity": 1,
         "methods": [
@@ -494,7 +497,8 @@
   {
     "id": 4,
     "ship_name": "Improved Epheria Frigate",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Frigate",
         "quantity": 1,
         "methods": [
@@ -648,7 +652,8 @@
   {
     "id": 5,
     "ship_name": "Epheria Caravel",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Sailboat",
         "quantity": 1,
         "methods": [
@@ -785,17 +790,115 @@
         "item": "Island Tree Coated Plywood",
         "quantity": 100,
         "methods": [
-          "Barter 50x any Level 2 sea barter item: Filtered Drinking Water / Pirate Gold Coin / Narvo Sea Cucumber"
+          "Barter 2x any Level 2 sea barter item: Filtered Drinking Water, Narvo Sea Cucumber, Pirate Gold Coin, Pirate Ship Mast, Supreme Oyster Box, Sea Survival Kit, Urchin Spine, Islanders' Lunchbox, Monster Tentacle",
+          "Barter 100x Rock Salt Ingot"
         ],
-        "bdo_item_id": 5805
+        "bdo_item_id": 5805,
+        "bartering": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Barter",
+              "items": [
+                {
+                  "name": "Filtered Drinking Water",
+                  "quantity": 2
+                },
+                {
+                  "name": "Pirate Gold Coin",
+                  "quantity": 2
+                },
+                {
+                  "name": "Narvo Sea Cucumber",
+                  "quantity": 2
+                },
+                {
+                  "name": "Pirate Ship Mast",
+                  "quantity": 2
+                },
+                {
+                  "name": "Supreme Oyster Box",
+                  "quantity": 2
+                },
+                {
+                  "name": "Sea Survival Kit",
+                  "quantity": 2
+                },
+                {
+                  "name": "Urchin Spine",
+                  "quantity": 2
+                },
+                {
+                  "name": "Islanders' Lunchbox",
+                  "quantity": 2
+                },
+                {
+                  "name": "Monster Tentacle",
+                  "quantity": 2
+                },
+                {
+                  "name": "Rock Salt Ingot",
+                  "quantity": 100
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Rock Salt Ingot",
         "quantity": 100,
         "methods": [
-          "Barter 50x any Level 2 sea barter item: Conch Shell Ornament / Balanced Stone Pagoda / Urchin Spine"
+          "Barter 2x any Level 2 sea barter item: Conch Shell Ornament, Balanced Stone Pagoda, Urchin Spine, Cron Castle Gold Coin, Sea Survival Kit, Supreme Oyster Box, Opulent Marble, Narvo Sea Cucumber",
+          "Barter 100x Island Tree Coated Plywood"
         ],
-        "bdo_item_id": 5806
+        "bdo_item_id": 5806,
+        "bartering": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Barter",
+              "items": [
+                {
+                  "name": "Conch Shell Ornament",
+                  "quantity": 2
+                },
+                {
+                  "name": "Balanced Stone Pagoda",
+                  "quantity": 2
+                },
+                {
+                  "name": "Urchin Spine",
+                  "quantity": 2
+                },
+                {
+                  "name": "Cron Castle Gold Coin",
+                  "quantity": 2
+                },
+                {
+                  "name": "Sea Survival Kit",
+                  "quantity": 2
+                },
+                {
+                  "name": "Supreme Oyster Box",
+                  "quantity": 2
+                },
+                {
+                  "name": "Opulent Marble",
+                  "quantity": 2
+                },
+                {
+                  "name": "Narvo Sea Cucumber",
+                  "quantity": 2
+                },
+                {
+                  "name": "Island Tree Coated Plywood",
+                  "quantity": 100
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Deep Sea Memory Filled Glue",
@@ -807,14 +910,57 @@
           "[Daily] Precious Coral Piece (4 per day)",
           "Gather Iridescent Coral Pieces around Oquilla’s Eye → exchange with Otter Merchants"
         ],
-        "bdo_item_id": 5825
+        "bdo_item_id": 5825,
+        "bartering": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Barter",
+              "items": [
+                {
+                  "name": "Torn Pirate Treasure Map",
+                  "quantity": 2
+                },
+                {
+                  "name": "Gooey Monster Blood",
+                  "quantity": 2
+                },
+                {
+                  "name": "Rare Herb Pile",
+                  "quantity": 2
+                },
+                {
+                  "name": "Blue Candle Bundle",
+                  "quantity": 2
+                },
+                {
+                  "name": "Skull Decorated Teacup",
+                  "quantity": 2
+                },
+                {
+                  "name": "Weasel Leather Coat",
+                  "quantity": 2
+                },
+                {
+                  "name": "Old Hourglass",
+                  "quantity": 2
+                },
+                {
+                  "name": "Round Knife",
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },
   {
     "id": 6,
     "ship_name": "Epheria Galleass",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Frigate",
         "quantity": 1,
         "methods": [
@@ -947,9 +1093,60 @@
         "item": "Island Tree Coated Plywood",
         "quantity": 100,
         "methods": [
-          "Barter 50x any Level 2 sea barter item (same as Caravel)"
+          "Barter 2x any Level 2 sea barter item: Filtered Drinking Water, Narvo Sea Cucumber, Pirate Gold Coin, Pirate Ship Mast, Supreme Oyster Box, Sea Survival Kit, Urchin Spine, Islanders' Lunchbox, Monster Tentacle",
+          "Barter 100x Rock Salt Ingot"
         ],
-        "bdo_item_id": 5805
+        "bdo_item_id": 5805,
+        "bartering": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Barter",
+              "items": [
+                {
+                  "name": "Filtered Drinking Water",
+                  "quantity": 2
+                },
+                {
+                  "name": "Pirate Gold Coin",
+                  "quantity": 2
+                },
+                {
+                  "name": "Narvo Sea Cucumber",
+                  "quantity": 2
+                },
+                {
+                  "name": "Pirate Ship Mast",
+                  "quantity": 2
+                },
+                {
+                  "name": "Supreme Oyster Box",
+                  "quantity": 2
+                },
+                {
+                  "name": "Sea Survival Kit",
+                  "quantity": 2
+                },
+                {
+                  "name": "Urchin Spine",
+                  "quantity": 2
+                },
+                {
+                  "name": "Islanders' Lunchbox",
+                  "quantity": 2
+                },
+                {
+                  "name": "Monster Tentacle",
+                  "quantity": 2
+                },
+                {
+                  "name": "Rock Salt Ingot",
+                  "quantity": 100
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Tide-Dyed Standardized Timber Square",
@@ -981,7 +1178,53 @@
           "Barter 1x any Level 2 item: Pirate Ship Mast / Supreme Oyster Box / Sea Survival Kit",
           "Crow Coin Shop – 150 Crow Coins each"
         ],
-        "bdo_item_id": 5819
+        "bdo_item_id": 5819,
+        "bartering": {
+          "required": true,
+          "methods": [
+            {
+              "type": "Barter",
+              "items": [
+                {
+                  "name": "Pirate Ship Mast",
+                  "quantity": 1
+                },
+                {
+                  "name": "Supreme Oyster Box",
+                  "quantity": 1
+                },
+                {
+                  "name": "Sea Survival Kit",
+                  "quantity": 1
+                },
+                {
+                  "name": "Pirate Gold Coin",
+                  "quantity": 1
+                },
+                {
+                  "name": "Cron Castle Gold Coin",
+                  "quantity": 1
+                },
+                {
+                  "name": "Opulent Marble",
+                  "quantity": 1
+                },
+                {
+                  "name": "Conch Shell Ornament",
+                  "quantity": 1
+                },
+                {
+                  "name": "Narvo Sea Cucumber",
+                  "quantity": 1
+                },
+                {
+                  "name": "Islanders' Lunchbox",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "item": "Moon Scale Plywood",
@@ -1022,7 +1265,8 @@
   {
     "id": 7,
     "ship_name": "Epheria Carrack: Balance",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Caravel",
         "quantity": 1,
         "methods": [
@@ -1294,7 +1538,8 @@
   {
     "id": 8,
     "ship_name": "Epheria Carrack: Volante",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Galleass",
         "quantity": 1,
         "methods": [
@@ -1566,7 +1811,8 @@
   {
     "id": 9,
     "ship_name": "Epheria Carrack: Valor",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Galleass",
         "quantity": 1,
         "methods": [
@@ -1838,7 +2084,8 @@
   {
     "id": 10,
     "ship_name": "Epheria Carrack: Advance",
-    "requirements": [{
+    "requirements": [
+      {
         "item": "Epheria Caravel",
         "quantity": 1,
         "methods": [

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Add comprehensive bartering system with BarteringPopup component
+- Add bartering sections to Island Tree Coated Plywood, Rock Salt Ingot, Deep Sea Memory Filled Glue, and Cobalt Ingot
+- Add TypeScript interfaces for BarteringMaterialProgress and BarteringProgress
+- Support synchronized progress tracking for quantity 2 (1:50 ratio) and quantity 100 (1:1 ratio) items
+- Fix JSON structure by correcting requirements array syntax across all ship entries
 - Project documentation and contributing guidelines
 - Security policy and issue reporting procedures
 - Comprehensive README with installation and usage instructions
