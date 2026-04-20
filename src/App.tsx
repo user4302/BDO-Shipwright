@@ -2,14 +2,18 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import ShipList from './components/ShipList/ShipList';
 import ProcessingPopup from './components/ProcessingPopup/ProcessingPopup';
+import BarteringPopup from './components/BarteringPopup/BarteringPopup';
 import QuickViewPopup from './components/QuickViewPopup/QuickViewPopup';
-import type { Ship, TrackedData, SavedData } from '@/types/ships';
-import shipsData from './data/ships.json';
+import type { Ship } from '@/types/ships';
+import { useProcessingLogic } from './components/ProcessingPopup/ProcessingHooks';
+import { useBarteringLogic } from './components/BarteringPopup/BarteringHooks';
+import { useDataPersistence } from './hooks/useDataPersistence';
+import { useShipProgress } from './hooks/useShipProgress';
+import { useDataImportExport } from './hooks/useDataImportExport';
+import { useModalScrollLock } from './hooks/useModalScrollLock';
+import { preventWheel } from './utils/appUtils';
+import { APP_VERSION, BDOCODEX_URL_PREFIX, STORAGE_KEY } from './config/constants';
 
-const STORAGE_KEY = 'bdo_ship_tracker_data';
-const DATA_SCHEMA_VERSION = '1.0';
-const APP_VERSION = '0.12.11';
-const BDOCODEX_URL_PREFIX = "https://bdocodex.com/us/item/"
 
 function App() {
     const [ships, setShips] = useState<Ship[]>([]);
@@ -20,7 +24,7 @@ function App() {
     const [goalShipId, setGoalShipId] = useState<number | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
 
-    const [popupData, setPopupData] = useState<{
+    const [processingPopupData, setProcessingPopupData] = useState<{
         isOpen: boolean;
         itemName: string;
         requiredQuantity: number;
@@ -34,108 +38,52 @@ function App() {
         requirementItem: ''
     });
 
-    const saveToLocalStorage = useCallback((shipsData: Ship[]) => {
-        try {
-            const trackedData: TrackedData = {
-                version: DATA_SCHEMA_VERSION,
-                lastUpdated: new Date().toISOString(),
-                ships: shipsData.map(ship => ({
-                    id: ship.id,
-                    isCompleted: ship.isCompleted || false,
-                    requirements: ship.requirements.map(req => ({
-                        item: req.item,
-                        collected: req.collected || 0,
-                        processingProgress: req.processingProgress
-                    }))
-                })),
-                goalShipId: goalShipId || undefined
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(trackedData));
-        } catch (error) {
-            console.error('Error saving to local storage:', error);
-        }
-    }, [goalShipId]);
+    const [barteringPopupData, setBarteringPopupData] = useState<{
+        isOpen: boolean;
+        itemName: string;
+        requiredQuantity: number;
+        materials: any[];
+        requirementItem: string;
+        bartersNeeded?: number;
+    }>({
+        isOpen: false,
+        itemName: '',
+        requiredQuantity: 0,
+        materials: [],
+        requirementItem: '',
+        bartersNeeded: 0
+    });
 
-    const loadFromLocalStorage = useCallback((): Ship[] | null => {
-        try {
-            const data = localStorage.getItem(STORAGE_KEY);
-            if (!data) return null;
-
-            const parsed = JSON.parse(data);
-
-            if (parsed.version === DATA_SCHEMA_VERSION && parsed.ships) {
-                const trackedData = parsed as TrackedData;
-                if (trackedData.goalShipId !== undefined) {
-                    setGoalShipId(trackedData.goalShipId);
-                }
-
-                return (shipsData as Ship[]).map(ship => {
-                    const trackedShip = trackedData.ships.find(s => s.id === ship.id);
-                    if (!trackedShip) return ship;
-
-                    return {
-                        ...ship,
-                        isCompleted: trackedShip.isCompleted || false,
-                        requirements: ship.requirements.map(req => {
-                            const trackedReq = trackedShip.requirements.find(r => r.item === req.item);
-                            return {
-                                ...req,
-                                collected: trackedReq?.collected || 0,
-                                processingProgress: trackedReq?.processingProgress
-                            };
-                        })
-                    };
-                });
-            } else if (validateShipData(parsed)) {
-                return parsed.ships;
-            }
-
-            console.warn('Invalid data format in local storage');
-            return null;
-        } catch (error) {
-            console.error('Error loading from local storage:', error);
-            return null;
-        }
-    }, []);
-
-    const validateShipData = (data: any): data is SavedData => {
-        return (
-            data &&
-            data.version === DATA_SCHEMA_VERSION &&
-            Array.isArray(data.ships) &&
-            data.ships.every((ship: any) =>
-                typeof ship === 'object' &&
-                'id' in ship &&
-                'ship_name' in ship &&
-                Array.isArray(ship.requirements)
-            )
-        );
-    };
-
-    const initializeShips = useCallback((): Ship[] => {
-        return (shipsData as Ship[]).map(ship => ({
-            ...ship,
-            isCompleted: false,
-            requirements: ship.requirements.map(req => ({
-                ...req,
-                collected: 0
-            }))
-        }));
-    }, []);
+    const { saveToLocalStorage, loadFromLocalStorage, validateShipData, initializeShips } = useDataPersistence();
 
     // Load data on initial render
     useEffect(() => {
-        const savedShips = loadFromLocalStorage();
-        setShips(savedShips || initializeShips());
+        const result = loadFromLocalStorage();
+        if (result) {
+            setShips(result);
+            // Check if there's a goal ship ID in the loaded data
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (data) {
+                const parsed = JSON.parse(data);
+                if (parsed.goalShipId !== undefined) {
+                    setGoalShipId(parsed.goalShipId);
+                }
+            }
+        } else {
+            setShips(initializeShips());
+        }
         setLoading(false);
     }, [loadFromLocalStorage, initializeShips]);
 
     // Save to local storage when ships change
     useEffect(() => {
         if (ships.length > 0) {
-            saveToLocalStorage(ships);
+            saveToLocalStorage(ships, goalShipId);
         }
-    }, [ships, saveToLocalStorage]);
+    }, [ships, saveToLocalStorage, goalShipId]);
+
+    // Prevent body scrolling when any modal is open
+    useModalScrollLock(processingPopupData.isOpen, barteringPopupData.isOpen, isGoalPopupOpen);
 
     const handleShipSelect = useCallback((ship: Ship) => {
         setSelectedShip(ship);
@@ -145,205 +93,19 @@ function App() {
         setSelectedShip(null);
     }, []);
 
-    const updateShipRequirements = useCallback((ship: Ship, materialIndex: number, collected: number) => {
-        const updatedRequirements = [...ship.requirements];
-        const requirement = updatedRequirements[materialIndex];
-        const newCollected = Math.max(0, Math.min(requirement.quantity, isNaN(collected) ? 0 : collected));
+    const {
+        handleIncrement,
+        handleDecrement,
+        handleManualInput,
+        handleItemIncrement,
+        handleItemDecrement
+    } = useShipProgress(ships, setShips, selectedShip, setSelectedShip);
 
-        updatedRequirements[materialIndex] = {
-            ...requirement,
-            collected: newCollected
-        };
+    const { hasProcessingMethod, handleProcessingClick, onSaveProcessingProgress, getSavedProgress } = useProcessingLogic(ships, setShips);
 
-        const isCompleted = updatedRequirements.every(
-            req => (req.collected || 0) >= req.quantity
-        );
+    const { hasBarteringMethod, handleBarteringClick, onSaveBarteringProgress, getSavedBarteringProgress } = useBarteringLogic(ships, setShips);
 
-        return {
-            ...ship,
-            requirements: updatedRequirements,
-            isCompleted
-        };
-    }, []);
-
-    const handleUpdateProgress = useCallback((shipId: number, materialIndex: number, collected: number) => {
-        setShips(prevShips =>
-            prevShips.map(ship => {
-                if (ship.id === shipId) {
-                    return updateShipRequirements(ship, materialIndex, collected);
-                }
-                return ship;
-            })
-        );
-
-        if (selectedShip?.id === shipId) {
-            const updatedShip = updateShipRequirements(selectedShip, materialIndex, collected);
-            setSelectedShip(updatedShip);
-        }
-    }, [selectedShip, updateShipRequirements]);
-
-    const handleIncrement = useCallback((shipId: number, materialIndex: number) => {
-        if (selectedShip?.id === shipId) {
-            const requirement = selectedShip.requirements[materialIndex];
-            const current = requirement.collected || 0;
-            if (current < requirement.quantity) {
-                handleUpdateProgress(shipId, materialIndex, current + 1);
-            }
-        }
-    }, [selectedShip, handleUpdateProgress]);
-
-    const handleItemIncrement = useCallback((shipId: number, itemName: string) => {
-        const ship = ships.find(s => s.id === shipId);
-        if (!ship) return;
-
-        const materialIndex = ship.requirements.findIndex(req => req.item === itemName);
-        if (materialIndex === -1) return;
-
-        const requirement = ship.requirements[materialIndex];
-        const current = requirement.collected || 0;
-        if (current < requirement.quantity) {
-            handleUpdateProgress(shipId, materialIndex, current + 1);
-        }
-    }, [ships, handleUpdateProgress]);
-
-    const handleItemDecrement = useCallback((shipId: number, itemName: string) => {
-        const ship = ships.find(s => s.id === shipId);
-        if (!ship) return;
-
-        const materialIndex = ship.requirements.findIndex(req => req.item === itemName);
-        if (materialIndex === -1) return;
-
-        const current = ship.requirements[materialIndex].collected || 0;
-        handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
-    }, [ships, handleUpdateProgress]);
-
-    const handleDecrement = useCallback((shipId: number, materialIndex: number) => {
-        if (selectedShip?.id === shipId) {
-            const current = selectedShip.requirements[materialIndex].collected || 0;
-            handleUpdateProgress(shipId, materialIndex, Math.max(0, current - 1));
-        }
-    }, [selectedShip, handleUpdateProgress]);
-
-    const preventWheel = (e: React.WheelEvent<HTMLInputElement>) => {
-        const target = e.target as HTMLInputElement;
-        target.blur();
-        setTimeout(() => target.focus(), 0);
-    };
-
-    const handleManualInput = useCallback((shipId: number, materialIndex: number, value: string) => {
-        const numValue = parseInt(value, 10);
-        handleUpdateProgress(shipId, materialIndex, numValue);
-    }, [handleUpdateProgress]);
-
-    const onSaveProcessingProgress = useCallback((itemName: string, materials: any) => {
-        setShips(prevShips => {
-            const updatedShips = [...prevShips];
-            const shipIndex = updatedShips.findIndex(ship =>
-                ship.requirements.some((req: any) => req.item === itemName)
-            );
-            if (shipIndex !== -1) {
-                updatedShips[shipIndex] = {
-                    ...updatedShips[shipIndex],
-                    requirements: updatedShips[shipIndex].requirements.map((req: any) => {
-                        if (req.item === itemName) {
-                            const existingProgress = req.processingProgress || [];
-                            const progressIndex = existingProgress.findIndex((p: any) => p.itemName === itemName);
-
-                            const newProgress = [...existingProgress];
-                            if (progressIndex !== -1) {
-                                newProgress[progressIndex] = { itemName, materials };
-                            } else {
-                                newProgress.push({ itemName, materials });
-                            }
-
-                            return {
-                                ...req,
-                                processingProgress: newProgress
-                            };
-                        }
-                        return req;
-                    })
-                };
-            }
-            return updatedShips;
-        });
-    }, []);
-
-    const getSavedProgress = useCallback((itemName: string, materialName: string): number => {
-        const ship = ships.find(ship =>
-            ship.requirements.some((req: any) => req.item === popupData.requirementItem)
-        );
-
-        if (ship) {
-            const requirement = ship.requirements.find((req: any) => req.item === popupData.requirementItem);
-            if (requirement?.processingProgress) {
-                const progress = requirement.processingProgress.find((p: any) => p.itemName === itemName);
-                if (progress) {
-                    const material = progress.materials.find((m: any) => m.name === materialName);
-                    return material?.collected || 0;
-                }
-            }
-        }
-        return 0;
-    }, [ships, popupData.requirementItem]);
-
-    const exportData = () => {
-        try {
-            const dataToExport = {
-                version: DATA_SCHEMA_VERSION,
-                lastUpdated: new Date().toISOString(),
-                ships: ships.map(ship => ({
-                    id: ship.id,
-                    isCompleted: ship.isCompleted || false,
-                    requirements: ship.requirements.map(req => ({
-                        item: req.item,
-                        collected: req.collected || 0,
-                        processingProgress: req.processingProgress
-                    }))
-                }))
-            };
-
-            const dataStr = JSON.stringify(dataToExport, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
-
-            const exportFileDefaultName = `bdo-ship-tracker-${new Date().toISOString().split('T')[0]}.json`;
-
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
-            linkElement.click();
-        } catch (error) {
-            console.error('Error exporting data:', error);
-        }
-    };
-
-    const importData = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const fileReader = new FileReader();
-        const file = event.target.files?.[0];
-
-        if (!file) return;
-
-        fileReader.readAsText(file, 'UTF-8');
-        fileReader.onload = e => {
-            try {
-                const content = e.target?.result as string;
-                const importedData = JSON.parse(content);
-
-                if (validateShipData(importedData)) {
-                    setShips(importedData.ships);
-                    if (selectedShip) {
-                        const updatedShip = importedData.ships.find((s: Ship) => s.id === selectedShip.id);
-                        if (updatedShip) setSelectedShip(updatedShip);
-                    }
-                } else {
-                    alert('Invalid data format. Please import a valid backup file.');
-                }
-            } catch (error) {
-                console.error('Error importing data:', error);
-                alert('Error importing data. Please check the file and try again.');
-            }
-        };
-    };
+    const { exportData, importData } = useDataImportExport(setShips, selectedShip, setSelectedShip, validateShipData);
 
     const resetProgress = useCallback(() => {
         if (window.confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
@@ -357,35 +119,31 @@ function App() {
         }
     }, [initializeShips, selectedShip, saveToLocalStorage]);
 
-    // Function to check if processing/crafting is required for an item
-    const hasProcessingMethod = (item: any): boolean => {
-        return item.processing?.required === true || item.crafting?.required === true;
+    const handleProcessingClickWrapper = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
+        const result = handleProcessingClick(itemName, item, requiredQuantity, requirementItem);
+        if (result) {
+            setProcessingPopupData({
+                isOpen: true,
+                itemName: result.itemName,
+                requiredQuantity: result.requiredQuantity,
+                materials: result.materials,
+                requirementItem: result.requirementItem
+            });
+        }
     };
 
-    const handleProcessingClick = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
-        const processingData = item.processing || item.crafting;
-        if (!processingData?.methods?.length) return;
-
-        // Get the first method (we'll handle multiple methods later if needed)
-        const method = processingData.methods[0];
-        const isCrafting = !!item.crafting;
-
-        // Map the items to the expected format
-        const materials = method.items.map((material: { name: string; quantity: number; notes?: string }) => ({
-            name: material.name,
-            quantity: material.quantity,
-            totalNeeded: material.quantity * requiredQuantity,
-            processingType: isCrafting ? undefined : method.type,
-            notes: material.notes
-        }));
-
-        setPopupData({
-            isOpen: true,
-            itemName,
-            requiredQuantity,
-            materials,
-            requirementItem
-        });
+    const handleBarteringClickWrapper = (itemName: string, item: any, requiredQuantity: number, requirementItem: string) => {
+        const result = handleBarteringClick(itemName, item, requiredQuantity, requirementItem);
+        if (result) {
+            setBarteringPopupData({
+                isOpen: true,
+                itemName: result.itemName,
+                requiredQuantity: result.requiredQuantity,
+                materials: result.materials,
+                requirementItem: result.requirementItem,
+                bartersNeeded: result.bartersNeeded
+            });
+        }
     };
 
     if (loading) {
@@ -442,7 +200,7 @@ function App() {
                                     </button>
                                     <button
                                         onClick={() => {
-                                            exportData();
+                                            exportData(ships);
                                             setIsMenuOpen(false);
                                         }}
                                         className="menu-item"
@@ -552,9 +310,19 @@ function App() {
                                                 type="button"
                                                 className="processing-btn"
                                                 title="Show Processing Requirements"
-                                                onClick={() => handleProcessingClick(req.item, req, req.quantity, req.item)}
+                                                onClick={() => handleProcessingClickWrapper(req.item, req, req.quantity, req.item)}
                                             >
                                                 <i className="bi bi-hammer"></i>
+                                            </button>
+                                        )}
+                                        {hasBarteringMethod(req) && (
+                                            <button
+                                                type="button"
+                                                className="bartering-btn"
+                                                title="Show Bartering Requirements"
+                                                onClick={() => handleBarteringClickWrapper(req.item, req, req.quantity, req.item)}
+                                            >
+                                                <i className="bi bi-arrow-left-right"></i>
                                             </button>
                                         )}
                                     </div>
@@ -565,13 +333,23 @@ function App() {
                 )}
             </main>
             <ProcessingPopup
-                isOpen={popupData.isOpen}
-                onClose={() => setPopupData(prev => ({ ...prev, isOpen: false }))}
-                itemName={popupData.itemName}
-                requiredQuantity={popupData.requiredQuantity}
-                materials={popupData.materials}
+                isOpen={processingPopupData.isOpen}
+                onClose={() => setProcessingPopupData(prev => ({ ...prev, isOpen: false }))}
+                itemName={processingPopupData.itemName}
+                requiredQuantity={processingPopupData.requiredQuantity}
+                materials={processingPopupData.materials}
                 onSaveProgress={onSaveProcessingProgress}
-                getSavedProgress={getSavedProgress}
+                getSavedProgress={(itemName, materialName) => getSavedProgress(itemName, materialName, processingPopupData.requirementItem)}
+            />
+            <BarteringPopup
+                isOpen={barteringPopupData.isOpen}
+                onClose={() => setBarteringPopupData(prev => ({ ...prev, isOpen: false }))}
+                itemName={barteringPopupData.itemName}
+                requiredQuantity={barteringPopupData.requiredQuantity}
+                materials={barteringPopupData.materials}
+                onSaveProgress={onSaveBarteringProgress}
+                getSavedProgress={(itemName, materialName) => getSavedBarteringProgress(itemName, materialName, barteringPopupData.requirementItem)}
+                bartersNeeded={barteringPopupData.bartersNeeded}
             />
             <QuickViewPopup
                 isOpen={isGoalPopupOpen}

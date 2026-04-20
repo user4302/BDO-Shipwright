@@ -9,12 +9,26 @@
 }
 
 body {
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   color: var(--text-primary);
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
+}
+
+/* Move background to html element so it stays visible when body is fixed */
+html {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100%;
+  backdrop-filter: blur(5px);
+}
+
+/* Prevent body scrolling when modals are open */
+body.modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
 }
 
 .app {
@@ -435,6 +449,36 @@ body {
 }
 
 .processing-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bartering-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffc107;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.bartering-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffd700;
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.bartering-btn:active {
   transform: scale(0.95);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }

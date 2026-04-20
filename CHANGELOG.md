@@ -1,11 +1,43 @@
 # Changelog
 
+All notable changes to the BDO Ship Building Tracker will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.13.0] - 2026-04-20
+
+### Added
+- Add comprehensive bartering system with BarteringPopup component
+- Add bartering sections to Island Tree Coated Plywood, Rock Salt Ingot, Deep Sea Memory Filled Glue, and Cobalt Ingot
+- Add TypeScript interfaces for BarteringMaterialProgress and BarteringProgress
+- Support synchronized progress tracking for quantity 2 (1:50 ratio) and quantity 100 (1:1 ratio) items
+- Add quantity-based progress tracking with separate visualization for different item quantities
+- Add interactive quantity controls with increment/decrement buttons and manual input fields
+- Add color-coded progress bars for better visual feedback on completion status
+- Fix JSON structure by correcting requirements array syntax across all ship entries
+- Project documentation and contributing guidelines
+- Security policy and issue reporting procedures
+- Comprehensive README with installation and usage instructions
+
+### Changed
+- Updated documentation structure for better maintainability
+- Refactored App.tsx into modular hooks and utilities for improved maintainability
+- Extracted data persistence logic into useDataPersistence hook
+- Extracted ship progress management into useShipProgress hook
+- Extracted import/export functionality into useDataImportExport hook
+- Extracted modal scroll management into useModalScrollLock hook
+- Moved application constants to config/constants.ts
+- Moved utility functions to utils/appUtils.ts
+- Renamed popupData to processingPopupData for clarity
+- Reduced App.tsx from 670 to 375 lines (44% reduction)
+
 ## [0.12.11] - 2025-12-14
 
 ### Fixed
 - Updated BDO item IDs for ship upgrade permits and components to match the latest game version
-
-## [Unreleased]
 
 ## [0.12.10] - 2025-12-10
 
@@ -436,3 +468,12 @@
 - Basic ship tracking functionality
 - Local storage persistence
 - Import/Export functionality
+
+---
+
+## Version History Summary
+
+- **v0.12.x**: Feature-rich React application with comprehensive tracking
+- **v0.11.x**: Initial implementation with basic functionality
+
+For the full version history and detailed changes, please refer to the Git repository commit history.
